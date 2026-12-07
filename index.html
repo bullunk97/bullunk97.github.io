@@ -109,7 +109,8 @@ select.hb{max-width:200px;background:#111c33;border-color:#334155;padding-right:
 #lib.off #libS{pointer-events:none;opacity:.45}
 #libP .it{grid-template-columns:54px 1fr}#libP .it svg{width:54px;height:56px;background:#eceae5}
 </style>
-<aside id="lib"><div id="libS"><input id="q" placeholder="Cari komponen…" data-ip="Cari komponen…" aria-label="Cari komponen"><div id="libList"></div></div><div id="libP" style="display:none"></div></aside>
+<div id="scrim" aria-hidden="true"></div>
+<aside id="lib"><div class="dhead mob"><b data-i>Pustaka komponen</b><button class="dclose" data-close="lib" aria-label="Tutup">×</button></div><div id="libS"><input id="q" placeholder="Cari komponen…" data-ip="Cari komponen…" aria-label="Cari komponen"><div id="libList"></div></div><div id="libP" style="display:none"></div></aside>
 <style>
 #stage{position:relative;overflow:hidden;background:#fbfcfd}
 #cv,#lv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -213,6 +214,7 @@ select.hb{max-width:200px;background:#111c33;border-color:#334155;padding-right:
   </div>
   <div id="banner"></div>
   <div id="hint"></div>
+  <div id="placeBar" hidden><span id="placeTxt"></span><button id="placeX" type="button">✕ <span data-i>Batal</span></button></div>
   <div id="stbar"><span id="stMode">EDIT</span><span id="stView">Skema</span><span id="stZoom">100%</span><span id="stXY"></span><span id="stCnt"></span></div>
   <div id="toast"></div>
 </main>
@@ -246,6 +248,12 @@ details{margin-top:10px;font-size:13px}#side summary{cursor:pointer;font-weight:
 .vkp{border:1px solid var(--ln);border-radius:10px;padding:10px;margin:6px 0 10px;background:var(--pn2)}.vlcd{background:#0d2016;color:#6ef59a;font:700 15px ui-monospace,monospace;border-radius:8px;padding:8px 10px;display:flex;justify-content:space-between;margin:6px 0 8px}.vlcd small{font-size:11px;opacity:.85}
 .vkp .k{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-top:4px;font-variant-numeric:tabular-nums}.vk{display:grid;grid-template-columns:1fr 1fr;gap:6px}.vk .b{justify-content:center}.vk .kg{border-color:#15803d;color:#15803d}.vk .kr{border-color:var(--red);color:var(--red)}
 .mob{display:none!important}
+#scrim{display:none;position:fixed;inset:0;background:#0f172a66;z-index:14}
+.dhead{align-items:center;justify-content:space-between;padding:2px 4px 10px;font-size:15px}
+.dclose{border:0;background:var(--pn2);width:36px;height:36px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer;color:var(--ink)}
+#placeBar{position:absolute;top:66px;left:50%;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:10px;background:var(--hd);color:#fff;padding:7px 8px 7px 14px;border-radius:999px;box-shadow:0 6px 20px #0003;font-size:13.5px;font-weight:600;max-width:calc(100% - 24px)}
+#placeBar[hidden]{display:none}#placeTxt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#placeX{border:0;background:#ffffff22;color:#fff;border-radius:999px;padding:6px 12px;font:700 13px var(--sans);cursor:pointer;white-space:nowrap}#placeX:hover{background:#c0392b}
 @media (max-width:980px){
  #main{grid-template-columns:minmax(0,1fr)}
  .mob{display:flex!important}
@@ -253,6 +261,9 @@ details{margin-top:10px;font-size:13px}#side summary{cursor:pointer;font-weight:
  #lib.open{transform:none}
  #side{position:fixed;left:0;right:0;bottom:0;max-height:52dvh;z-index:15;transform:translateY(102%);transition:transform .2s;border-top:1px solid var(--ln);box-shadow:0 -4px 24px #0003;border-radius:14px 14px 0 0}
  #side.open{transform:none}
+ body.drawer #scrim{display:block}
+ #placeBar{top:124px}
+ #scrim{z-index:30} #lib,#side{z-index:31!important}
  #pname{width:130px}
 }
 @media (max-width:980px){#top{flex-wrap:wrap;row-gap:6px;padding:8px 10px}.brand div{display:none}.grow{display:none}.tabs{order:1}.runbox{order:2;margin-left:auto}.fmenu{order:3}#bEx{order:4;flex:1 1 0;max-width:none}.grp{order:5}.lang{order:6}#hint,#stXY{display:none}.tabs button{padding:6px 10px}#run{min-width:0;padding:6px 14px}#bReset[disabled]{display:none}.tabs .long{display:none}.tabs .short{display:inline}#bReset{display:none!important}}
@@ -294,7 +305,7 @@ details{margin-top:10px;font-size:13px}#side summary{cursor:pointer;font-weight:
 #dlg textarea{width:100%;height:220px;font:12px ui-monospace,monospace;padding:8px;border:1px solid var(--ln);border-radius:7px;background:transparent}
 #dlg p{margin:6px 0 12px;color:var(--mut);font-size:14px}
 </style>
-<aside id="side">
+<aside id="side"><div class="dhead mob"><b data-i>Panel</b><button class="dclose" data-close="side" aria-label="Tutup">×</button></div>
   <div class="sec" id="monSec" hidden><p class="sh" data-i>MONITOR MOTOR</p><div id="mon"></div></div>
   <div class="sec" id="props"></div>
   <div class="sec"><p class="sh" data-i>STATUS SIMULASI</p><div class="ro" id="readout"><span class="muted">Tekan Jalankan untuk mulai simulasi.</span></div></div>
@@ -1163,6 +1174,7 @@ if (typeof module !== 'undefined') module.exports = { DEF, solve, tick, newSim, 
 let LANG = (() => { try { return localStorage.getItem('csim:lang') || 'id'; } catch (e) { return 'id'; } })();
 const EN = {
   // kategori
+  'Pustaka komponen': 'Component library', 'Panel': 'Panel', 'Batal': 'Cancel',
   'Alat ukur panel 72×72': 'Panel meter 72×72',
   'Alat ukur: amperemeter & urutan fasa': 'Meters: ammeter & phase sequence', 'P1 amperemeter seri di L1, P2 detektor urutan fasa di terminal motor': 'P1 series ammeter on L1, P2 phase sequence indicator on motor terminals', 'S1 tombol tertahan: klik sekali ON, klik lagi OFF. Lampu S2 menyala saat K1 jalan.': 'S1 latching button: click once ON, again OFF. S2 lamp lights while K1 runs.',
   'Bantuan': 'Help', 'Bantuan ContactorSim': 'ContactorSim Help', 'Cari komponen atau topik…': 'Search components or topics…', 'Panduan': 'Guides', 'Fungsi': 'Function', 'Cara pakai di simulasi': 'Using it in the simulation', 'Terminal': 'Terminals', 'Operasi': 'Operation', 'Properti': 'Properties', 'Tambahkan ke kanvas': 'Add to canvas', 'Daftar isi': 'Contents', 'Selengkapnya': 'More', 'Klik di kanvas untuk menaruh komponen.': 'Click on the canvas to place the component.', 'Huruf tag (IEC 81346)': 'Tag letter (IEC 81346)', 'Memakai tag yang sama dengan koil / perangkat induknya': 'Uses the same tag as its coil / parent device',
@@ -1535,7 +1547,7 @@ function hint() {
       : draft ? T('Klik terminal tujuan untuk menyelesaikan kabel, klik area kosong untuk titik belok, Esc untuk batal.')
         : tool === 'wire' ? T('Klik terminal (titik merah) untuk mulai kabel.') : tool === 'pan' ? T('Seret untuk menggeser lembar kerja. Roda mouse untuk zoom.') : T('Seret area kosong untuk memblok beberapa komponen · Shift+klik menambah pilihan · Ctrl+C / Ctrl+V salin-tempel · Spasi+seret atau klik kanan+seret untuk menggeser layar.');
 }
-function setTool(t) { tool = t; if (t !== 'place') { placeType = null; renderLib(); } $('tSel').classList.toggle('on', t === 'sel'); $('tWire').classList.toggle('on', t === 'wire'); $('tPan').classList.toggle('on', t === 'pan'); svg.style.cursor = t === 'place' ? 'copy' : t === 'wire' ? 'crosshair' : t === 'pan' ? 'grab' : ''; hint(); }
+function setTool(t) { tool = t; if (t !== 'place') { placeType = null; renderLib(); } updPlaceBar(); $('tSel').classList.toggle('on', t === 'sel'); $('tWire').classList.toggle('on', t === 'wire'); $('tPan').classList.toggle('on', t === 'pan'); svg.style.cursor = t === 'place' ? 'copy' : t === 'wire' ? 'crosshair' : t === 'pan' ? 'grab' : ''; hint(); }
 
 /* ---------- panel properti ---------- */
 const P = $('props');
@@ -1707,7 +1719,7 @@ function endPtr(e) {
 }
 svg.addEventListener('pointerup', endPtr); svg.addEventListener('pointercancel', endPtr);
 window.addEventListener('pointerup', () => { if (olHold && SIM) { const d = SIM.dev[olHold]; if (d && d.stop) { d.stop = false; SIM.log.push({ t: SIM.t, m: `${byId(olHold).props.tag}: tombol STOP dilepas`, k: '' }); step(0); renderSide(); } olHold = null; } });
-svg.addEventListener('contextmenu', e => e.preventDefault());
+svg.addEventListener('contextmenu', e => { e.preventDefault(); if (tool === 'place') setTool('sel'); });
 svg.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
 function zoomAt(cx, cy, f) { const V = curV(), r = curSvg().getBoundingClientRect(), k2 = Math.min(5, Math.max(0.1, V.k * f)), wx = (cx - r.left) / V.k + V.x, wy = (cy - r.top) / V.k + V.y; V.k = k2; V.x = wx - (cx - r.left) / k2; V.y = wy - (cy - r.top) / k2; applyView(); }
 $('zIn').onclick = () => { const r = curSvg().getBoundingClientRect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1.25); };
@@ -1850,6 +1862,7 @@ document.addEventListener('keydown', e => {
   else if (ctl && k === 'a' && tab === 'sch' && mode === 'edit') { e.preventDefault(); msel.clear(); CIRC.comps.forEach(c => msel.add(c.id)); syncSel(); renderProps(); render(); }
   else if (k === ' ' && !spaceDown) { e.preventDefault(); spaceDown = true; svg.style.cursor = 'grab'; }
   else if (k === 'f1') { e.preventDefault(); openHelp(sel && sel.k === 'c' && byId(sel.id) ? byId(sel.id).type : null); }
+  else if (k === 'escape' && document.body.classList.contains('drawer')) closeDrawers();
   else if (k === 'escape') { draft = null; lplace = null; band = null; msel.clear(); sel = null; setTool('sel'); closeDlg(); renderSide(); renderActive(); }
   else if (tab === 'pan') { if ((k === 'delete' || k === 'backspace') && lsel && mode === 'edit' && CIRC.layout.items[lsel]) { const b = snapJ(); delete CIRC.layout.items[lsel]; lsel = null; commit(b); renderLLib(); renderLProps(); renderLayout(); } }
   else if (k === 'delete' || k === 'backspace') doAct("del");
@@ -2173,7 +2186,7 @@ const fpop = $('filePop');
 $('bFile').onclick = e => { e.stopPropagation(); fpop.hidden = !fpop.hidden; $('bFile').setAttribute('aria-expanded', String(!fpop.hidden)); };
 document.addEventListener('pointerdown', e => { if (!fpop.hidden && !e.target.closest('.fmenu')) { fpop.hidden = true; $('bFile').setAttribute('aria-expanded', 'false'); } });
 fpop.addEventListener('click', e => { if (e.target.closest('.mi')) fpop.hidden = true; });
-function applyLang() {
+function applyLang() { if (typeof updPlaceBar === 'function' && $('placeBar')) setTimeout(updPlaceBar);
   document.documentElement.lang = LANG;
   for (const e of document.querySelectorAll('[data-i]')) { if (e.dataset.io == null) e.dataset.io = e.textContent; e.textContent = T(e.dataset.io); }
   for (const e of document.querySelectorAll('[data-il]')) e.label = T(e.dataset.il);
@@ -2236,6 +2249,17 @@ $('help').addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPro
 $('hSearch').addEventListener('input', () => { renderHelpNav(); $('help').querySelector('.hbody').classList.remove('doc'); });
 P.addEventListener('click', e => { const b = e.target.closest('[data-help]'); if (b) openHelp(b.dataset.help); });
 try { if (!localStorage.getItem('csim:seen')) { localStorage.setItem('csim:seen', '1'); setTimeout(() => openHelp('start'), 600); } } catch (e) { }
+
+/* ---------- laci (HP) & mode menaruh ---------- */
+function updPlaceBar() { const on = tool === 'place' && placeType && DEF[placeType]; $('placeBar').hidden = !on; if (on) $('placeTxt').textContent = (LANG === 'en' ? 'Click the canvas to place: ' : 'Klik kanvas untuk menaruh: ') + T(DEF[placeType].n); }
+function closeDrawers() { $('lib').classList.remove('open'); $('side').classList.remove('open'); }
+function syncScrim() { document.body.classList.toggle('drawer', $('lib').classList.contains('open') || $('side').classList.contains('open')); }
+new MutationObserver(syncScrim).observe($('lib'), { attributes: true, attributeFilter: ['class'] });
+new MutationObserver(syncScrim).observe($('side'), { attributes: true, attributeFilter: ['class'] });
+$('scrim').addEventListener('click', closeDrawers);
+for (const b of document.querySelectorAll('.dclose')) b.addEventListener('click', () => $(b.dataset.close).classList.remove('open'));
+$('placeX').addEventListener('click', () => setTool('sel'));
+updPlaceBar();
 
 </script>
 </body>
