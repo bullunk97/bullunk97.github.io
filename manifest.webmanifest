@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "ContactorSim — Simulator Kendali Motor",
+  "short_name": "ContactorSim",
+  "description": "Simulator rangkaian kendali motor induksi 1 fasa dan 3 fasa: kontaktor, TOR, timer, counter, inverter, sensor analog, dan tata letak panel (simbol IEC 60617).",
+  "lang": "id",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "screens/laptop-1-stardelta.png", "sizes": "1920x1080", "type": "image/png", "form_factor": "wide", "label": "Simulasi star-delta" },
+    { "src": "screens/laptop-2-panel.png", "sizes": "1920x1080", "type": "image/png", "form_factor": "wide", "label": "Tata letak panel" },
+    { "src": "screens/phone-1-schematic.png", "sizes": "1080x2160", "type": "image/png", "form_factor": "narrow", "label": "Skema DOL" },
+    { "src": "screens/phone-2-monitor.png", "sizes": "1080x2160", "type": "image/png", "form_factor": "narrow", "label": "Monitor motor & inverter" }
+  ]
+}
