@@ -26,7 +26,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 </head>
 <body>
 <style>
-#app{display:grid;grid-template-rows:auto 1fr;height:100dvh}
+#app{display:grid;grid-template-rows:auto auto 1fr;height:100dvh}
+#tbar{display:flex;align-items:center;gap:8px;padding:0 12px 6px;background:var(--hd);min-height:42px;position:relative;z-index:25;overflow-x:auto;scrollbar-width:none}#tbar::-webkit-scrollbar{display:none}
+#tbar #tools{position:static;display:flex;flex-wrap:nowrap;gap:8px;max-width:none}
+#tbar .tgr{background:#111c33;border-color:#24324a;box-shadow:none}#tbar .tbt{color:#cbd5e1;min-height:32px}#tbar .tbt:hover{background:#1e293b;color:#fff}#tbar .tbt.on{background:#e2e8f0;color:#0f172a}#tbar .tbt[disabled]{opacity:.35}
+@media (max-width:980px){#tbar{display:none}#app{grid-template-rows:auto 1fr}}
 #top{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--hd);color:#e2e8f0;min-height:56px;position:relative;z-index:30}
 #top>*{flex:none}
 #top>.grow{flex:1 1 0}
@@ -61,7 +65,8 @@ select.hb{max-width:200px;background:#111c33;border-color:#334155;padding-right:
 .tabs .short{display:none}
 @media (max-width:1340px){.brand small,.hb .lbl{display:none}select.hb{max-width:160px}}
 @media (max-width:1060px){#clock{display:none}.vsep{display:none}}
-@media (max-width:1160px){.tabs .long{display:none}.tabs .short{display:inline}select.hb{max-width:150px}}
+@media (max-width:1160px){.tabs .long{display:none}.tabs .short{display:inline}select.hb{max-width:130px}.brand div{display:none}.tabs button{padding:6px 10px}}
+@media (max-width:980px){.ws{order:3}.ws button{padding:5px 7px}}
 @media (max-width:980px){#bHelp{order:6}}
 #main{display:grid;grid-template-columns:250px minmax(0,1fr) 310px;min-height:0}
 .b{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:36px;padding:6px 11px;border:1px solid var(--ln);border-radius:7px;background:var(--pn);cursor:pointer;white-space:nowrap;font-weight:600;font-size:14px}
@@ -81,9 +86,10 @@ select.hb{max-width:200px;background:#111c33;border-color:#334155;padding-right:
       <hr><label class="mfld"><span data-i>Nama proyek</span><input id="pname" value="Proyek"></label>
     </div>
   </div>
-  <select class="hb" id="bEx" aria-label="Contoh rangkaian"><option value="" data-i>Contoh rangkaian…</option><optgroup data-il="Motor 3 fasa" label="Motor 3 fasa"><option value="dol" data-i>DOL start-stop</option><option value="brk" data-i>DOL + rem DC (dioda daya)</option><option value="fr" data-i>Forward-reverse + interlock</option><option value="yd" data-i>Star-delta dengan timer</option></optgroup><optgroup data-il="Inverter" label="Inverter"><option value="vfd" data-i>Inverter 0,75 kW: FWD/REV terminal</option><option value="vfdms" data-i>Inverter multi-speed (X1/X2)</option><option value="vfdpot" data-i>Inverter + potensiometer (AI)</option><option value="vfdus" data-i>Inverter + sensor ultrasonik (AI)</option></optgroup><optgroup data-il="Motor 1 fasa" label="Motor 1 fasa"><option value="m1" data-i>Start-stop motor kapasitor</option><option value="m1fr" data-i>Forward-reverse 1 fasa</option></optgroup><optgroup data-il="Timer" label="Timer"><option value="h3" data-i>Timer H3CR-A 11-pin: start &amp; reset</option><option value="h3b2" data-i>Lampu flip-flop H3CR-A8 (mode B2)</option></optgroup><optgroup data-il="Lainnya" label="Lainnya"><option value="ctr" data-i>Counter produk konveyor</option><option value="meter" data-i>Alat ukur: amperemeter &amp; urutan fasa</option></optgroup></select>
+  <select class="hb" id="bEx" aria-label="Contoh rangkaian"><option value="" data-i>Contoh rangkaian…</option><optgroup data-il="Motor 3 fasa" label="Motor 3 fasa"><option value="dol" data-i>DOL start-stop</option><option value="cam" data-i>Cam switch maju-mundur</option><option value="brk" data-i>DOL + rem DC (dioda daya)</option><option value="fr" data-i>Forward-reverse + interlock</option><option value="yd" data-i>Star-delta dengan timer</option></optgroup><optgroup data-il="Inverter" label="Inverter"><option value="vfd" data-i>Inverter 0,75 kW: FWD/REV terminal</option><option value="vfdms" data-i>Inverter multi-speed (X1/X2)</option><option value="vfdpot" data-i>Inverter + potensiometer (AI)</option><option value="vfdus" data-i>Inverter + sensor ultrasonik (AI)</option></optgroup><optgroup data-il="Motor 1 fasa" label="Motor 1 fasa"><option value="m1" data-i>Start-stop motor kapasitor</option><option value="m1fr" data-i>Forward-reverse 1 fasa</option></optgroup><optgroup data-il="Timer" label="Timer"><option value="h3" data-i>Timer H3CR-A 11-pin: start &amp; reset</option><option value="h3b2" data-i>Lampu flip-flop H3CR-A8 (mode B2)</option></optgroup><optgroup data-il="Lainnya" label="Lainnya"><option value="ctr" data-i>Counter produk konveyor</option><option value="meter" data-i>Alat ukur: amperemeter &amp; urutan fasa</option></optgroup><optgroup data-ws="light" data-il="Instalasi penerangan" label="Instalasi penerangan"><option value="lrumah" data-i>Instalasi rumah: kWh + MCB 2 grup</option><option value="lsw1" data-i>Saklar tunggal 1 lampu</option><option value="lsw2" data-i>Saklar seri 2 lampu</option><option value="lhotel" data-i>Saklar tukar (hotel) 2 tempat</option><option value="lsilang" data-i>Saklar silang 3 tempat</option><option value="lfoto" data-i>Fotosel lampu taman</option></optgroup><optgroup data-ws="light" data-il="Teknik pengukuran" label="Teknik pengukuran"><option value="lukur" data-i>Lampu pijar seri: V &amp; A</option><option value="lct" data-i>CT + power meter 3 fasa</option><option value="lkwh" data-i>Konstanta kWh meter (putaran)</option></optgroup></select>
   <span class="vsep"></span>
-  <nav class="tabs" aria-label="Tampilan"><button id="tabS" class="on" data-i>Skema</button><button id="tabP"><span class="long" data-i>Tata letak panel</span><span class="short" data-i>Panel</span></button></nav>
+  <div class="ws" role="group" aria-label="Ruang kerja"><button id="wsM" class="on" title="Kendali motor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><path d="M9 15V9l3 4 3-4v6"/></svg><span class="lbl" data-i>Motor</span></button><button id="wsL" title="Instalasi penerangan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><span class="lbl" data-i>Penerangan</span></button></div>
+  <nav class="tabs" aria-label="Tampilan"><button id="tabD" style="display:none"><span class="long" data-i>Gambar instalasi</span><span class="short" data-i>Instalasi</span></button><button id="tabS" class="on" data-i>Skema</button><button id="tabP"><span class="long" data-i>Tata letak panel</span><span class="short" data-i>Panel</span></button><button id="tabB" style="display:none"><span class="long" data-i>Tata letak bilik</span><span class="short" data-i>Bilik</span></button></nav>
   <span class="grow"></span>
   <div class="grp">
     <button class="hb" id="bUndo" title="Urungkan (Ctrl+Z)" aria-label="Urungkan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
@@ -93,6 +99,7 @@ select.hb{max-width:200px;background:#111c33;border-color:#334155;padding-right:
   <div class="lang" role="group" aria-label="Bahasa / Language"><button id="lgID">ID</button><button id="lgEN">EN</button></div>
   <div class="runbox"><span id="clock">t = 0.0 s</span><button class="hb" id="bReset" disabled data-i>Reset</button><button id="run"><svg viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg><span data-i>Jalankan</span></button></div>
 </header>
+<div id="tbar" aria-label="Alat"></div>
 <div id="main">
 <style>
 #lib{background:var(--pn);border-right:1px solid var(--ln);overflow-y:auto;padding:12px 10px}
@@ -110,7 +117,7 @@ select.hb{max-width:200px;background:#111c33;border-color:#334155;padding-right:
 #libP .it{grid-template-columns:54px 1fr}#libP .it svg{width:54px;height:56px;background:#eceae5}
 </style>
 <div id="scrim" aria-hidden="true"></div>
-<aside id="lib"><div class="dhead mob"><b data-i>Pustaka komponen</b><button class="dclose" data-close="lib" aria-label="Tutup">×</button></div><div id="libS"><input id="q" placeholder="Cari komponen…" data-ip="Cari komponen…" aria-label="Cari komponen"><div id="libList"></div></div><div id="libP" style="display:none"></div></aside>
+<aside id="lib"><div class="dhead mob"><b data-i>Pustaka komponen</b><button class="dclose" data-close="lib" aria-label="Tutup">×</button></div><div id="libS"><input id="q" placeholder="Cari komponen…" data-ip="Cari komponen…" aria-label="Cari komponen"><div id="libList"></div></div><div id="libP" style="display:none"></div><div id="libB" style="display:none"></div><div id="libD" style="display:none"></div></aside>
 <style>
 #stage{position:relative;overflow:hidden;background:#fbfcfd}
 #cv,#lv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -120,14 +127,14 @@ select.hb{max-width:200px;background:#111c33;border-color:#334155;padding-right:
 .tbt{display:inline-flex;align-items:center;gap:6px;min-height:34px;min-width:34px;justify-content:center;padding:4px 9px;border:0;border-radius:6px;background:transparent;color:#24211e;cursor:pointer;font-weight:600;font-size:13.5px}
 .tbt:hover{background:#f1f4f8}.tbt.on{background:#0f172a;color:#fff}.tbt[disabled]{opacity:.35;cursor:default;background:transparent}
 .tbt svg{width:17px;height:17px}
-#hint{position:absolute;left:12px;right:12px;bottom:36px;font-size:12.5px;color:#5f5a54;pointer-events:none}
+#hint{display:none}
 #stbar{position:absolute;left:0;right:0;bottom:0;height:28px;display:flex;gap:16px;align-items:center;padding:0 12px;background:#f4f6f9;border-top:1px solid #dde2e8;font:600 12px var(--sans);color:#5f5a54;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden}
 #stMode{color:#fff;background:#0f172a;border-radius:4px;padding:1px 7px;font-weight:800;font-size:11px}#stMode.run{background:var(--ok)}
 #banner{position:absolute;left:50%;top:62px;transform:translateX(-50%);max-width:min(560px,90%);background:var(--red);color:#fff;padding:10px 14px;border-radius:8px;font-weight:600;display:none;box-shadow:0 4px 18px #0003;z-index:3}
 #toast{position:absolute;right:14px;bottom:40px;background:#0f172a;color:#fff;padding:10px 14px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:80%;z-index:3}
 /* simbol skema */
 .s{stroke:#1d2733;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.f{fill:#fff}.dash{stroke-dasharray:4 3;stroke-width:1.2}.en{fill:#7cf0a3}.burnt{fill:#3a3a3a}.trip{fill:#ffb3a1}.blk{fill:#1d2733}.thk{stroke-width:3}.ok{stroke:#138a3d}
+.f{fill:#fff}.dash{stroke-dasharray:4 3;stroke-width:1.2}.en{fill:#7cf0a3}.burnt{fill:#3a3a3a}.trip{fill:#ffb3a1}.blk{fill:#1d2733}.thk{stroke-width:3}.lcdK{font:700 9px ui-monospace,monospace;fill:#f8fafc}.lcdG{font:700 12px ui-monospace,monospace;fill:#7dffa8}.lcdP{font:700 8.5px ui-monospace,monospace;fill:#7dffa8}.cpath{stroke:#12c255;stroke-width:2.6;fill:none}.dotS{fill:#1d2733}.dsh{fill:none;stroke-dasharray:3 3}.ok{stroke:#138a3d}
 .running .bl.cl{stroke:#12c255;stroke-width:3}
 .lb{font:9.5px var(--sans);fill:#3b4550}.lb.b{font-weight:700}.tg{font:700 12px var(--sans);fill:#111}.tg.big{font-size:15px}.note{font:italic 600 13px var(--sans);fill:#6b645c}
 .warn{fill:#c8371e!important;font-weight:700}.warnS{stroke:#c8371e;stroke-width:2.2}
@@ -191,6 +198,8 @@ select.hb{max-width:200px;background:#111c33;border-color:#334155;padding-right:
     <rect x="-20000" y="-20000" width="40000" height="40000" fill="#eceae5"/>
     <g id="lworld"></g>
   </svg>
+  <svg id="sldv" class="sldc" xmlns="http://www.w3.org/2000/svg" style="display:none"><rect x="-20000" y="-20000" width="40000" height="40000" fill="#fbfbfa"/><g id="sworld"></g></svg>
+  <svg id="bv" class="bthc" xmlns="http://www.w3.org/2000/svg" style="display:none"><rect x="-40000" y="-40000" width="80000" height="80000" fill="#eef1f4"/><g id="bworld"></g></svg>
   <div id="tools">
     <div class="tgr mob"><button class="tbt" id="bLib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 12h16M4 19h16"/></svg><span data-i>Pustaka</span></button><button class="tbt" id="bSide" aria-label="Properti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span data-i>Properti</span></button></div>
     <div class="tgr vs">
@@ -205,6 +214,7 @@ select.hb{max-width:200px;background:#111c33;border-color:#334155;padding-right:
       <button class="tbt" id="tDup" title="Duplikat (Ctrl+D)" aria-label="Duplikat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg></button>
       <button class="tbt" id="tDel" title="Hapus (Del)" aria-label="Hapus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
     </div>
+    <div class="tgr vb" style="display:none"><button class="tbt on" id="bSel" title="Pilih / geser perangkat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 3 14 8-6 2-2 6z"/></svg><span data-i>Pilih</span></button><button class="tbt" id="bPipe" title="Gambar pipa konduit (P)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 20V10h8V4h8"/></svg><span data-i>Pipa</span></button><button class="tbt" id="bAuto" title="Tata otomatis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="7" height="7"/><rect x="14" y="4" width="7" height="7"/><rect x="3" y="14" width="18" height="6"/></svg></button><button class="tbt" id="bRoute" title="Pipa otomatis dari gambar instalasi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 21V9h10V3"/><path d="M7 14l3 -3M10 14l3-3" stroke-width="1.6"/><circle cx="14" cy="9" r="2.2"/></svg><span data-i>Pipa otomatis</span></button><button class="tbt" id="b3d" title="Tampilan 3D"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg><span>3D</span></button></div>
     <div class="tgr vp" style="display:none"><button class="tbt" id="tAuto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="7" height="7"/><rect x="14" y="4" width="7" height="7"/><rect x="3" y="14" width="18" height="6"/></svg><span data-i>Tata otomatis</span></button></div>
     <div class="tgr">
       <button class="tbt" id="zOut" title="Perkecil" aria-label="Perkecil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M8 11h6M20 20l-4-4"/></svg></button>
@@ -248,6 +258,27 @@ details{margin-top:10px;font-size:13px}#side summary{cursor:pointer;font-weight:
 .vkp{border:1px solid var(--ln);border-radius:10px;padding:10px;margin:6px 0 10px;background:var(--pn2)}.vlcd{background:#0d2016;color:#6ef59a;font:700 15px ui-monospace,monospace;border-radius:8px;padding:8px 10px;display:flex;justify-content:space-between;margin:6px 0 8px}.vlcd small{font-size:11px;opacity:.85}
 .vkp .k{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-top:4px;font-variant-numeric:tabular-nums}.vk{display:grid;grid-template-columns:1fr 1fr;gap:6px}.vk .b{justify-content:center}.vk .kg{border-color:#15803d;color:#15803d}.vk .kr{border-color:var(--red);color:var(--red)}
 .mob{display:none!important}
+
+/* ruang kerja & penerangan */
+.ws{display:flex;background:#1e293b;border-radius:9px;padding:3px;gap:2px}
+.ws button{display:flex;align-items:center;gap:6px;border:0;background:none;color:#cbd5e1;font:700 13px var(--sans);padding:6px 10px;border-radius:7px;cursor:pointer;white-space:nowrap}
+.ws button svg{width:18px;height:18px;flex:none}.ws button.on{background:#e7a36d;color:#0f172a}.ws button:not(.on):hover{background:#334155;color:#fff}
+#sldv,#bv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.ss{stroke:#1e293b;stroke-width:2.2;fill:#fff}.ss.bus{stroke-width:5}.st{font:600 13px var(--sans);fill:#1e293b}.st.b{font-weight:800}.st.mut{fill:#64748b}.st.warn{fill:#c0392b;font-weight:800}.st.live{fill:#15803d;font-weight:800}
+.sbox{fill:#fff;stroke:#94a3b8;stroke-width:1.5}.ss.o{fill:none}.ss.on{fill:#fde68a}.ss.burnt{fill:#475569}.sglow{fill:rgba(255,206,60,.35)}.sdot{fill:#1e293b}.sfill{fill:#1e293b}.st.sm{font-size:11.5px;font-weight:600;fill:#475569}.spipe{fill:none;stroke:#1e293b;stroke-width:2}.spipe.sr{stroke-dasharray:8 5;stroke:#64748b}.spipe.nil{stroke:#cbd5e1;stroke-dasharray:3 4}.stk{stroke:#b91c1c;stroke-width:1.8;fill:none}.stk.o{fill:#fff}.btk{stroke:#7f1d1d;stroke-width:12;fill:none;stroke-linecap:round}.btk.o{fill:#fff}.bpipe.au{stroke:#a8b3c2}.ptab{width:100%;border-collapse:collapse;font-size:12px}.ptab th,.ptab td{border-bottom:1px solid var(--line,#e2e8f0);padding:4px 3px;text-align:left;vertical-align:top}.ptab th{color:#64748b;font-weight:700}.ptab tr.nil td{color:#94a3b8}.sbox.over{stroke:#c0392b;stroke-width:3;fill:#fff1ef}
+.bwall{fill:#fffdf8;stroke:none}.bwall.ceil{fill:#f6f7fb}.bgrid{stroke:#e5e7eb;stroke-width:2;fill:none}.bedge{fill:none;stroke:#334155;stroke-width:8}
+.bguide{stroke:#e7a36d;stroke-width:4;stroke-dasharray:30 20}.bdim{stroke:#64748b;stroke-width:3}
+.bt{font:600 60px var(--sans);fill:#334155}.bt.b{font-weight:800;fill:#0f172a}.bt.mut{fill:#94a3b8;font-weight:700}.bt.hl{paint-order:stroke;stroke:#fff;stroke-width:14px;stroke-linejoin:round}
+.bdev{fill:#fff;stroke:#475569;stroke-width:4}.bhit{fill:transparent;stroke:none}.bitem{cursor:move}.bitem.sel .bhit{stroke:#2563eb;stroke-width:6;stroke-dasharray:24 14}
+.running .bitem{cursor:default}.running .bitem.ia{cursor:pointer}
+.bpipe{fill:none;stroke:#94a3b8;stroke-width:22;stroke-linejoin:round;stroke-linecap:round;opacity:.9;cursor:pointer}.bpipe.sel{stroke:#2563eb}.bpipe.draft{stroke:#e7a36d;stroke-dasharray:40 20;pointer-events:none}
+.bwall.front{fill:#e8edf3}.b3front{fill:#9aa5b1;fill-opacity:.55;stroke:#475569;stroke-width:3}.b3floor{fill:#d8dde4;stroke:#64748b;stroke-width:3}.b3wall{stroke:#475569;stroke-width:3}.b3wall.b{fill:#fffaf0}.b3wall.l{fill:#f4efe4}.b3wall.r{fill:#efe9dc}.b3wall.c{fill:#f8fafc}.b3pipe{fill:none;stroke:#94a3b8;stroke-width:12;stroke-linejoin:round;opacity:.9}
+.chk{font-size:13px;padding:6px 10px;border-radius:7px;margin:4px 0;border:1px solid var(--ln)}.chk.ok{background:light-dark(#f0fdf4,#052e16);border-color:#86efac}.chk.bad{background:light-dark(#fff1ef,#3b0d0d);border-color:#fca5a5}
+#libB .list{display:grid;gap:4px}#libB .it{display:flex;gap:10px;align-items:center;text-align:left;width:100%;border:1px solid var(--ln);background:var(--pn);border-radius:8px;padding:8px;font-size:13.5px;cursor:pointer;color:var(--ink)}#libB .it.on{border-color:var(--ac);background:light-dark(#fff5ec,#2d1d10)}#libB .it.placed{opacity:.8}
+.bico{width:26px;height:26px;border-radius:6px;background:#e2e8f0;flex:none;border:2px solid #64748b}.bico.lampu{border-radius:50%;background:#fde68a}.bico.kwh,.bico.kwh3{background:#cbd5e1}.bico.phb{background:#f1f5f9;border-width:3px}.bico.tdos{border-radius:50%}
+.warnT{color:#c0392b}.legend{display:grid;gap:6px}.legend .lg{display:flex;align-items:center;gap:10px;font-size:13.5px}.legend svg{background:#fff;border:1px solid var(--ln);border-radius:6px}
+@media (max-width:1700px){.ws .lbl{display:none}.ws button{padding:6px 8px}body.wsLight .tabs .long{display:none}body.wsLight .tabs .short{display:inline}body.wsLight select.hb{max-width:170px}}
+body.wsLight #monSec{display:none!important}
 #scrim{display:none;position:fixed;inset:0;background:#0f172a66;z-index:14}
 .dhead{align-items:center;justify-content:space-between;padding:2px 4px 10px;font-size:15px}
 .dclose{border:0;background:var(--pn2);width:36px;height:36px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer;color:var(--ink)}
@@ -772,7 +803,7 @@ function solve(circ, sim, opt) {
     const uf = new UF();
     for (const w of circ.wires) uf.u(w.a, w.b);
     const S = { dev, coil: t => !!coilOn[t], tout: t => timerOut(sim, tdef, t, !!coilOn[t]), ol: t => !!olTrip[t], olStop: t => !!olStop[t], cnt: t => cdef[t] != null && ((sim.cnt || {})[t] || 0) >= cdef[t] };
-    for (const c of comps) { const L = DEF[c.type].links; if (L) for (const [x, y] of L(c, S)) uf.u(K(c.id, x), K(c.id, y)); }
+    for (const c of comps) { const D = DEF[c.type], L = D.links; if (L) for (const [x, y] of L(c, S)) { if (opt && opt.nomete && D.mp && D.mp.some(([p, q]) => (p === x && q === y) || (p === y && q === x))) continue; uf.u(K(c.id, x), K(c.id, y)); } }
     const pot = new Map(), add = (k, p) => { const r = uf.f(k); let s = pot.get(r); if (!s) pot.set(r, s = new Set()); s.add(p); };
     for (const c of comps) {
       if (c.type === 'src3') for (const t of ['L1', 'L2', 'L3', 'N', 'PE']) add(K(c.id, t), t);
@@ -992,15 +1023,17 @@ function tick(circ, sim, dt) {
   for (const t of new Set([...Object.keys(sim.coilOn), ...Object.keys(r.coilOn)])) if (!!sim.coilOn[t] !== !!r.coilOn[t]) log(`${t} ${r.coilOn[t] ? 'ON' : 'OFF'}`, r.coilOn[t] ? 'on' : '');
   sim.coilOn = r.coilOn;
   if (sim.log.length > 400) sim.log.splice(0, sim.log.length - 400);
-  measure(circ, sim, r);
+  measure(circ, sim, r, dt, log);
   sim.last = r; return r;
 }
 // pengukuran: amperemeter (beban yang kehilangan suplai bila amperemeter dibuka), frekuensi, urutan fasa
 function fedOf(c, r) { const D = DEF[c.type]; if (MOT.has(c.type)) return ['run', 'Y', 'D', 'brake'].includes((r.mot[c.id] || {}).mode); if (c.type === 'vfd') return !!(r.vfd[c.id] || {}).pow; if (c.type === 'psu') return (r.psu[c.id] || 0) >= 190; if (!D.load || D.meter) return false; const U = +c.props.Uc || 230, v = r.loadV[c.id] || 0; return v >= U * 0.85 && v <= U * 1.15; }
 function loadI(c, sim, r) { const d = sim.dev[c.id] || {}; if (MOT.has(c.type)) return Math.abs(d.I || 0); if (c.type === 'vfd') return Math.max(0.1, (d.Io || 0) * ((r.vfd[c.id] || {}).three ? 0.8 : 1.7)); if (c.type === 'psu') return 0.35; const U = +c.props.Uc || 230, k = U === 24 ? 230 / 24 : U === 400 ? 230 / 400 : 1; return k * (c.type === 'kcoil' ? 0.08 : c.type === 'lamp' || c.type === 'pblamp' ? 0.03 : c.type === 'sol' ? 0.15 : c.type === 'horn' ? 0.06 : 0.025); }
-function measure(circ, sim, r) {
+function measure(circ, sim, r, dt, log) {
   const comps = circ.comps.filter(c => DEF[c.type]); r.amp = {}; r.freq = {}; r.psq = {};
-  const ams = comps.filter(c => c.type === 'am');
+  if (typeof measureAC === 'function') measureAC(circ, sim, r, dt || 0, log);
+  for (const a of comps.filter(c => c.type === 'am')) if (r.ac && r.ac[a.id]) r.amp[a.id] = r.ac[a.id].I;
+  const ams = comps.filter(c => c.type === 'am' && !(r.ac && r.ac[c.id]));
   if (ams.length) { const fed0 = comps.filter(c => fedOf(c, r)); for (const a of ams) { const d = sim.dev[a.id] || (sim.dev[a.id] = {}); d.open = true; const r2 = solve(circ, sim, { freeze: true }); delete d.open; let I = 0; for (const c of fed0) if (!fedOf(c, r2)) I += loadI(c, sim, r); r.amp[a.id] = I; } }
   const hz = p => !p || p === 'X' ? null : isL(p) ? 50 : p.startsWith('V:') ? ((sim.dev[p.split(':')[1]] || {}).f || 0) : null;
   for (const c of comps.filter(c => c.type === 'fm')) { const a = r.potOf(c.id + ':a'), b = r.potOf(c.id + ':b'), fa = hz(a), fb = hz(b); r.freq[c.id] = a && b && a !== b ? (fa != null ? fa : fb != null ? fb : 0) : 0; }
@@ -1166,6 +1199,274 @@ const EXAMPLES = {
     ['14.b', '24.p'], ['16.b', '24.p', [[760, 800]]], ['20.b', '24.p', [[840, 800]]], ['23.b', '24.p', [[920, 800]]]
   ]),
 };
+
+/* ===== ContactorSim 1.2 — pengukuran AC fasor, beban pijar, CT, power meter, kWh, instalasi penerangan, cam switch ===== */
+// ---------- bilangan kompleks ----------
+const cx = (re, im = 0) => ({ re, im });
+const cadd = (a, b) => cx(a.re + b.re, a.im + b.im), csub = (a, b) => cx(a.re - b.re, a.im - b.im), cmul = (a, b) => cx(a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re);
+const cdiv = (a, b) => { const d = b.re * b.re + b.im * b.im || 1e-30; return cx((a.re * b.re + a.im * b.im) / d, (a.im * b.re - a.re * b.im) / d); };
+const cabs = a => Math.hypot(a.re, a.im), cpol = (m, deg) => cx(m * Math.cos(deg * Math.PI / 180), m * Math.sin(deg * Math.PI / 180)), cconj = a => cx(a.re, -a.im), cscale = (a, k) => cx(a.re * k, a.im * k);
+const PHASOR = { L1: cpol(230, 0), L2: cpol(230, -120), L3: cpol(230, 120), N: cx(0), PE: cx(0) };
+const GBIG = 1e4;
+const Yof = (U, S, pf) => { if (!(S > 0) || !(U > 0)) return null; const g = S / (U * U), phi = Math.acos(Math.min(1, Math.max(0.01, pf))); return cx(g * Math.cos(phi), -g * Math.sin(phi)); };
+const ratPrim = s => { const m = String(s || '').match(/(\d+(?:[.,]\d+)?)\s*\/\s*5/); return m ? parseFloat(m[1].replace(',', '.')) : 5; };
+const ratIn = s => { const m = String(s || '').match(/(\d+(?:[.,]\d+)?)/); return m ? parseFloat(m[1].replace(',', '.')) : 10; };
+const ratMag = s => { const c = String(s || '').trim()[0]; return c === 'B' ? 5 : c === 'D' ? 20 : c === 'K' ? 12 : 10; };
+const fmtA = I => (I < 10 ? I.toFixed(2) : I < 100 ? I.toFixed(1) : I.toFixed(0));
+const fmtW = P => (Math.abs(P) >= 1000 ? (P / 1000).toFixed(2) + ' kW' : P.toFixed(0) + ' W');
+
+// ---------- gambar bantu ----------
+const CTR = ['50/5', '75/5', '100/5', '150/5', '200/5', '250/5', '300/5', '400/5', '600/5', '800/5'];
+const F_W = { k: 'W', l: 'Daya lampu (W)', t: 'num', min: 1, max: 20000, step: 5, live: 1 };
+function bulbDraw(c, v) {
+  const h = H(c.rot || 0), br = Math.max(0, Math.min(1.6, v.br || 0)), on = br > 0.03 && !v.burnt, gl = `rgba(255,${Math.round(200 + 40 * Math.min(1, br))},${Math.round(60 + 80 * Math.min(1, br))},`;
+  let s = h.ln(0, -40, 0, -15) + h.ln(0, 15, 0, 40);
+  if (on) s += `<circle r="${18 + 14 * Math.min(1.4, br)}" style="fill:${gl}${(0.18 + 0.32 * Math.min(1, br)).toFixed(2)})"/>`;
+  s += `<circle r="15" class="s" style="fill:${v.burnt ? '#3a3a3a' : on ? gl + (0.55 + 0.45 * Math.min(1, br)).toFixed(2) + ')' : '#fff'}"/>`;
+  s += `<path d="M-7,6 L-7,-1 C-7,-9 7,-9 7,-1 L7,6" class="s" style="fill:none"/>` + `<path d="M-5,-2 q2.5,-4 5,0 t5,0" class="s" style="fill:none;stroke-width:1.4"/>`;
+  if (v.burnt) s += h.ln(-6, -6, 6, 6, 'warnS') + h.ln(6, -6, -6, 6, 'warnS');
+  return s + h.tx(5, -31, 'X1') + h.tx(5, 31, 'X2') + tagT(h, 20, -10, c.props.tag) + h.tx(20, 4, c.props.W + ' W', 'start', 'lb b') + (v.ac ? h.tx(20, 17, v.burnt ? tr('PUTUS') : Math.round(v.ac.V) + ' V · ' + fmtW(v.ac.P), 'start', v.burnt ? 'lb warn' : 'lb') : '');
+}
+function boxPaths(c, v, ins, outs, map, title) {
+  // blok berisi jalur internal: ins/outs = [[id,x,label]], map = [[inId,outId]] untuk posisi aktif
+  const h = H(c.rot || 0), xs = [...ins, ...outs].map(t => t[1]), x0 = Math.min(...xs) - 16, x1 = Math.max(...xs) + 16;
+  let s = h.rc(x0, -22, x1 - x0, 44, 'f');
+  for (const [id, x, l] of ins) s += h.ln(x, -40, x, -22) + h.tx(x + 3, -31, l);
+  for (const [id, x, l] of outs) s += h.ln(x, 22, x, 40) + h.tx(x + 3, 31, l);
+  for (const [a, b] of map) { const xa = ins.find(t => t[0] === a)[1], xb = outs.find(t => t[0] === b)[1]; s += `<polyline points="${xa},-22 ${xa},-8 ${xb},8 ${xb},22" class="s cpath"/>`; }
+  return s + tagT(h, x1 + 4, -10, c.props.tag) + h.tx(x1 + 4, 6, title, 'start', 'lb b');
+}
+const CAMPOS = p => p < 0 ? '1' : p > 0 ? '2' : '0';
+
+Object.assign(DEF, {
+  /* ---------- BEBAN PIJAR & PENERANGAN ---------- */
+  bulb: {
+    n: 'Lampu pijar (bohlam, daya diatur)', cat: 'Instalasi penerangan', pre: 'E', d: { W: 60, Uc: '230' }, terms: () => T2('X1', 'X2'), box: { x: -34, y: -42, w: 110, h: 84 }, load: ['a', 'b'],
+    f: [F_TAG, F_W, { k: 'Uc', l: 'Tegangan nominal (V)', t: 'sel', o: ['230', '110', '400'] }], draw: bulbDraw,
+  },
+  sock: {
+    n: 'Stopkontak + beban colokan', cat: 'Instalasi penerangan', pre: 'X', d: { W: 300, pf: 1, fn: 'Setrika' }, box: { x: -40, y: -42, w: 120, h: 84 }, load: ['L', 'N'],
+    terms: () => [{ id: 'L', x: -20, y: -40, l: 'L' }, { id: 'N', x: 0, y: -40, l: 'N' }, { id: 'PE', x: 20, y: -40, l: 'PE' }],
+    f: [F_TAG, { k: 'fn', l: 'Nama beban', t: 'text' }, { k: 'W', l: 'Daya beban (W, 0 = kosong)', t: 'num', min: 0, max: 5000, step: 10, live: 1 }, { k: 'pf', l: 'Faktor daya (cos φ)', t: 'num', min: 0.3, max: 1, step: 0.05, live: 1 }],
+    draw(c, v) { const h = H(c.rot || 0), on = v.ac && v.ac.P > 1; return h.ln(-20, -40, -20, -8) + h.ln(0, -40, 0, -14) + h.ln(20, -40, 20, -8) + `<path d="M-24,-8 A24,24 0 0 0 24,-8 Z" class="s f"/>` + h.ln(-8, -8, -8, 4) + h.ln(8, -8, 8, 4) + h.ln(-24, -8, 24, -8) + (+c.props.W > 0 ? `<rect x="-10" y="14" width="20" height="12" rx="2" class="s" style="fill:${on ? '#ffd60a' : '#e5e7eb'}"/>` : '') + tagT(h, 30, -10, c.props.tag) + h.tx(30, 4, (+c.props.W > 0 ? (c.props.fn || '') + ' ' + c.props.W + ' W' : tr('kosong')), 'start', 'lb') + (v.ac && v.ac.P > 1 ? h.tx(30, 17, fmtA(v.ac.I) + ' A', 'start', 'lb b') : ''); },
+  },
+  sw1: { n: 'Saklar tunggal (SPST)', cat: 'Instalasi penerangan', pre: 'S', d: {}, terms: () => T2('L', '1'), box: B1, f: [F_TAG], btn: 'tog', links: (c, S) => S.dev(c.id).on ? [['a', 'b']] : [],
+    draw(c, v) { const h = H(c.rot || 0), k = contact(h, 0, 'no', !!v.on, ''); return k.s + h.ci(0, 16, 2.6, 'dotS') + lblT(h, 0, 'L', '1') + tagT(h, 14, -6, c.props.tag) + h.tx(14, 9, v.on ? 'ON' : 'OFF', 'start', v.on ? 'lb b ok2' : 'lb'); } },
+  sw2: { n: 'Saklar seri / ganda (2 lampu)', cat: 'Instalasi penerangan', pre: 'S', d: {}, btn: 'dual', box: { x: -40, y: -42, w: 100, h: 84 }, f: [F_TAG],
+    terms: () => [{ id: 'L', x: 0, y: -40, l: 'L' }, { id: '1', x: -20, y: 40, l: '1' }, { id: '2', x: 20, y: 40, l: '2' }],
+    links: (c, S) => { const d = S.dev(c.id), r = []; if (d.on) r.push(['L', '1']); if (d.on2) r.push(['L', '2']); return r; },
+    draw(c, v) { const h = H(c.rot || 0); let s = h.ln(0, -40, 0, -24) + h.ln(-20, -24, 20, -24); for (const [dx, on] of [[-20, v.on], [20, v.on2]]) { s += h.ln(dx, -24, dx, -16) + h.ln(dx, 40, dx, 16) + h.ln(dx, 16, on ? dx : dx - 12, on ? -16 : -12, 'bl' + (on ? ' cl' : '')); } return s + h.tx(4, -31, 'L') + h.tx(-16, 31, '1') + h.tx(24, 31, '2') + tagT(h, 30, -6, c.props.tag) + h.tx(30, 9, (v.on ? '1' : '–') + ' ' + (v.on2 ? '2' : '–'), 'start', 'lb b'); } },
+  sw2w: { n: 'Saklar tukar / hotel (SPDT)', cat: 'Instalasi penerangan', pre: 'S', d: {}, btn: 'tog', box: { x: -40, y: -42, w: 100, h: 84 }, f: [F_TAG],
+    terms: () => [{ id: 'C', x: 0, y: -40, l: 'C' }, { id: '1', x: -20, y: 40, l: '1' }, { id: '2', x: 20, y: 40, l: '2' }],
+    links: (c, S) => S.dev(c.id).on ? [['C', '2']] : [['C', '1']],
+    draw(c, v) { const h = H(c.rot || 0); return h.ln(0, -40, 0, -14) + h.ln(-20, 40, -20, 14) + h.ln(20, 40, 20, 14) + h.ln(0, -14, v.on ? 19 : -19, 12, 'bl cl') + h.ci(0, -14, 2.6, 'dotS') + h.tx(4, -31, 'C') + h.tx(-16, 31, '1') + h.tx(24, 31, '2') + tagT(h, 30, -6, c.props.tag) + h.tx(30, 9, tr('posisi') + ' ' + (v.on ? '2' : '1'), 'start', 'lb'); } },
+  swx: { n: 'Saklar silang (intermediate)', cat: 'Instalasi penerangan', pre: 'S', d: {}, btn: 'tog', box: { x: -40, y: -42, w: 104, h: 84 }, f: [F_TAG],
+    terms: () => [{ id: 'a1', x: -20, y: -40, l: '1' }, { id: 'a2', x: 20, y: -40, l: '2' }, { id: 'b1', x: -20, y: 40, l: '3' }, { id: 'b2', x: 20, y: 40, l: '4' }],
+    links: (c, S) => S.dev(c.id).on ? [['a1', 'b2'], ['a2', 'b1']] : [['a1', 'b1'], ['a2', 'b2']],
+    draw(c, v) { const h = H(c.rot || 0); let s = h.ln(-20, -40, -20, -16) + h.ln(20, -40, 20, -16) + h.ln(-20, 40, -20, 16) + h.ln(20, 40, 20, 16); s += v.on ? h.ln(-20, -16, 20, 16, 'bl cl') + h.ln(20, -16, -20, 16, 'bl cl') : h.ln(-20, -16, -20, 16, 'bl cl') + h.ln(20, -16, 20, 16, 'bl cl'); s += h.rc(-28, -20, 56, 40, 'dsh'); return s + h.tx(-16, -31, '1') + h.tx(24, -31, '2') + h.tx(-16, 31, '3') + h.tx(24, 31, '4') + tagT(h, 32, -6, c.props.tag) + h.tx(32, 9, v.on ? tr('silang') : tr('lurus'), 'start', 'lb'); } },
+  photo: { n: 'Sensor fotosel (photocell)', cat: 'Instalasi penerangan', pre: 'B', d: { Uc: '230' }, btn: 'tog', coil: 1, load: ['L', 'N'], box: { x: -40, y: -42, w: 120, h: 84 }, f: [F_TAG],
+    terms: () => [{ id: 'L', x: -20, y: -40, l: 'L' }, { id: 'N', x: 20, y: -40, l: 'N' }, { id: 'Ld', x: -20, y: 40, l: tr('Beban') }],
+    links: (c, S) => S.coil(c.props.tag) && S.dev(c.id).on ? [['L', 'Ld']] : [],
+    draw(c, v) { const h = H(c.rot || 0), dark = !!v.on; return h.ln(-20, -40, -20, -20) + h.ln(20, -40, 20, -20) + h.ln(-20, 40, -20, 20) + h.rc(-32, -20, 64, 40, 'f') + `<circle cx="10" cy="0" r="9" class="s" style="fill:${dark ? '#1e293b' : '#fde68a'}"/>` + `<path d="M4,-4 l12,8" class="s"/>` + h.ln(-30, -16, -18, -6) + h.ln(-26, -18, -14, -8) + `<rect x="-22" y="-4" width="8" height="12" class="s ${v.en && dark ? 'en' : 'f'}"/>` + tagT(h, 36, -10, c.props.tag) + h.tx(36, 5, dark ? tr('GELAP → ON') : tr('TERANG'), 'start', dark ? 'lb b' : 'lb'); } },
+  jb: { n: 'Kotak sambung (T-dos)', cat: 'Instalasi penerangan', pre: 'J', d: {}, box: { x: -44, y: -44, w: 88, h: 88 }, f: [F_TAG],
+    terms: () => [{ id: 'n', x: 0, y: -40, l: '' }, { id: 's', x: 0, y: 40, l: '' }, { id: 'w', x: -40, y: 0, l: '' }, { id: 'e', x: 40, y: 0, l: '' }], links: () => [['n', 's'], ['n', 'w'], ['n', 'e']],
+    draw(c) { const h = H(c.rot || 0); return h.ln(0, -40, 0, -12) + h.ln(0, 12, 0, 40) + h.ln(-40, 0, -12, 0) + h.ln(12, 0, 40, 0) + h.ci(0, 0, 12, 'f') + h.ci(0, 0, 3, 'dotS') + tagT(h, 16, -20, c.props.tag); } },
+  /* ---------- kWh METER ---------- */
+  kwh1: { n: 'kWh meter analog 1 fasa (piringan)', cat: 'Alat ukur', pre: 'P', d: { C: 900, start: 1234.5 }, box: { x: -40, y: -42, w: 150, h: 84 }, meter: 1, mp: [['Li', 'Lo'], ['Ni', 'No']],
+    terms: () => [{ id: 'Li', x: -20, y: -40, l: 'L in' }, { id: 'Ni', x: 20, y: -40, l: 'N in' }, { id: 'Lo', x: -20, y: 40, l: 'L out' }, { id: 'No', x: 20, y: 40, l: 'N out' }],
+    f: [F_TAG, { k: 'C', l: 'Konstanta (putaran/kWh)', t: 'num', min: 100, max: 3000, step: 25 }, { k: 'start', l: 'Angka awal (kWh)', t: 'num', min: 0, step: 0.1 }],
+    links: () => [['Li', 'Lo'], ['Ni', 'No']],
+    draw(c, v) { const h = H(c.rot || 0), m = v.kwh || {}, ang = m.rot || 0; return h.ln(-20, -40, -20, -24) + h.ln(20, -40, 20, -24) + h.ln(-20, 40, -20, 24) + h.ln(20, 40, 20, 24) + h.rc(-34, -24, 68, 48, 'f') + `<rect x="-26" y="-19" width="52" height="11" rx="1.5" style="fill:#111827"/>` + `<text x="0" y="-13" text-anchor="middle" dominant-baseline="central" class="lcdK">${(+c.props.start + (m.kwh || 0)).toFixed(1).padStart(7, '0')}</text>` + `<ellipse cx="0" cy="8" rx="20" ry="5" class="s" style="fill:#cbd5e1"/>` + `<line x1="${(18 * Math.cos(ang)).toFixed(1)}" y1="${(8 + 4.5 * Math.sin(ang)).toFixed(1)}" x2="0" y2="8" style="stroke:#c0392b;stroke-width:2.4"/>` + h.tx(-30, 18, 'kWh', 'start', 'lb b') + tagT(h, 40, -10, c.props.tag) + h.tx(40, 5, m.P != null ? fmtW(m.P) : c.props.C + ' put/kWh', 'start', 'lb b') + h.tx(40, 18, m.P != null ? c.props.C + ' put/kWh' : '', 'start', 'lb'); } },
+  kwhd1: { n: 'kWh meter digital 1 fasa', cat: 'Alat ukur', pre: 'P', d: { imp: 1600, start: 0 }, box: { x: -40, y: -42, w: 150, h: 84 }, meter: 1, mp: [['Li', 'Lo'], ['Ni', 'No']],
+    terms: () => [{ id: 'Li', x: -20, y: -40, l: 'L in' }, { id: 'Ni', x: 20, y: -40, l: 'N in' }, { id: 'Lo', x: -20, y: 40, l: 'L out' }, { id: 'No', x: 20, y: 40, l: 'N out' }],
+    f: [F_TAG, { k: 'imp', l: 'Konstanta LED (imp/kWh)', t: 'num', min: 100, max: 10000, step: 100 }, { k: 'start', l: 'Angka awal (kWh)', t: 'num', min: 0, step: 0.01 }],
+    links: () => [['Li', 'Lo'], ['Ni', 'No']],
+    draw(c, v) { const h = H(c.rot || 0), m = v.kwh || {}; return h.ln(-20, -40, -20, -24) + h.ln(20, -40, 20, -24) + h.ln(-20, 40, -20, 24) + h.ln(20, 40, 20, 24) + h.rc(-34, -24, 68, 48, 'f') + `<rect x="-28" y="-18" width="56" height="20" rx="2" style="fill:#1f3b2c"/>` + `<text x="24" y="-8" text-anchor="end" dominant-baseline="central" class="lcdG">${(+c.props.start + (m.kwh || 0)).toFixed(2)}</text>` + `<circle cx="-22" cy="13" r="3" style="fill:${m.led ? '#ff3b30' : '#7f1d1d'}"/>` + h.tx(-16, 13, 'imp', 'start', 'lb') + h.tx(28, 13, 'kWh', 'end', 'lb b') + tagT(h, 40, -10, c.props.tag) + h.tx(40, 5, m.P != null ? fmtW(m.P) : c.props.imp + ' imp/kWh', 'start', 'lb b') + h.tx(40, 18, m.P != null ? fmtA(m.I || 0) + ' A' : '', 'start', 'lb'); } },
+  kwhd3: { n: 'kWh meter digital 3 fasa', cat: 'Alat ukur', pre: 'P', d: { imp: 800, start: 0 }, box: { x: -60, y: -42, w: 180, h: 84 }, meter: 1, mp: [['L1i', 'L1o'], ['L2i', 'L2o'], ['L3i', 'L3o'], ['Ni', 'No']],
+    terms: () => ['L1', 'L2', 'L3', 'N'].flatMap((t, i) => [{ id: t + 'i', x: -40 + 20 * i, y: -40, l: t }, { id: t + 'o', x: -40 + 20 * i, y: 40, l: t }]),
+    f: [F_TAG, { k: 'imp', l: 'Konstanta LED (imp/kWh)', t: 'num', min: 100, max: 10000, step: 100 }, { k: 'start', l: 'Angka awal (kWh)', t: 'num', min: 0, step: 0.01 }],
+    links: () => [['L1i', 'L1o'], ['L2i', 'L2o'], ['L3i', 'L3o'], ['Ni', 'No']],
+    draw(c, v) { const h = H(c.rot || 0), m = v.kwh || {}; let s = [-40, -20, 0, 20].map(x => h.ln(x, -40, x, -24) + h.ln(x, 40, x, 24)).join('') + h.rc(-54, -24, 92, 48, 'f') + `<rect x="-46" y="-18" width="76" height="20" rx="2" style="fill:#1f3b2c"/>` + `<text x="26" y="-8" text-anchor="end" dominant-baseline="central" class="lcdG">${(+c.props.start + (m.kwh || 0)).toFixed(2)}</text>` + `<circle cx="-40" cy="13" r="3" style="fill:${m.led ? '#ff3b30' : '#7f1d1d'}"/>` + h.tx(32, 13, 'kWh 3~', 'end', 'lb b');
+      return s + tagT(h, 44, -10, c.props.tag) + h.tx(44, 5, m.P != null ? fmtW(m.P) : c.props.imp + ' imp/kWh', 'start', 'lb b'); } },
+  /* ---------- CT & ALAT UKUR PANEL ---------- */
+  ct: { n: 'Trafo arus (CT) .../5 A', cat: 'Alat ukur', pre: 'T', d: { rat: '100/5' }, box: { x: -30, y: -42, w: 110, h: 84 }, meter: 1, mp: [['P1', 'P2']],
+    terms: () => [{ id: 'P1', x: 0, y: -40, l: 'P1' }, { id: 'P2', x: 0, y: 40, l: 'P2' }, { id: 'S1', x: 40, y: -20, l: 'S1' }, { id: 'S2', x: 40, y: 20, l: 'S2' }],
+    f: [F_TAG, { k: 'rat', l: 'Rasio CT', t: 'sel', o: CTR }], links: () => [['P1', 'P2']],
+    draw(c, v) { const h = H(c.rot || 0), m = v.ct || {}; return h.ln(0, -40, 0, 40, 'thk') + `<ellipse cx="0" cy="0" rx="14" ry="7" class="s" style="fill:none"/>` + `<ellipse cx="0" cy="0" rx="14" ry="7" transform="translate(0 4)" class="s" style="fill:none"/>` + h.pl([[14, 2], [24, 2], [24, -20], [40, -20]]) + h.pl([[14, 6], [24, 6], [24, 20], [40, 20]]) + h.tx(26, -27, 'S1') + h.tx(26, 27, 'S2') + h.tx(-12, -24, 'P1') + h.tx(-12, 24, 'P2') + tagT(h, 46, -6, c.props.tag) + h.tx(46, 8, m.open ? tr('SEKUNDER TERBUKA!') : c.props.rat + ' A', 'start', m.open ? 'lb b warn' : 'lb'); } },
+  ampa: { n: 'Amperemeter panel analog (CT .../5 A)', cat: 'Alat ukur', pre: 'P', d: { sc: '100/5' }, terms: () => T2('', ''), box: B1, meter: 1, mp: [['a', 'b']],
+    f: [F_TAG, { k: 'sc', l: 'Skala (rasio CT)', t: 'sel', o: ['5 A (langsung)', ...CTR] }], links: () => [['a', 'b']],
+    draw(c, v) { const h = H(c.rot || 0), M = ratPrim(c.props.sc), X = v.I || 0, a = -60 + 120 * Math.min(1.08, X / M); return h.ln(0, -40, 0, -16) + h.ln(0, 16, 0, 40) + h.rc(-16, -16, 32, 32, 'f') + `<path d="M-11,6 A12,12 0 0 1 11,6" class="s" style="fill:none"/>` + `<line x1="0" y1="7" x2="0" y2="-7" transform="rotate(${a.toFixed(1)} 0 7)" style="stroke:#c0392b;stroke-width:1.6"/>` + h.tx(0, 11, 'A', 'middle', 'lb b') + tagT(h, 20, -10, c.props.tag) + h.tx(20, 4, '0–' + M + ' A', 'start', 'lb') + h.tx(20, 17, fmtA(X) + ' A', 'start', 'lb b'); } },
+  pm: { n: 'Power meter digital 3 fasa (PM)', cat: 'Alat ukur', pre: 'P', d: { ct: '100/5', sys: '3P4W' }, box: { x: -80, y: -42, w: 220, h: 84 }, meter: 1, mp: [['I1a', 'I1b'], ['I2a', 'I2b'], ['I3a', 'I3b']],
+    terms: () => [['V1', -60], ['V2', -40], ['V3', -20], ['VN', 0]].map(([id, x]) => ({ id, x, y: -40, l: id })).concat([['I1a', -60, 'I1+'], ['I1b', -40, 'I1−'], ['I2a', -20, 'I2+'], ['I2b', 0, 'I2−'], ['I3a', 20, 'I3+'], ['I3b', 40, 'I3−']].map(([id, x, l]) => ({ id, x, y: 40, l }))),
+    f: [F_TAG, { k: 'ct', l: 'Setelan rasio CT', t: 'sel', o: ['5/5 (langsung)', ...CTR] }, { k: 'sys', l: 'Sistem', t: 'sel', o: ['3P4W', '1P2W'] }],
+    links: () => [['I1a', 'I1b'], ['I2a', 'I2b'], ['I3a', 'I3b']],
+    draw(c, v) { const h = H(c.rot || 0), m = v.pm; let s = [-60, -40, -20, 0].map(x => h.ln(x, -40, x, -24)).join('') + [-60, -40, -20, 0, 20, 40].map(x => h.ln(x, 40, x, 24)).join('') + h.rc(-72, -24, 128, 48, 'f') + `<rect x="-66" y="-19" width="116" height="38" rx="2" style="fill:#0f2a1f"/>`;
+      const L = m ? [`${m.V.map(x => x.toFixed(0)).join(' ')} V`, `${m.I.map(fmtA).join(' ')} A`, `${fmtW(m.P)}  PF ${m.PF.toFixed(2)}`] : ['--- V', '--- A', '--- kW'];
+      s += L.map((t, i) => `<text x="-62" y="${-11 + i * 11}" dominant-baseline="central" class="lcdP">${esc(t)}</text>`).join('');
+      return s + h.tx(-56, -31, 'V1') + h.tx(-36, -31, 'V2') + h.tx(-16, -31, 'V3') + h.tx(4, -31, 'VN') + tagT(h, 60, -10, c.props.tag) + h.tx(60, 5, 'CT ' + c.props.ct, 'start', 'lb') + h.tx(60, 18, m ? (m.kwh || 0).toFixed(3) + ' kWh' : '', 'start', 'lb b'); } },
+  /* ---------- CAM SWITCH ---------- */
+  camfr: { n: 'Cam switch 1-0-2 maju-mundur (3 kutub)', cat: 'Tombol & Saklar', pre: 'S', d: {}, btn: 'pos', box: { x: -40, y: -42, w: 150, h: 84 }, f: [F_TAG],
+    terms: () => T6(), links: (c, S) => { const p = S.dev(c.id).pos || 0; return p < 0 ? L3 : p > 0 ? [['1', '2'], ['3', '6'], ['5', '4']] : []; },
+    draw(c, v) { const p = v.pos || 0; return boxPaths(c, v, [['1', -20, '1'], ['3', 0, '3'], ['5', 20, '5']], [['2', -20, '2'], ['4', 0, '4'], ['6', 20, '6']], p < 0 ? L3 : p > 0 ? [['1', '2'], ['3', '6'], ['5', '4']] : [], tr('posisi') + ' ' + CAMPOS(p) + (p < 0 ? ' · ' + tr('MAJU') : p > 0 ? ' · ' + tr('MUNDUR') : ' · OFF')); } },
+  cam12: { n: 'Cam switch 1-0-2 dua keluaran (3 kutub)', cat: 'Tombol & Saklar', pre: 'S', d: {}, btn: 'pos', box: { x: -100, y: -42, w: 260, h: 84 }, f: [F_TAG],
+    terms: () => [['1', -20], ['3', 0], ['5', 20]].map(([id, x]) => ({ id, x, y: -40, l: id })).concat([['2', -80], ['4', -60], ['6', -40], ['8', 40], ['10', 60], ['12', 80]].map(([id, x]) => ({ id, x, y: 40, l: id }))),
+    links: (c, S) => { const p = S.dev(c.id).pos || 0; return p < 0 ? [['1', '2'], ['3', '4'], ['5', '6']] : p > 0 ? [['1', '8'], ['3', '10'], ['5', '12']] : []; },
+    draw(c, v) { const p = v.pos || 0; return boxPaths(c, v, [['1', -20, '1'], ['3', 0, '3'], ['5', 20, '5']], [['2', -80, '2'], ['4', -60, '4'], ['6', -40, '6'], ['8', 40, '8'], ['10', 60, '10'], ['12', 80, '12']], p < 0 ? [['1', '2'], ['3', '4'], ['5', '6']] : p > 0 ? [['1', '8'], ['3', '10'], ['5', '12']] : [], tr('posisi') + ' ' + CAMPOS(p)); } },
+});
+// cabang ukur pada pengaman (untuk arus & beban lebih)
+DEF.mcb1.mp = [['a', 'b']]; DEF.fuse.mp = [['a', 'b']]; DEF.mcb2.mp = [['1', '2'], ['3', '4']]; DEF.rccb.mp = [['1', '2'], ['3', '4']]; DEF.mcb3.mp = L3; DEF.am.mp = [['a', 'b']];
+
+// ---------- analisis rangkaian AC (fasor) ----------
+const EL = { kcoil: [9, .35], rcoil: [2, .5], tcoil: [2, .9], h3cr: [2, .9], h3cr8: [2, .9], ccoil: [2, .6], crst: [2, .6], lamp: [1.5, .9], horn: [6, .8], sol: [10, .4], pblamp: [1, .9], photo: [1, .9] };
+function acSolve(circ, sim, r) {
+  const comps = circ.comps.filter(c => DEF[c.type]);
+  const r2 = solve(circ, sim, { freeze: true, nomete: true }), f2 = k => r2.uf.f(k);
+  const fixed = new Map(); let bad = false;
+  const fix = (k, p) => { const n = f2(k), ph = PHASOR[p]; if (!ph) return; const o = fixed.get(n); if (o && cabs(csub(o, ph)) > 1) bad = true; fixed.set(n, ph); };
+  for (const c of comps) {
+    if (c.type === 'src3') for (const t of ['L1', 'L2', 'L3', 'N', 'PE']) fix(c.id + ':' + t, t);
+    else if (c.type === 'src1') { fix(c.id + ':L', 'L1'); fix(c.id + ':N', 'N'); fix(c.id + ':PE', 'PE'); }
+    else if (c.type === 'ph') fix(c.id + ':p', c.props.ph || 'L1');
+  }
+  if (bad) return null;
+  const acOK = k => { const p = r.potOf(k); return !p || p in PHASOR; };
+  const idx = new Map(), node = k => { const n = k.startsWith('*') ? k : f2(k); if (fixed.has(n)) return { f: fixed.get(n) }; if (!idx.has(n)) idx.set(n, idx.size); return { i: idx.get(n) }; };
+  const els = [], vccs = [], br = [];
+  const addY = (ka, kb, y, tag) => { if (!y) return; const A = node(ka), B = node(kb); els.push({ A, B, y }); if (tag) tag.el = els[els.length - 1]; };
+  for (const c of comps) {
+    const D = DEF[c.type], d = sim.dev[c.id] || {}, K = t => c.id + ':' + t;
+    if (D.mp && D.links) { const L = D.links(c, { dev: id => sim.dev[id] || (sim.dev[id] = {}), coil: t => !!sim.coilOn[t], tout: () => false, ol: () => false, olStop: () => false, cnt: () => false }); for (const [x, y] of D.mp) { if (!L.some(([a, b]) => (a === x && b === y) || (a === y && b === x)) || (c.type === 'am' && d.open)) continue; if (!acOK(K(x)) || !acOK(K(y))) continue; const b = { c, x, y }; addY(K(x), K(y), cx(GBIG), b); br.push(b); } }
+    if (c.type === 'ct') { const b = br.find(b => b.c === c); if (b) vccs.push({ c, b, s1: K('S1'), s2: K('S2'), k: 5 / ratPrim(c.props.rat) * GBIG }); continue; }
+    if (c.type === 'bulb') { if (d.burnt || !acOK(K('a')) || !acOK(K('b'))) continue; const Un = +c.props.Uc || 230, W = Math.max(0.1, +c.props.W || 0); addY(K('a'), K('b'), cx(W / (Un * Un))); continue; }
+    if (c.type === 'sock') { const W = +c.props.W || 0; if (W > 0 && acOK(K('L')) && acOK(K('N'))) { const pf = Math.min(1, Math.max(0.3, +c.props.pf || 1)); addY(K('L'), K('N'), Yof(230, W / pf, pf)); } continue; }
+    if (EL[c.type] && D.load) { const [a, b] = D.load, U = +c.props.Uc || 230; if (U < 100 || d.burnt || !acOK(K(a)) || !acOK(K(b))) continue; addY(K(a), K(b), Yof(U, EL[c.type][0], EL[c.type][1])); continue; }
+    if (c.type === 'psu' && d.pow && acOK(K('L'))) { addY(K('L'), K('N'), Yof(230, 40, .95)); continue; }
+    if (MOT.has(c.type)) { const m = (r.mot || {})[c.id]; if (!m || !['run', 'Y', 'D', 'sp'].includes(m.mode) || (m.g && m.g !== 'M')) continue; const I = Math.abs(d.I || 0); if (I < 0.01) continue;
+      if (c.type === 'm1') { if (acOK(K('U1')) && acOK(K('U2'))) addY(K('U1'), K('U2'), Yof(230, 230 * I, .78)); continue; }
+      const ts = c.type === 'm3' ? ['U', 'V', 'W'] : ['U1', 'V1', 'W1']; if (ts.some(t => !acOK(K(t)))) continue; for (const t of ts) addY(K(t), '*' + c.id, Yof(230, 230 * I, .82)); continue; }
+    if (c.type === 'vfd') { const v = (r.vfd || {})[c.id]; if (!v || !v.pow) continue; const three = v.three, Uo = (three ? 380 : 220) * Math.min(1, (d.f || 0) / 50), Pin = 20 + 1.732 * Uo * (d.Io || 0) * 0.8 / 0.95;
+      if (three) { for (const t of ['R', 'S', 'T']) if (acOK(K(t))) addY(K(t), '*' + c.id, Yof(230, Pin / 3, .95)); } else if (acOK(K('R')) && acOK(K('S'))) addY(K('R'), K('S'), Yof(230, Pin, .95)); }
+  }
+  const vcEls = [];
+  for (const v of vccs) vcEls.push({ v, A: v.b.el.A, B: v.b.el.B, S1: node(v.s1), S2: node(v.s2) });
+  const n = idx.size; if (!n && !els.length) return { V: () => null, br, vccs, comps };
+  const Y = [...Array(n)].map(() => [...Array(n)].map(() => cx(0))), J = [...Array(n)].map(() => cx(0));
+  for (let i = 0; i < n; i++) Y[i][i] = cx(1e-9);
+  const stamp = (P, Q, y) => { // P row, Q column-node with coefficient y
+    if (P.i == null) return; if (Q.i != null) Y[P.i][Q.i] = cadd(Y[P.i][Q.i], y); else J[P.i] = csub(J[P.i], cmul(y, Q.f)); };
+  for (const e of els) { const ny = cscale(e.y, -1); stamp(e.A, e.A, e.y); stamp(e.B, e.B, e.y); stamp(e.A, e.B, ny); stamp(e.B, e.A, ny); }
+  for (const { v, A, B, S1, S2 } of vcEls) { const k = cx(v.k), nk = cx(-v.k); stamp(S1, A, nk); stamp(S1, B, k); stamp(S2, A, k); stamp(S2, B, nk); }
+  // eliminasi Gauss (pivot parsial)
+  const M = Y.map((row, i) => [...row, J[i]]);
+  for (let col = 0; col < n; col++) {
+    let p = col, best = cabs(M[col][col]); for (let i = col + 1; i < n; i++) { const a = cabs(M[i][col]); if (a > best) { best = a; p = i; } }
+    if (best < 1e-18) continue; if (p !== col) { const t = M[p]; M[p] = M[col]; M[col] = t; }
+    const pv = M[col][col];
+    for (let i = col + 1; i < n; i++) { const f = cdiv(M[i][col], pv); if (cabs(f) < 1e-30) continue; for (let j = col; j <= n; j++) M[i][j] = csub(M[i][j], cmul(f, M[col][j])); }
+  }
+  const X = [...Array(n)].map(() => cx(0));
+  for (let i = n - 1; i >= 0; i--) { let s = M[i][n]; for (let j = i + 1; j < n; j++) s = csub(s, cmul(M[i][j], X[j])); X[i] = cabs(M[i][i]) < 1e-18 ? cx(0) : cdiv(s, M[i][i]); }
+  const Vn = P => P.f || X[P.i] || cx(0);
+  const V = k => { const nn = f2(k); if (fixed.has(nn)) return fixed.get(nn); if (idx.has(nn)) return X[idx.get(nn)]; const p = r.potOf(k); return p && PHASOR[p] ? PHASOR[p] : null; };
+  for (const b of br) b.I = cscale(csub(Vn(b.el.A), Vn(b.el.B)), GBIG);
+  for (const v of vccs) v.Ip = v.b.I;
+  return { V, br, vccs, comps };
+}
+function brI(ac, id, x, y) { const b = ac && ac.br.find(b => b.c.id === id && b.x === x && b.y === y); return b ? b.I : null; }
+
+// ---------- pengukuran per langkah (dipanggil dari measure) ----------
+function measureAC(circ, sim, r, dt, log) {
+  r.ac = {}; let ac = null;
+  try { ac = acSolve(circ, sim, r); } catch (e) { ac = null; }
+  r.acs = ac; if (!ac) return;
+  const comps = ac.comps, Vab = (a, b) => { const x = ac.V(a), y = ac.V(b); return x && y ? csub(x, y) : null; };
+  for (const c of comps) {
+    const d = sim.dev[c.id] || (sim.dev[c.id] = {}), K = t => c.id + ':' + t;
+    if (c.type === 'bulb') { const u = Vab(K('a'), K('b')); if (!u || d.burnt) { r.ac[c.id] = { V: 0, P: 0, I: 0 }; continue; } const Un = +c.props.Uc || 230, W = +c.props.W || 0, U = cabs(u), P = W * (U / Un) ** 2; r.ac[c.id] = { V: U, P, I: P / Math.max(U, 1e-6) };
+      if (U > 1.35 * Un) { d.hot = (d.hot || 0) + dt; if (d.hot > 0.4) { d.burnt = true; log && log(`${c.props.tag}: lampu PUTUS — tegangan ${Math.round(U)} V melebihi nominal ${Un} V`, 'err'); } } else d.hot = 0; }
+    if (c.type === 'sock') { const u = Vab(K('L'), K('N')), W = +c.props.W || 0, pf = +c.props.pf || 1; if (u && W > 0) { const U = cabs(u), S = W / pf * (U / 230) ** 2; r.ac[c.id] = { V: U, P: S * pf, I: S / Math.max(U, 1e-6) }; } }
+    if (c.type === 'am' || c.type === 'ampa') { const I = brI(ac, c.id, 'a', 'b'); if (I) r.ac[c.id] = { I: cabs(I) }; }
+    if (c.type === 'ct') { const v = ac.vccs.find(x => x.c.id === c.id); if (v) { const Ip = cabs(v.Ip), us = Vab(K('S1'), K('S2')), open = Ip > 0.05 && us && cabs(us) > 50; r.ac[c.id] = { Ip, Is: Ip * 5 / ratPrim(c.props.rat), open }; if (open && !d.warned) { d.warned = true; log && log(`${c.props.tag}: BAHAYA — sekunder CT terbuka saat primer berarus! Hubung singkatkan S1-S2 atau pasang alat ukur.`, 'err'); } if (!open) d.warned = false; } }
+    if (c.type === 'pm') { const rat = ratPrim(c.props.ct), ph = c.props.sys === '1P2W' ? [1] : [1, 2, 3]; let P = 0, Q = 0; const Vs = [], Is = [];
+      for (const i of [1, 2, 3]) { const u = ph.includes(i) ? Vab(K('V' + i), K('VN')) : null, Ii = brI(ac, c.id, `I${i}a`, `I${i}b`), Ip = Ii ? cscale(Ii, rat / 5) : cx(0); Vs.push(u ? cabs(u) : 0); Is.push(cabs(Ip)); if (u) { const s = cmul(u, cconj(Ip)); P += s.re; Q += s.im; } }
+      const S = Math.hypot(P, Q); d.kwh = (d.kwh || 0) + P * dt / 3.6e6; r.ac[c.id] = { V: Vs, I: Is, P, Q, S, PF: S > 1 ? Math.abs(P) / S : 1, kwh: d.kwh, f: Vs.some(x => x > 10) ? 50 : 0, ULL: [Vab(K('V1'), K('V2')), Vab(K('V2'), K('V3')), Vab(K('V3'), K('V1'))].map(x => x ? cabs(x) : 0) }; }
+    if (c.type === 'kwh1' || c.type === 'kwhd1' || c.type === 'kwhd3') {
+      const ls = c.type === 'kwhd3' ? ['L1', 'L2', 'L3'] : ['L']; let P = 0, Imax = 0;
+      for (const L of ls) { const u = Vab(K(L + 'i'), K('Ni')), I = brI(ac, c.id, L + 'i', L + 'o'); if (u && I) { P += cmul(u, cconj(I)).re; Imax = Math.max(Imax, cabs(I)); } }
+      const e = P * dt / 3.6e6; d.kwh = (d.kwh || 0) + e;
+      if (c.type === 'kwh1') d.rot = ((d.rot || 0) + e * (+c.props.C || 900) * 2 * Math.PI) % (2 * Math.PI);
+      else { d.imp = (d.imp || 0) + e * (+c.props.imp || 1600); const k = Math.floor(d.imp); d.led = k !== d.impK ? 0.12 : Math.max(0, (d.led || 0) - dt); d.impK = k; }
+      r.ac[c.id] = { P, I: Imax, kwh: d.kwh, rot: d.rot, led: d.led > 0 };
+    }
+  }
+  // arus melalui pengaman → beban lebih (termal) & arus sisa RCCB
+  for (const c of comps) {
+    const D = DEF[c.type], d = sim.dev[c.id]; if (!D.mp || !d) continue;
+    if (c.type === 'rccb') { const a = brI(ac, c.id, '1', '2'), b = brI(ac, c.id, '3', '4'); if (a && b && d.on) { const Id = cabs(cadd(a, b)); r.ac[c.id] = { Id, I: cabs(a) }; if (Id > 0.03) { d.on = false; d.trip = true; log && log(`${c.props.tag}: TRIP — arus bocor ${(Id * 1000).toFixed(0)} mA > 30 mA`, 'err'); } } continue; }
+    if (!['mcb1', 'mcb2', 'mcb3', 'fuse'].includes(c.type)) continue;
+    const I = Math.max(0, ...D.mp.map(([x, y]) => { const i = brI(ac, c.id, x, y); return i ? cabs(i) : 0; })), In = ratIn(c.props.rat), q = I / In; r.ac[c.id] = { I };
+    if (c.type === 'fuse' ? d.blown : !d.on) { d.th = 0; continue; }
+    if (c.type !== 'fuse' && q >= ratMag(c.props.rat)) d.th = 1;
+    else if (q > 1.13) d.th = (d.th || 0) + dt / (40 / (q * q - 1));
+    else d.th = Math.max(0, (d.th || 0) - dt / 60);
+    if (d.th >= 1) { if (c.type === 'fuse') d.blown = true; else { d.on = false; d.trip = true; } d.th = 0; log && log(`${c.props.tag}: ${c.type === 'fuse' ? 'PUTUS' : 'TRIP'} — beban lebih (I = ${fmtA(I)} A, rating ${In} A)`, 'err'); }
+  }
+}
+
+Object.assign(EXAMPLES, {
+  cam: () => mkCirc('Cam switch maju-mundur', [
+    ['src3', 200, 40], ['mcb3', 200, 140, { tag: 'Q1', rat: 'C16' }], ['camfr', 200, 260, { tag: 'S1' }], ['m3', 200, 400, { tag: 'M1' }],
+    ['text', 340, 240, { text: 'Klik cam switch S1: posisi 1 (maju) → 0 → 2 (mundur).' }], ['text', 340, 270, { text: 'Posisi 2 menukar L2 dan L3 sehingga putaran motor berbalik.' }]
+  ], [['1.L1', '2.1'], ['1.L2', '2.3'], ['1.L3', '2.5'], ['2.2', '3.1'], ['2.4', '3.3'], ['2.6', '3.5'], ['3.2', '4.U'], ['3.4', '4.V'], ['3.6', '4.W']]),
+  lsw1: () => mkCirc('Saklar tunggal 1 lampu', [
+    ['ph', 100, 40, { ph: 'L1' }], ['mcb1', 100, 120, { tag: 'Q1', rat: 'C6' }], ['sw1', 100, 240, { tag: 'S1' }], ['bulb', 100, 360, { tag: 'E1', W: 60 }], ['ph', 100, 460, { ph: 'N' }, 180],
+    ['text', 220, 200, { text: 'Klik saklar S1 saat simulasi untuk menyalakan lampu E1.' }]
+  ], [['1.p', '2.a'], ['2.b', '3.a'], ['3.b', '4.a'], ['4.b', '5.p']]),
+  lsw2: () => mkCirc('Saklar seri 2 lampu', [
+    ['ph', 120, 40, { ph: 'L1' }], ['mcb1', 120, 120, { tag: 'Q1', rat: 'C6' }], ['sw2', 120, 240, { tag: 'S1' }], ['bulb', 60, 380, { tag: 'E1', W: 60 }], ['bulb', 220, 380, { tag: 'E2', W: 40 }], ['ph', 140, 500, { ph: 'N' }, 180],
+    ['text', 260, 200, { text: 'Klik sisi kiri / kanan saklar seri S1 untuk lampu E1 / E2.' }]
+  ], [['1.p', '2.a'], ['2.b', '3.L'], ['3.1', '4.a', [[100, 310], [60, 310]]], ['3.2', '5.a', [[140, 310], [220, 310]]], ['4.b', '6.p', [[60, 480]]], ['5.b', '6.p', [[220, 480]]]]),
+  lhotel: () => mkCirc('Saklar tukar (hotel) 2 tempat', [
+    ['ph', 100, 40, { ph: 'L1' }], ['mcb1', 100, 120, { tag: 'Q1', rat: 'C6' }], ['sw2w', 100, 240, { tag: 'S1' }], ['sw2w', 100, 400, { tag: 'S2' }, 180], ['bulb', 100, 520, { tag: 'E1', W: 60 }], ['ph', 100, 620, { ph: 'N' }, 180],
+    ['text', 220, 240, { text: 'Lampu tangga: E1 bisa dinyalakan/dimatikan dari S1 maupun S2.' }]
+  ], [['1.p', '2.a'], ['2.b', '3.C'], ['3.1', '4.2'], ['3.2', '4.1'], ['4.C', '5.a'], ['5.b', '6.p']]),
+  lsilang: () => mkCirc('Saklar silang 3 tempat', [
+    ['ph', 100, 0, { ph: 'L1' }], ['mcb1', 100, 80, { tag: 'Q1', rat: 'C6' }], ['sw2w', 100, 200, { tag: 'S1' }], ['swx', 100, 320, { tag: 'S2' }], ['sw2w', 100, 440, { tag: 'S3' }, 180], ['bulb', 100, 560, { tag: 'E1', W: 60 }], ['ph', 100, 660, { ph: 'N' }, 180],
+    ['text', 220, 300, { text: 'Saklar tukar S1 & S3 di ujung, saklar silang S2 di tengah: lampu dikendalikan dari 3 tempat.' }]
+  ], [['1.p', '2.a'], ['2.b', '3.C'], ['3.1', '4.a1'], ['3.2', '4.a2'], ['4.b1', '5.2'], ['4.b2', '5.1'], ['5.C', '6.a'], ['6.b', '7.p']]),
+  lfoto: () => mkCirc('Fotosel lampu taman', [
+    ['ph', 100, 40, { ph: 'L1' }], ['mcb1', 100, 120, { tag: 'Q1', rat: 'C6' }], ['photo', 120, 240, { tag: 'B1' }], ['bulb', 100, 360, { tag: 'E1', W: 100 }], ['ph', 100, 460, { ph: 'N' }, 180],
+    ['text', 280, 240, { text: 'Klik fotosel B1 untuk mensimulasikan malam (gelap): lampu menyala otomatis.' }]
+  ], [['1.p', '2.a'], ['2.b', '3.L'], ['3.Ld', '4.a'], ['4.b', '5.p'], ['3.N', '5.p', [[140, 180], [240, 180], [240, 440]]]]),
+  lukur: () => mkCirc('Lampu pijar seri: V & A', [
+    ['ph', 100, 40, { ph: 'L1' }], ['mcb1', 100, 120, { tag: 'Q1', rat: 'C6' }], ['am', 100, 240, { tag: 'P1' }], ['bulb', 100, 360, { tag: 'E1', W: 100 }], ['bulb', 100, 480, { tag: 'E2', W: 60 }], ['ph', 100, 580, { ph: 'N' }, 180],
+    ['vm', 260, 360, { tag: 'P2' }], ['vm', 260, 480, { tag: 'P3' }],
+    ['text', 360, 320, { text: 'Dua lampu pijar dihubung seri pada 230 V. Bandingkan tegangan P2 dan P3.' }], ['text', 360, 350, { text: 'Ubah daya lampu (W) di Properti — lampu berdaya kecil mendapat tegangan lebih besar.' }]
+  ], [['1.p', '2.a'], ['2.b', '3.a'], ['3.b', '4.a'], ['4.b', '5.a'], ['5.b', '6.p'], ['4.a', '7.a', [[260, 320]]], ['4.b', '7.b', [[260, 400]]], ['5.a', '8.a', [[260, 440]]], ['5.b', '8.b', [[260, 520]]]]),
+  lct: () => mkCirc('CT + amperemeter + power meter', [
+    ['src1', 220, 40], ['mcb2', 200, 140, { tag: 'Q1', rat: 'C16' }], ['ct', 200, 280, { tag: 'T1', rat: '50/5' }], ['bulb', 200, 440, { tag: 'E1', W: 1000 }], ['sock', 360, 440, { tag: 'X1', W: 800, pf: 0.75, fn: 'Bor' }],
+    ['ampa', 520, 300, { tag: 'P1', sc: '50/5' }], ['pm', 700, 300, { tag: 'P2', ct: '50/5', sys: '1P2W' }],
+    ['node', 200, 360], ['node', 300, 190], ['node', 300, 520], ['node', 300, 380], ['node', 200, 210],
+    ['text', 440, 120, { text: 'CT 50/5 A: arus beban diperkecil ke sisi sekunder 0–5 A untuk amperemeter P1 dan power meter P2.' }], ['text', 440, 150, { text: 'Ubah daya lampu E1 dan beban X1 (cos φ) untuk melihat P, PF, dan kWh berubah.' }]
+  ], [['1.L', '2.1'], ['1.N', '2.3', [[220, 80]]], ['2.2', '12.p'], ['12.p', '3.P1'], ['3.P2', '8.p'], ['8.p', '4.a'], ['8.p', '5.L', [[340, 360]]],
+    ['2.4', '9.p', [[220, 190]]], ['9.p', '11.p'], ['11.p', '10.p'], ['4.b', '10.p', [[200, 520]]], ['5.N', '11.p', [[360, 380]]],
+    ['3.S1', '6.a', [[520, 260]]], ['6.b', '7.I1a', [[520, 340]]], ['7.I1b', '3.S2', [[660, 400], [260, 400], [260, 300]]], ['12.p', '7.V1', [[640, 210]]], ['7.VN', '9.p', [[700, 190]]]]),
+  lkwh: () => mkCirc('Konstanta kWh meter (putaran)', [
+    ['src1', 120, 40], ['kwh1', 120, 160, { tag: 'P1', C: 900 }], ['mcb1', 100, 280, { tag: 'Q1', rat: 'C10' }], ['sw1', 100, 400, { tag: 'S1' }], ['bulb', 100, 520, { tag: 'E1', W: 1000 }],
+    ['text', 280, 360, { text: 'Nyalakan S1, hitung putaran piringan P1 selama t detik.' }], ['text', 280, 390, { text: 'P = n × 3600 / (C × t) kW, dengan C = 900 putaran/kWh.' }]
+  ], [['1.L', '2.Li'], ['1.N', '2.Ni', [[120, 90], [140, 90]]], ['2.Lo', '3.a'], ['3.b', '4.a'], ['4.b', '5.a'], ['2.No', '5.b', [[220, 200], [220, 600], [100, 600]]]]),
+  lrumah: () => mkCirc('Instalasi rumah: kWh + MCB 2 grup', [
+    ['src1', 120, 40], ['kwhd1', 120, 160, { tag: 'P1' }], ['mcb2', 100, 280, { tag: 'Q0', rat: 'C16' }], ['node', 100, 360], ['mcb1', 100, 440, { tag: 'Q1', rat: 'C6' }], ['mcb1', 480, 440, { tag: 'Q2', rat: 'C16' }],
+    ['node', 100, 520], ['sw1', 100, 600, { tag: 'S1' }], ['bulb', 100, 720, { tag: 'E1', W: 40 }], ['sw2', 260, 600, { tag: 'S2' }], ['bulb', 240, 720, { tag: 'E2', W: 60 }], ['bulb', 360, 720, { tag: 'E3', W: 25 }],
+    ['node', 480, 520], ['sock', 500, 600, { tag: 'X1', W: 120, fn: 'TV' }], ['sock', 640, 600, { tag: 'X2', W: 350, fn: 'Setrika' }],
+    ['node', 720, 340], ['node', 720, 800], ['node', 720, 540],
+    ['text', 300, 140, { text: 'Instalasi rumah 1 fasa: kWh meter → MCB utama Q0 → grup penerangan Q1 dan grup stopkontak Q2.' }], ['text', 300, 170, { text: 'Buka tab Gambar instalasi untuk denah pemipaan dan tab Bilik untuk tata letak pemasangan.' }]
+  ], [['1.L', '2.Li'], ['1.N', '2.Ni', [[120, 90], [140, 90]]], ['2.Lo', '3.1'], ['2.No', '3.3', [[140, 220], [120, 220]]], ['3.2', '4.p'], ['4.p', '5.a'], ['4.p', '6.a', [[480, 360]]],
+    ['5.b', '7.p'], ['7.p', '8.a'], ['8.b', '9.a'], ['7.p', '10.L', [[260, 520]]], ['10.1', '11.a'], ['10.2', '12.a', [[280, 660], [360, 660]]],
+    ['6.b', '13.p'], ['13.p', '14.L'], ['13.p', '15.L', [[620, 520]]],
+    ['3.4', '16.p', [[120, 340]]], ['16.p', '18.p'], ['18.p', '17.p'], ['14.N', '18.p', [[500, 540]]], ['15.N', '18.p', [[640, 540]]], ['9.b', '17.p', [[100, 800]]], ['11.b', '17.p', [[240, 800]]], ['12.b', '17.p', [[360, 800]]]]),
+});
+
 if (typeof module !== 'undefined') module.exports = { DEF, solve, tick, newSim, EXAMPLES };
 
 </script>
@@ -1174,6 +1475,18 @@ if (typeof module !== 'undefined') module.exports = { DEF, solve, tick, newSim, 
 let LANG = (() => { try { return localStorage.getItem('csim:lang') || 'id'; } catch (e) { return 'id'; } })();
 const EN = {
   // kategori
+  'Beban melebihi rating pengaman!': 'Load exceeds the breaker rating!', 'Belum ada MCB grup.': 'No group breakers yet.', 'Belum ada perangkat penerangan di skema.': 'No lighting devices in the wiring diagram yet.', 'Belum ada rangkaian penerangan di skema pengawatan.': 'No lighting circuit in the wiring diagram yet.', 'Bukaan bilik instalasi': 'Unfolded installation booth', 'Daya terpasang': 'Installed power', 'Diagram satu garis (SLD)': 'Single line diagram (SLD)', 'Diagram satu garis': 'Single line diagram', 'Dibuat otomatis dari skema pengawatan. Ubah rangkaian di tab Skema pengawatan.': 'Generated automatically from the wiring diagram. Edit the circuit in the Wiring tab.', 'Hapus pipa': 'Delete conduit',
+  'Klik pada dinding atau plafon untuk menempatkan perangkat. Esc untuk batal.': 'Click on a wall or the ceiling to place the device. Esc to cancel.', 'Kotak beban menampilkan jumlah titik, daya, arus, dan saran kabel NYM menurut rating MCB. Kotak merah berarti beban melebihi rating pengaman.': 'Load boxes show points, power, current and a suggested NYM cable for the breaker rating. A red box means the load exceeds the breaker rating.', 'Lepas dari bilik': 'Remove from booth', 'Panjang pipa konduit': 'Conduit length', 'Pemeriksaan grup': 'Group check', 'Pemeriksaan tinggi pemasangan': 'Mounting height check', 'Pengawatan': 'Wiring',
+  'Perangkat diambil dari skema pengawatan. Klik perangkat lalu klik pada dinding atau plafon untuk menempatkannya.': 'Devices come from the wiring diagram. Click a device, then click a wall or the ceiling to place it.', 'Perangkat ditata otomatis. Geser untuk menyesuaikan.': 'Devices arranged automatically. Drag to adjust.', 'Pilih alat Pipa untuk menggambar jalur konduit: klik titik-titik, klik dua kali atau Enter untuk selesai.': 'Use the Conduit tool to draw conduit runs: click points, double-click or Enter to finish.', 'Pipa konduit': 'Conduit', 'Pipa: klik titik-titik jalur (lurus horizontal/vertikal), klik dua kali atau Enter untuk selesai, Esc untuk batal.': 'Conduit: click points (horizontal/vertical runs), double-click or Enter to finish, Esc to cancel.', 'Posisi horizontal (mm)': 'Horizontal position (mm)',
+  'Ruang kerja: Instalasi penerangan': 'Workspace: Lighting installation', 'Ruang kerja: Kendali motor': 'Workspace: Motor control', 'SLD (single line diagram) disusun otomatis dari skema pengawatan: sumber → kWh meter → MCB utama → MCB grup → beban.': 'The SLD is built automatically from the wiring diagram: supply → kWh meter → main breaker → group breakers → loads.', 'SLD dibuat otomatis dari skema pengawatan. Seret untuk menggeser, roda mouse untuk zoom. Saat simulasi berjalan, arus tiap MCB tampil langsung.': 'The SLD is generated from the wiring diagram. Drag to pan, scroll to zoom. While simulating, each breaker shows its live current.', 'Saran daya sambungan PLN': 'Suggested supply capacity', 'Seret perangkat untuk memindahkan. Tinggi dari lantai tampil saat dipilih. Gunakan alat Pipa untuk jalur konduit.': 'Drag devices to move them. Height above floor shows when selected. Use the Conduit tool for conduit runs.', 'Simulasi di bilik: klik saklar atau fotosel untuk mengoperasikan; lampu menyala sesuai rangkaian.': 'Booth simulation: click switches or the photocell; lamps follow the circuit.', 'Skema pengawatan': 'Wiring diagram', 'Sumber PLN': 'Utility supply', 'Tampilan 3D bilik (dari depan)': '3D booth view (from the front)', 'Tata letak bilik instalasi': 'Installation booth layout', 'Tinggi anjuran': 'Recommended height', 'Tinggi dari lantai (mm, titik tengah)': 'Height above floor (mm, centre)', 'anjuran': 'recommended', 'jalur': 'runs', 'lebar × dalam × tinggi': 'width × depth × height', 'melebihi rating': 'over rating', 'perangkat ditempatkan': 'devices placed', 'titik': 'points',
+  'Beban': 'Load', 'GELAP → ON': 'DARK → ON', 'SEKUNDER TERBUKA!': 'SECONDARY OPEN!', 'TERANG': 'LIGHT', 'kosong': 'empty', 'lurus': 'straight', 'posisi': 'position', 'silang': 'crossed', 'MAJU': 'FORWARD', 'MUNDUR': 'REVERSE',
+  'Lampu pijar (bohlam, daya diatur)': 'Incandescent bulb (adjustable power)', 'Daya lampu (W)': 'Bulb power (W)', 'Tegangan nominal (V)': 'Rated voltage (V)', 'Stopkontak + beban colokan': 'Socket with plugged load', 'Nama beban': 'Load name', 'Daya beban (W, 0 = kosong)': 'Load power (W, 0 = empty)', 'Faktor daya (cos φ)': 'Power factor (cos φ)', 'Saklar tunggal (SPST)': 'One-way switch (SPST)', 'Saklar seri / ganda (2 lampu)': 'Double switch (2 lamps)', 'Saklar tukar / hotel (SPDT)': 'Two-way switch (SPDT)', 'Saklar silang (intermediate)': 'Intermediate switch', 'Sensor fotosel (photocell)': 'Photocell sensor', 'Kotak sambung (T-dos)': 'Junction box', 'kWh meter analog 1 fasa (piringan)': 'Analog 1-phase kWh meter (disc)', 'Konstanta (putaran/kWh)': 'Constant (rev/kWh)', 'Angka awal (kWh)': 'Initial reading (kWh)', 'kWh meter digital 1 fasa': 'Digital 1-phase kWh meter', 'Konstanta LED (imp/kWh)': 'LED constant (imp/kWh)', 'kWh meter digital 3 fasa': 'Digital 3-phase kWh meter', 'Trafo arus (CT) .../5 A': 'Current transformer (CT) .../5 A', 'Rasio CT': 'CT ratio', 'Amperemeter panel analog (CT .../5 A)': 'Analog panel ammeter (CT .../5 A)', 'Skala (rasio CT)': 'Scale (CT ratio)', '5 A (langsung)': '5 A (direct)', 'Power meter digital 3 fasa (PM)': 'Digital 3-phase power meter (PM)', 'Setelan rasio CT': 'CT ratio setting', '5/5 (langsung)': '5/5 (direct)', 'Sistem': 'System', 'Cam switch 1-0-2 maju-mundur (3 kutub)': 'Cam switch 1-0-2 reversing (3-pole)', 'Cam switch 1-0-2 dua keluaran (3 kutub)': 'Cam switch 1-0-2 two outputs (3-pole)',
+  'Dinding belakang': 'Back wall', 'Dinding kiri': 'Left wall', 'Dinding kanan': 'Right wall', 'Plafon': 'Ceiling', 'Lampu + fitting': 'Lamp + holder', 'Stopkontak': 'Socket', 'Saklar': 'Switch', 'Sensor fotosel': 'Photocell', 'kWh meter 3 fasa': '3-phase kWh meter', 'PHB (box MCB)': 'Distribution board', 'belum ditempatkan': 'not placed',
+  'lampu': 'lamps', 'stopkontak': 'sockets', 'indikator': 'indicators', 'inverter': 'inverters', 'kontrol': 'control', 'saklar 1,40 m': 'switch 1.40 m', 'stopkontak 0,30 m': 'socket 0.30 m', 'kWh / PHB 1,80 m': 'kWh / board 1.80 m',
+  'Penerangan': 'Lighting', 'Tata letak bilik': 'Booth layout', 'Bilik': 'Booth', 'Pipa': 'Conduit', 'Tata letak bilik (mm)': 'Booth layout (mm)', 'MCB 3 kutub': '3-pole MCB', 'ELCB / RCCB': 'RCCB', 'Sekering': 'Fuse',
+  'Instalasi penerangan': 'Lighting installation', 'Teknik pengukuran': 'Measurement', 'Instalasi rumah: kWh + MCB 2 grup': 'House: kWh + 2 breaker groups', 'Saklar tunggal 1 lampu': 'One-way switch, 1 lamp', 'Saklar seri 2 lampu': 'Double switch, 2 lamps', 'Saklar tukar (hotel) 2 tempat': 'Two-way switching', 'Saklar silang 3 tempat': 'Intermediate switching (3 places)', 'Fotosel lampu taman': 'Photocell garden light', 'Lampu pijar seri: V & A': 'Series bulbs: V & A', 'CT + power meter 3 fasa': 'CT + power meter', 'CT + amperemeter + power meter': 'CT + ammeter + power meter', 'Konstanta kWh meter (putaran)': 'kWh meter constant (disc)', 'Cam switch maju-mundur': 'Cam switch reversing',
+  'Klik saklar S1 saat simulasi untuk menyalakan lampu E1.': 'Click switch S1 while simulating to light E1.', 'Klik sisi kiri / kanan saklar seri S1 untuk lampu E1 / E2.': 'Click the left / right half of S1 for lamp E1 / E2.', 'Lampu tangga: E1 bisa dinyalakan/dimatikan dari S1 maupun S2.': 'Stair light: E1 can be switched from S1 or S2.', 'Saklar tukar S1 & S3 di ujung, saklar silang S2 di tengah: lampu dikendalikan dari 3 tempat.': 'Two-way switches S1 & S3 at the ends, intermediate S2 in the middle: control from 3 places.', 'Klik fotosel B1 untuk mensimulasikan malam (gelap): lampu menyala otomatis.': 'Click photocell B1 to simulate night: the lamp switches on.',
+  'Dua lampu pijar dihubung seri pada 230 V. Bandingkan tegangan P2 dan P3.': 'Two bulbs in series on 230 V. Compare voltages P2 and P3.', 'Ubah daya lampu (W) di Properti — lampu berdaya kecil mendapat tegangan lebih besar.': 'Change bulb power in Properties — the lower-power bulb gets the higher voltage.', 'CT 50/5 A: arus beban diperkecil ke sisi sekunder 0–5 A untuk amperemeter P1 dan power meter P2.': 'CT 50/5 A steps the load current down to 0–5 A for ammeter P1 and power meter P2.', 'Ubah daya lampu E1 dan beban X1 (cos φ) untuk melihat P, PF, dan kWh berubah.': 'Change E1 power and X1 load (cos φ) to see P, PF and kWh change.', 'Nyalakan S1, hitung putaran piringan P1 selama t detik.': 'Switch on S1 and count the disc revolutions of P1 over t seconds.', 'P = n × 3600 / (C × t) kW, dengan C = 900 putaran/kWh.': 'P = n × 3600 / (C × t) kW, with C = 900 rev/kWh.', 'Instalasi rumah 1 fasa: kWh meter → MCB utama Q0 → grup penerangan Q1 dan grup stopkontak Q2.': '1-phase house: kWh meter → main breaker Q0 → lighting group Q1 and socket group Q2.', 'Buka tab Gambar instalasi untuk denah pemipaan dan tab Bilik untuk tata letak pemasangan.': 'Open the SLD tab for the single line diagram and the Booth tab for the mounting layout.', 'Klik cam switch S1: posisi 1 (maju) → 0 → 2 (mundur).': 'Click cam switch S1: position 1 (forward) → 0 → 2 (reverse).', 'Posisi 2 menukar L2 dan L3 sehingga putaran motor berbalik.': 'Position 2 swaps L2 and L3 so the motor reverses.',
   'Pustaka komponen': 'Component library', 'Panel': 'Panel', 'Batal': 'Cancel',
   'Alat ukur panel 72×72': 'Panel meter 72×72',
   'Alat ukur: amperemeter & urutan fasa': 'Meters: ammeter & phase sequence', 'P1 amperemeter seri di L1, P2 detektor urutan fasa di terminal motor': 'P1 series ammeter on L1, P2 phase sequence indicator on motor terminals', 'S1 tombol tertahan: klik sekali ON, klik lagi OFF. Lampu S2 menyala saat K1 jalan.': 'S1 latching button: click once ON, again OFF. S2 lamp lights while K1 runs.',
@@ -1223,9 +1536,11 @@ const EN = {
   'Tentang & kebijakan privasi': 'About & privacy policy',
   // label gambar
   'TERBAKAR': 'BURNT', 'PUTUS': 'BLOWN', 'menghantar': 'conducting', 'BUKA': 'OPEN', 'TUTUP': 'CLOSED', 'hitung': 'count', 'reset': 'reset', 'U = utama, Z = bantu': 'U = main, Z = auxiliary', 'TRIP (bocor)': 'TRIP (leakage)', 'Catatan': 'Note',
+  "Gambar instalasi": "Installation drawing", "Instalasi": "Installation", "Gambar instalasi (pemipaan)": "Installation drawing (conduit)", "Pipa otomatis": "Auto conduit", "Gambar instalasi pemipaan dibuat otomatis dari skema pengawatan. Garis miring pada pipa = jumlah penghantar. Seret untuk menggeser, roda mouse untuk zoom.": "The conduit installation drawing is generated from the wiring diagram. Slash marks on a conduit = number of conductors. Drag to pan, mouse wheel to zoom.", "fasa": "phase", "kabel saklar": "switch wire", "netral": "neutral", "Grup tanpa MCB": "Group without MCB", "pipa PVC": "PVC conduit", "ruas pipa": "conduit runs", "penghantar NYA dalam pipa PVC": "NYA conductors in PVC conduit", "Simbol menurut IEC 60617 / PUIL 2011": "Symbols per IEC 60617 / PUIL 2011", "Saran daya PLN": "Suggested supply rating", "Keterangan simbol": "Legend", "Lampu": "Lamp", "Saklar tunggal": "One-way switch", "Saklar seri": "Two-gang switch", "Saklar tukar (hotel)": "Two-way switch", "Saklar silang": "Intermediate switch", "Stopkontak + PE": "Socket outlet + PE", "Fotosel": "Photocell", "T-dos (kotak sambung)": "Junction box (T-box)", "kWh meter": "kWh meter", "Pipa konduit (garis putus = kabel SR)": "Conduit (dashed = service cable)", "Fasa / kabel saklar": "Phase / switch wire", "Netral (N)": "Neutral (N)", "Pentanahan (PE)": "Protective earth (PE)", "3 penghantar: 2 fasa/saklar + N": "3 conductors: 2 phase/switch + N", "Contoh: L + N + PE": "Example: L + N + PE", "Dibuat otomatis dari skema pengawatan: tiap titik beban mendapat T-dos, saklar dicabangkan dari T-dos lampu yang dikendalikannya.": "Generated from the wiring diagram: each load point gets a junction box; switches branch from the box of the lamp they control.", "buah": "pcs", "Isi tiap pipa": "Conductors per conduit", "Ruas": "Run", "Penghantar": "Conductors", "PE stopkontak belum disambung di skema": "Socket PE not wired in the diagram", "Pada gambar, PE tetap dihitung karena wajib menurut PUIL.": "The drawing still includes PE because PUIL requires it.", "terukur": "measured", "tunggal": "one-way", "seri": "two-gang", "tukar": "two-way", "silang": "intermediate", "fotosel": "photocell", "Gambar instalasi pemipaan disusun otomatis dari skema pengawatan. Jumlah garis miring pada pipa = jumlah penghantar di dalam pipa tersebut.": "The conduit installation drawing is built from the wiring diagram. The number of slash marks on a conduit = the number of conductors inside it.", "Contoh membaca: pipa dari T-dos ke saklar tunggal berisi 2 penghantar (fasa masuk dan kabel saklar ke lampu); pipa ke lampu berisi kabel saklar dan netral.": "Example: the conduit from a junction box to a one-way switch holds 2 conductors (incoming phase and switch wire); the conduit to the lamp holds the switch wire and neutral.", "rute otomatis": "auto route", "penghantar": "conductors", "Ruas ini sudah tidak ada di gambar instalasi. Tekan Pipa otomatis untuk memperbarui.": "This run no longer exists in the installation drawing. Press Auto conduit to update.", "Dibuat otomatis dari gambar instalasi (titik percabangan).": "Generated from the installation drawing (branch point).", "Tombol Pipa otomatis membuat jalur konduit dari gambar instalasi (dinding → plafon → T-dos), lengkap dengan arsiran jumlah kabel. Alat Pipa untuk menggambar jalur tambahan secara manual.": "Auto conduit routes conduits from the installation drawing (wall → ceiling → junction box) with conductor slash marks. Use the Conduit tool to draw extra runs manually.", "Jalur pipa dibuat otomatis dari gambar instalasi.": "Conduit runs generated from the installation drawing.",
+  'Papan depan (tampak luar)': 'Front fascia board (outside view)', 'Alat': 'Tools',
 };
 const PH = [
-  [/waktu tunda tercapai/, 'delay time reached'], [/direset \(input reset 2–7\)/, 'reset (reset input 2–7)'], [/flicker mulai \(ON dulu\), periode/, 'flicker started (ON first), period'], [/flicker mulai \(OFF dulu\), periode/, 'flicker started (OFF first), period'],
+  [/waktu tunda tercapai/, 'delay time reached'], [/TRIP — beban lebih \(I = ([\d.]+) A, rating ([\d.]+) A\)/, 'TRIP — overload (I = $1 A, rating $2 A)'], [/PUTUS — beban lebih \(I = ([\d.]+) A, rating ([\d.]+) A\)/, 'BLOWN — overload (I = $1 A, rating $2 A)'], [/TRIP — arus bocor (\d+) mA > 30 mA/, 'TRIP — leakage $1 mA > 30 mA'], [/lampu PUTUS — tegangan (\d+) V melebihi nominal (\d+) V/, 'bulb BURNT — $1 V exceeds rated $2 V'], [/BAHAYA — sekunder CT terbuka saat primer berarus! Hubung singkatkan S1-S2 atau pasang alat ukur\./, 'DANGER — CT secondary open with primary current! Short S1-S2 or connect a meter.'], [/GELAP \(malam\)/, 'DARK (night)'], [/TERANG \(siang\)/, 'LIGHT (day)'], [/saklar (\d) (ON|OFF)/, 'switch $1 $2'], [/posisi (\d)$/, 'position $1'], [/direset \(input reset 2–7\)/, 'reset (reset input 2–7)'], [/flicker mulai \(ON dulu\), periode/, 'flicker started (ON first), period'], [/flicker mulai \(OFF dulu\), periode/, 'flicker started (OFF first), period'],
   [/Simulasi dimulai\. MCB\/MCCB dalam posisi ON\./, 'Simulation started. MCB/MCCB switched ON.'],
   [/suplai dilepas, motor meluncur/, 'supply removed, motor coasting'], [/berhenti total dalam ([\d.]+) s \(dengan rem DC\)/, 'fully stopped in $1 s (with DC braking)'], [/berhenti total dalam ([\d.]+) s \(meluncur bebas\)/, 'fully stopped in $1 s (coasting)'],
   [/berputar hubungan Δ \(delta\)/, 'running in Δ (delta)'], [/start hubungan Y \(bintang\)/, 'starting in Y (star)'], [/berputar \(tanpa kapasitor: split-phase, torsi start rendah\)/, 'running (no capacitor: split-phase, low starting torque)'], [/: berputar/, ': running'], [/, arah maju/, ', forward'], [/, arah mundur/, ', reverse'],
@@ -1314,6 +1629,22 @@ const HELP = {
   psq: ['Detektor urutan fasa (phase sequence indicator). Menampilkan keberadaan L1, L2, L3 dan arah putaran medan: R = urutan benar (searah jarum jam), L = terbalik.', 'Sambungkan L1-L2-L3 ke titik yang diukur, misalnya terminal motor. Dipakai sebelum menyambung motor atau pompa yang arah putarnya penting.', ''],
   diode: ['Dioda daya (penyearah setengah gelombang) untuk pengereman DC injeksi motor 3 fasa.', 'Anoda (A) ke fasa, katoda (K) ke belitan motor saat rem. Tegangan DC ±104 V.', ''],
   bridge: ['Penyearah jembatan (dioda bridge): AC ke DC gelombang penuh.', 'Masukan ~ ~ dari AC, keluaran + dan −.', ''],
+  bulb: ['Lampu pijar (bohlam) dengan daya yang bisa diatur dari 1 W sampai 20.000 W. Dimodelkan sebagai resistansi R = U²/P, sehingga rangkaian seri, paralel, dan beban 3 fasa tidak seimbang dihitung benar.', 'Atur daya (W) dan tegangan nominal di Properti. Nyala lampu sebanding dengan daya sebenarnya. Tegangan dan daya tampil di simbol saat simulasi. Lampu 230 V yang diberi 400 V akan putus.', 'Cocok untuk praktikum teknik pengukuran: hukum Ohm, lampu seri-paralel, beban bintang tanpa netral.'],
+  sock: ['Stopkontak 1 fasa (L, N, PE) lengkap dengan beban yang dicolokkan, misalnya setrika, TV atau bor.', 'Atur nama beban, daya (W) dan faktor daya cos φ. Beban 0 W berarti stopkontak kosong.', 'Beban induktif (cos φ < 1) membuat power meter menunjukkan daya reaktif.'],
+  sw1: ['Saklar tunggal (SPST): satu kontak untuk menyalakan/mematikan satu kelompok lampu.', 'Klik saklar saat simulasi untuk ON/OFF. Pasang di kawat fasa (L), bukan netral.', 'PUIL: saklar dipasang di penghantar fasa.'],
+  sw2: ['Saklar seri (ganda): dua saklar dalam satu kotak dengan satu masukan L, untuk dua kelompok lampu.', 'Klik sisi kiri untuk saklar 1, sisi kanan untuk saklar 2.', ''],
+  sw2w: ['Saklar tukar / hotel (SPDT): kontak C berpindah antara 1 dan 2. Dua saklar tukar mengendalikan lampu dari dua tempat (tangga, lorong).', 'Klik untuk berpindah posisi. Hubungkan 1-1 dan 2-2 (kawat penghubung/traveler) antara dua saklar.', ''],
+  swx: ['Saklar silang (intermediate): menukar dua kawat penghubung, dipasang di antara dua saklar tukar untuk kendali dari 3 tempat atau lebih.', 'Klik untuk berpindah antara posisi lurus (1-3, 2-4) dan silang (1-4, 2-3).', ''],
+  photo: ['Sensor fotosel (photocell): menyalakan beban saat gelap. Butuh suplai L dan N; keluaran Beban tersambung ke L ketika malam.', 'Klik untuk berganti siang (terang) / malam (gelap).', 'Dipakai untuk lampu taman dan penerangan jalan.'],
+  jb: ['Kotak sambung (T-dos): titik percabangan kabel di dalam pipa konduit.', 'Keempat terminal tersambung. Di tata letak bilik, T-dos ditempatkan pada plafon atau dinding.', ''],
+  kwh1: ['kWh meter analog 1 fasa dengan piringan berputar. Kecepatan putaran sebanding dengan daya aktif.', 'Atur konstanta C (putaran/kWh). Hitung putaran n dalam t detik: P = n × 3600 / (C × t) kW.', 'Arus masuk L in → L out, netral N in → N out.'],
+  kwhd1: ['kWh meter digital 1 fasa (seperti meter prabayar) dengan layar kWh dan LED impuls.', 'LED berkedip sesuai konstanta imp/kWh. Hitung kedipan untuk menentukan daya: P = impuls × 3600 / (konstanta × t) kW.', ''],
+  kwhd3: ['kWh meter digital 3 fasa 4 kawat.', 'Sambungkan L1, L2, L3, N masuk di atas dan keluar di bawah.', ''],
+  ct: ['Trafo arus (CT) dengan rasio .../5 A. Arus primer P1→P2 diturunkan ke sisi sekunder S1-S2 (0–5 A) untuk alat ukur.', 'Lewatkan penghantar fasa melalui P1-P2. Sambungkan S1-S2 seri dengan amperemeter panel dan/atau input arus power meter.', 'Sekunder CT tidak boleh terbuka saat primer berarus — simulasi memberi peringatan BAHAYA.'],
+  ampa: ['Amperemeter panel analog 72×72 dengan kumparan 5 A dan skala sesuai rasio CT (misalnya 0–100 A untuk CT 100/5).', 'Pasang seri pada sekunder CT. Pilih skala sama dengan rasio CT; skala yang salah membuat pembacaan keliru.', ''],
+  pm: ['Power meter digital 3 fasa seperti yang dipakai di panel (mis. seri PM): membaca tegangan, arus, daya aktif, daya semu, faktor daya, frekuensi, dan energi kWh.', 'V1, V2, V3, VN ke tegangan; I1, I2, I3 ke sekunder CT. Atur rasio CT dan sistem (3P4W atau 1P2W) sesuai pemasangan. Pilih P saat simulasi untuk melihat semua besaran.', 'Rasio CT di power meter harus sama dengan CT yang terpasang.'],
+  camfr: ['Cam switch 1-0-2 tiga kutub untuk membalik arah putaran motor 3 fasa: posisi 1 maju, 0 mati, 2 mundur (L2 dan L3 ditukar).', 'Klik untuk memutar 1 → 0 → 2. Jalur kontak yang tertutup tampil hijau di simbol.', ''],
+  cam12: ['Cam switch 1-0-2 tiga kutub dengan dua keluaran: posisi 1 ke terminal 2-4-6, posisi 2 ke 8-10-12. Contoh: pemindah sumber atau dua motor.', 'Klik untuk memutar 1 → 0 → 2.', ''],
   text: ['Teks/catatan bebas untuk judul, keterangan, atau instruksi job sheet.', 'Ubah teks, ukuran dan ketebalan di Properti.', ''],
 };
 const HELP_EN = {
@@ -1382,6 +1713,22 @@ const HELP_EN = {
   psq: ["Phase sequence indicator: shows L1-L2-L3 presence and rotation R (correct) or L (reversed).", "Connect to the point under test, e.g. motor terminals."],
   diode: ["Power diode for DC injection braking.", "Anode to phase, cathode to motor winding."],
   bridge: ["Bridge rectifier, AC to DC.", "~ ~ input, + and − output."],
+  bulb: ["Incandescent bulb, power adjustable from 1 W to 20 kW, modelled as R = U²/P so series, parallel and unbalanced 3-phase loads are solved correctly.", "Set power and rated voltage in Properties; brightness follows real power. A 230 V bulb on 400 V burns out."],
+  sock: ["1-phase socket (L, N, PE) with a plugged-in load.", "Set load name, power and power factor."],
+  sw1: ["One-way switch (SPST).", "Click to switch; install in the phase conductor."],
+  sw2: ["Double switch: two switches with one L input.", "Click the left or right half."],
+  sw2w: ["Two-way switch (SPDT) for control from two places.", "Click to toggle; connect 1-1 and 2-2 between the switches."],
+  swx: ["Intermediate switch between two two-way switches.", "Click to toggle straight / crossed."],
+  photo: ["Photocell: switches the load on when dark. Needs L and N.", "Click to toggle day / night."],
+  jb: ["Junction box.", "All four terminals are connected."],
+  kwh1: ["Analog 1-phase energy meter with rotating disc.", "P = n × 3600 / (C × t) kW."],
+  kwhd1: ["Digital 1-phase energy meter with impulse LED.", "Count LED pulses to find power."],
+  kwhd3: ["Digital 3-phase 4-wire energy meter.", "L1, L2, L3, N in at the top, out at the bottom."],
+  ct: ["Current transformer .../5 A.", "Pass the phase through P1-P2; connect S1-S2 to meters. Never leave the secondary open."],
+  ampa: ["Analog 72×72 panel ammeter, 5 A movement scaled to the CT ratio.", "Wire in series with the CT secondary; choose the same scale as the CT."],
+  pm: ["Digital 3-phase power meter: V, I, P, S, PF, f and kWh.", "Voltage inputs to V1-V3/VN, current inputs to CT secondaries; set CT ratio and system."],
+  camfr: ["3-pole 1-0-2 cam switch for motor reversing.", "Click to turn 1 → 0 → 2; closed paths show green."],
+  cam12: ["3-pole 1-0-2 cam switch with two outputs (2-4-6 / 8-10-12).", "Click to turn 1 → 0 → 2."],
   text: ["Free text note.", "Edit text, size and weight in Properties."],
 };
 const HELP_TOP = {
@@ -1403,9 +1750,10 @@ const HELP_TOP = {
 <li><b>Timer</b>: sisa waktu tampil di simbol. Untuk H3CR, ganti mode di Properti.</li>
 <li>Tekan <b>Stop</b> untuk kembali menyunting. <b>Reset</b> mengulang simulasi dari awal.</li>
 </ul>`],
+    light: ['Instalasi penerangan', `<p>Tekan tombol <b>Penerangan</b> (ikon lampu) di header untuk masuk ruang kerja instalasi penerangan. Proyeknya tersimpan terpisah dari proyek kendali motor.</p><ol class="hl"><li><b>Skema</b> (pengawatan): gambar rangkaian lengkap dengan kWh meter, MCB, saklar, lampu, stopkontak, dan fotosel, lalu tekan Jalankan untuk menguji.</li><li><b>Gambar instalasi</b>: denah pemipaan dibuat otomatis dari skema dengan simbol IEC 60617 / PUIL: PLN → kWh → PHB → T-dos → lampu, saklar, stopkontak. Tiap titik beban mendapat T-dos (kotak sambung), dan saklar dicabangkan dari T-dos lampu yang dikendalikannya. Jumlah garis miring pada pipa = jumlah penghantar di dalamnya: garis miring biasa = fasa / kabel saklar, dengan bulatan = netral, dengan palang = PE. Panel kanan menampilkan isi tiap pipa dan ukuran kabel NYA.</li><li><b>Bilik</b>: tata letak pemasangan di bilik 1,5 m (lebar) × 1,5 m (dalam) × 2,2 m (tinggi). Di atas bukaan depan ada <b>papan depan</b> (lis atas, tinggi 0,45 m) tempat PHB, kWh meter, lampu teras, dan fotosel dipasang; papan ini digambar tampak dari luar. Dinding kiri, belakang, kanan, dan plafon ditampilkan sebagai bukaan berskala mm. Seret perangkat, tekan <b>Pipa otomatis</b> untuk membuat jalur konduit dari gambar instalasi (lengkap dengan arsiran jumlah kabel) atau gambar sendiri dengan alat <b>Pipa</b>, lihat <b>3D</b>, dan periksa tinggi pemasangan (saklar ±1,40 m, stopkontak ≥0,30 m, kWh/PHB ±1,80 m).</li></ol><p>Untuk teknik pengukuran: lampu pijar bisa diatur dayanya, dan arus/tegangan dihitung dengan analisis rangkaian AC sehingga lampu seri, paralel, dan beban 3 fasa tak seimbang terbaca benar. MCB trip bila beban berlebih.</p>`],
     colors: ['Warna kabel', 'IEC 60445: L1 cokelat, L2 hitam, L3 abu-abu, N biru, PE hijau-kuning. Kontrol DC: +24 V merah, 0 V biru tua. Lainnya: output inverter ungu, +10 V analog oranye, DC penyearah magenta. <b>Merah terang berkedip</b> = hubung singkat. Kabel tebal = bertegangan.'],
     keys: ['Pintasan keyboard', `<table class="ht"><tr><td>V / W / H</td><td>alat Pilih / Kabel / Geser</td></tr><tr><td>R</td><td>putar 90°</td></tr><tr><td>Del</td><td>hapus</td></tr><tr><td>Ctrl+C / V / X / D</td><td>salin / tempel / potong / duplikat</td></tr><tr><td>Ctrl+A</td><td>pilih semua</td></tr><tr><td>Ctrl+Z / Y</td><td>urungkan / ulangi</td></tr><tr><td>Spasi + seret</td><td>geser kanvas</td></tr><tr><td>Roda mouse</td><td>zoom</td></tr><tr><td>F1</td><td>Bantuan</td></tr><tr><td>Esc</td><td>batal</td></tr></table>`],
-    news: ['Apa yang baru', `<p><b>Versi ${'{V}'}</b> (Desember 2026)</p><ul class="hl"><li>Bantuan lengkap: deskripsi setiap komponen, terminal, dan cara simulasi.</li><li>Input baru: tombol tertahan (detent) NO/NC, tombol tukar, tombol berlampu, saklar kunci, saklar kaki, saklar reed, sensor optik.</li><li>Alat ukur baru: amperemeter, frekuensimeter, detektor urutan fasa. Voltmeter kini membaca output inverter dan DC penyearah.</li><li>Timer multifungsi H3CR-A (11-pin) dan H3CR-A8 (8-pin).</li><li>Warna simulasi lebih terang dan jelas.</li></ul><p>ContactorSim diperbarui berkala berdasarkan masukan pengguna.</p>`],
+    news: ['Apa yang baru', `<p><b>Versi ${'{V}'}</b> (Desember 2026)</p><ul class="hl"><li><b>1.2.1:</b> lembar SLD diganti <b>Gambar instalasi pemipaan</b> (arsiran jumlah dan jenis kabel per pipa, simbol T-dos tiap percabangan), pipa otomatis di bilik, ukuran bilik 1,5 × 1,5 × 2,2 m dengan papan depan untuk PHB, lampu teras, dan fotosel, serta toolbar dipindah ke menu atas agar area kerja lebih luas.</li><li><b>Ruang kerja Instalasi penerangan</b> dengan tiga lembar: gambar instalasi otomatis, skema pengawatan, dan tata letak bilik (tampilan bukaan dan 3D, pipa konduit, cek tinggi pemasangan).</li><li>Komponen penerangan: saklar tunggal, seri, tukar (hotel), silang, fotosel, stopkontak dengan beban, T-dos, kWh meter analog dan digital 1/3 fasa.</li><li>Lampu pijar dengan daya 1–20.000 W, dihitung dengan analisis rangkaian AC sebenarnya (seri, paralel, beban 3 fasa tak seimbang).</li><li>CT .../5 A, amperemeter panel analog, dan power meter digital 3 fasa. MCB trip saat beban lebih, ELCB trip saat arus bocor.</li><li>Cam switch 1-0-2 maju-mundur dan dua keluaran.</li><li>Bantuan lengkap: deskripsi setiap komponen, terminal, dan cara simulasi.</li><li>Input baru: tombol tertahan (detent) NO/NC, tombol tukar, tombol berlampu, saklar kunci, saklar kaki, saklar reed, sensor optik.</li><li>Alat ukur baru: amperemeter, frekuensimeter, detektor urutan fasa. Voltmeter kini membaca output inverter dan DC penyearah.</li><li>Timer multifungsi H3CR-A (11-pin) dan H3CR-A8 (8-pin).</li><li>Warna simulasi lebih terang dan jelas.</li></ul><p>ContactorSim diperbarui berkala berdasarkan masukan pengguna.</p>`],
   },
   en: {
     start: ['Quick start', `<ol class="hl">
@@ -1418,9 +1766,10 @@ const HELP_TOP = {
 <li>Open <b>Panel layout</b> to arrange parts on DIN rails and the door.</li>
 </ol><p>No circuit yet? Pick an <b>Example</b> at the top and press Run.</p>`],
     run: ['Simulation & operation', `<ul class="hl"><li><b>Momentary buttons</b> act only while held. <b>Latching buttons, selectors, E-Stop, sensors</b>: click once to change position.</li><li><b>Breakers</b>: click to switch; short circuits trip them and are logged.</li><li><b>Overload relay</b>: select it and use TEST, STOP, RESET.</li><li><b>Inverter</b>: select it for keypad RUN/STOP; move the potentiometer or sensor value while running.</li><li><b>Timers</b> show remaining time on the symbol.</li><li><b>Stop</b> returns to editing; <b>Reset</b> restarts the simulation.</li></ul>`],
+    light: ['Lighting installation', `<p>Press <b>Lighting</b> (bulb icon) in the header to open the lighting workspace; its project is stored separately.</p><ol class="hl"><li><b>Wiring</b>: draw the full circuit with kWh meter, breakers, switches, lamps, sockets and photocell, then Run.</li><li><b>Installation drawing</b>: a conduit plan generated from the wiring diagram with IEC 60617 symbols: supply → kWh → panel → junction boxes → lamps, switches and sockets. Slash marks on each conduit show the number of conductors: plain = phase / switch wire, with a circle = neutral, with a bar = PE.</li><li><b>Booth</b>: mounting layout in a 1.5 m × 1.5 m × 2.2 m booth shown as unfolded walls and ceiling in mm. Drag devices, press Auto conduit (or draw conduit manually), switch to 3D, and check mounting heights.</li></ol><p>Bulb power is adjustable and currents/voltages come from a real AC circuit solution, so series, parallel and unbalanced 3-phase loads read correctly. Breakers trip on overload.</p>`],
     colors: ['Wire colours', 'IEC 60445: L1 brown, L2 black, L3 grey, N blue, PE green-yellow. DC: +24 V red, 0 V dark blue. Inverter output purple, +10 V analog orange, rectified DC magenta. <b>Bright red</b> = short circuit. Thick wire = live.'],
     keys: ['Keyboard shortcuts', `<table class="ht"><tr><td>V / W / H</td><td>Select / Wire / Pan</td></tr><tr><td>R</td><td>rotate 90°</td></tr><tr><td>Del</td><td>delete</td></tr><tr><td>Ctrl+C / V / X / D</td><td>copy / paste / cut / duplicate</td></tr><tr><td>Ctrl+A</td><td>select all</td></tr><tr><td>Ctrl+Z / Y</td><td>undo / redo</td></tr><tr><td>Space + drag</td><td>pan</td></tr><tr><td>Mouse wheel</td><td>zoom</td></tr><tr><td>F1</td><td>Help</td></tr><tr><td>Esc</td><td>cancel</td></tr></table>`],
-    news: ['What is new', `<p><b>Version ${'{V}'}</b> (December 2026)</p><ul class="hl"><li>Full help: description, terminals and simulation use for every component.</li><li>New inputs: latching NO/NC, changeover and illuminated push buttons, key switch, foot switch, reed switch, photoelectric sensor.</li><li>New meters: ammeter, frequency meter, phase sequence indicator; the voltmeter now reads inverter output and rectified DC.</li><li>Multifunction timers H3CR-A (11-pin) and H3CR-A8 (8-pin).</li><li>Brighter simulation colours.</li></ul>`],
+    news: ['What is new', `<p><b>Version ${'{V}'}</b> (December 2026)</p><ul class="hl"><li><b>1.2.1:</b> the SLD sheet is replaced by a <b>conduit installation drawing</b> (conductor count and type marks per conduit, junction box at every branch), automatic conduit routing in the booth, a 1.5 × 1.5 × 2.2 m booth with a front fascia board for the panel, porch lamp and photocell, and the tool bar moved into the top menu for a larger workspace.</li><li><b>Lighting installation workspace</b>: installation drawing, wiring diagram and booth layout (unfolded and 3D views, conduit, mounting height checks).</li><li>Lighting parts: one-way, double, two-way, intermediate switches, photocell, socket with load, junction box, analog and digital kWh meters.</li><li>Incandescent bulbs 1–20,000 W solved with true AC circuit analysis.</li><li>CT .../5 A, analog panel ammeter, digital 3-phase power meter; MCBs trip on overload, RCCBs on leakage.</li><li>1-0-2 cam switches.</li><li>Full help: description, terminals and simulation use for every component.</li><li>New inputs: latching NO/NC, changeover and illuminated push buttons, key switch, foot switch, reed switch, photoelectric sensor.</li><li>New meters: ammeter, frequency meter, phase sequence indicator; the voltmeter now reads inverter output and rectified DC.</li><li>Multifunction timers H3CR-A (11-pin) and H3CR-A8 (8-pin).</li><li>Brighter simulation colours.</li></ul>`],
   },
 };
 
@@ -1438,7 +1787,7 @@ const ptrs = new Map(); let pinch = null;
 const snapG = v => Math.round(v / 20) * 20, snap10 = v => Math.round(v / 10) * 10;
 const snapJ = () => JSON.stringify(CIRC);
 function toast(m) { const t = $('toast'); t.textContent = m; t.style.opacity = 1; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.opacity = 0, 2600); }
-function save() { try { localStorage.setItem(LSKEY, snapJ()); } catch (e) { } }
+function save() { try { localStorage.setItem(CIRC && CIRC.kind === 'light' ? LSKEY + ':light' : LSKEY, snapJ()); } catch (e) { } }
 function commit(before) { undoS.push(before); if (undoS.length > 80) undoS.shift(); redoS.length = 0; save(); updBtns(); }
 function updBtns() { $('bUndo').disabled = !undoS.length || mode === 'run'; $('bRedo').disabled = !redoS.length || mode === 'run'; }
 function newId(p) { let i; do { i = p + (++idn); } while (CIRC.comps.some(c => c.id === i) || CIRC.wires.some(w => w.id === i)); return i; }
@@ -1447,8 +1796,8 @@ function termWorld(key) { const i = key.lastIndexOf(':'), c = byId(key.slice(0, 
 function wirePts(w) { const a = termWorld(w.a), b = termWorld(w.b); if (!a || !b) return null; if (w.pts && w.pts.length) return [a, ...w.pts, b]; if (a[0] === b[0] || a[1] === b[1]) return [a, b]; return [a, [a[0], b[1]], b]; }
 const ptsStr = p => p.map(q => q.join(',')).join(' ');
 function toWorld(e) { const S = curSvg(), V = curV(), r = S.getBoundingClientRect(); return [(e.clientX - r.left) / V.k + V.x, (e.clientY - r.top) / V.k + V.y]; }
-function updStat() { const V = curV(); $('stZoom').textContent = Math.round(V.k * (tab === 'sch' ? 100 : 100 / 0.7)) + '%'; $('stView').textContent = T(tab === 'sch' ? 'Skema' : 'Tata letak panel (mm)'); $('stMode').textContent = T(mode === 'run' ? 'SIMULASI' : 'EDIT'); $('stMode').classList.toggle('run', mode === 'run'); if (CIRC) $('stCnt').textContent = `${CIRC.name} · ${CIRC.comps.length} ${T('komponen')} · ${CIRC.wires.length} ${T('kabel')}`; }
-function applyView() { try { updStat(); } catch (e) { } for (const [S, V] of [[svg, view], [lv, lview]]) { const r = S.getBoundingClientRect(); if (r.width) S.setAttribute('viewBox', `${V.x} ${V.y} ${r.width / V.k} ${r.height / V.k}`); } }
+function updStat() { const V = curV(); $('stZoom').textContent = Math.round(V.k * (tab === 'sch' || tab === 'sld' ? 100 : tab === 'bth' ? 400 : 100 / 0.7)) + '%'; $('stView').textContent = T(tab === 'sch' ? (CIRC && CIRC.kind === 'light' ? 'Skema pengawatan' : 'Skema') : tab === 'pan' ? 'Tata letak panel (mm)' : tab === 'sld' ? 'Gambar instalasi (pemipaan)' : 'Tata letak bilik (mm)'); $('stMode').textContent = T(mode === 'run' ? 'SIMULASI' : 'EDIT'); $('stMode').classList.toggle('run', mode === 'run'); if (CIRC) $('stCnt').textContent = `${CIRC.name} · ${CIRC.comps.length} ${T('komponen')} · ${CIRC.wires.length} ${T('kabel')}`; }
+function applyView() { try { updStat(); } catch (e) { } for (const [S, V] of [[svg, view], [lv, lview], ...(typeof sview !== 'undefined' ? [[sldv, sview], [bv, bview]] : [])]) { const r = S.getBoundingClientRect(); if (r.width) S.setAttribute('viewBox', `${V.x} ${V.y} ${r.width / V.k} ${r.height / V.k}`); } }
 
 /* ---------- data proyek ---------- */
 function normalize(o) {
@@ -1456,9 +1805,9 @@ function normalize(o) {
   const comps = o.comps.filter(c => c && DEF[c.type]).map(c => ({ id: String(c.id), type: c.type, x: snapG(+c.x || 0), y: snapG(+c.y || 0), rot: [0, 90, 180, 270].includes(+c.rot) ? +c.rot : 0, props: { ...(DEF[c.type].d || {}), ...(c.props || {}) } }));
   const ids = new Set(comps.map(c => c.id));
   const wires = o.wires.filter(w => w && typeof w.a === 'string' && typeof w.b === 'string' && ids.has(w.a.slice(0, w.a.lastIndexOf(':'))) && ids.has(w.b.slice(0, w.b.lastIndexOf(':')))).map((w, i) => ({ id: String(w.id || 'w' + i), a: w.a, b: w.b, pts: Array.isArray(w.pts) ? w.pts.map(p => [+p[0] || 0, +p[1] || 0]) : [] }));
-  return { name: String(o.name || 'Proyek').slice(0, 80), comps, wires, layout: normLayout(o.layout) };
+  return { name: String(o.name || 'Proyek').slice(0, 80), kind: o.kind === 'light' ? 'light' : 'motor', comps, wires, layout: normLayout(o.layout), booth: normBooth(o.booth) };
 }
-function loadCirc(c, fit = true) { if (mode === 'run') stopSim(); $('log').innerHTML = '<p class="muted">Belum ada kejadian.</p>'; CIRC = c; if (!CIRC.layout) CIRC.layout = normLayout(); sel = null; msel.clear(); lsel = null; lplace = null; draft = null; $('pname').value = CIRC.name; if (tab === 'pan' && !Object.keys(CIRC.layout.items).length) { autoSize(); autoArrange(); } save(); if (tab === 'pan') renderLLib(); renderSide(); if (fit) { fitView(); setTab.fitted = 0; if (tab === 'pan') { fitLayout(); setTab.fitted = 1; } } renderActive(); updBtns(); }
+function loadCirc(c, fit = true) { if (mode === 'run') stopSim(); if (!c.kind) c.kind = CIRC ? CIRC.kind : 'motor'; if (!c.booth) c.booth = normBooth(); if (tab && ((c.kind === 'light' && tab === 'pan') || (c.kind !== 'light' && (tab === 'sld' || tab === 'bth')))) tab = 'sch'; $('log').innerHTML = '<p class="muted">Belum ada kejadian.</p>'; CIRC = c; if (!CIRC.layout) CIRC.layout = normLayout(); sel = null; msel.clear(); lsel = null; lplace = null; draft = null; $('pname').value = CIRC.name; if (tab === 'pan' && !Object.keys(CIRC.layout.items).length) { autoSize(); autoArrange(); } save(); if (tab === 'pan') renderLLib(); renderSide(); if (fit) { fitView(); setTab.fitted = 0; if (tab === 'pan') { fitLayout(); setTab.fitted = 1; } } renderActive(); updBtns(); }
 
 /* ---------- pustaka ---------- */
 function miniSvg(type) {
@@ -1468,7 +1817,7 @@ function miniSvg(type) {
 function renderLib() {
   const q = $('q').value.trim().toLowerCase(), cats = {};
   for (const t in DEF) { const d = DEF[t]; if (q && !(d.n + ' ' + d.cat + ' ' + T(d.n) + ' ' + T(d.cat)).toLowerCase().includes(q)) continue; (cats[d.cat] = cats[d.cat] || []).push(t); }
-  $('libList').innerHTML = Object.keys(cats).map(k => `<details class="cat"${q || ['Sumber & Terminal', 'Proteksi', 'Tombol & Saklar', 'Kontaktor & Relay'].includes(k) ? ' open' : ''}><summary>${esc(T(k))}<span class="cnt">${cats[k].length}</span></summary>` + cats[k].map(t => `<button class="it ${placeType === t ? 'on' : ''}" data-type="${t}" title="${esc(T(DEF[t].n) + (hShort(t) ? ' — ' + hShort(t) : ''))}">${miniSvg(t)}<span>${esc(T(DEF[t].n))}</span></button>`).join('') + '</details>').join('') || '<p class="muted">' + T('Tidak ditemukan.') + '</p>';
+  $('libList').innerHTML = Object.keys(cats).map(k => `<details class="cat"${q || (CIRC && CIRC.kind === 'light' ? ['Sumber & Terminal', 'Proteksi', 'Instalasi penerangan', 'Alat ukur'] : ['Sumber & Terminal', 'Proteksi', 'Tombol & Saklar', 'Kontaktor & Relay']).includes(k) ? ' open' : ''}><summary>${esc(T(k))}<span class="cnt">${cats[k].length}</span></summary>` + cats[k].map(t => `<button class="it ${placeType === t ? 'on' : ''}" data-type="${t}" title="${esc(T(DEF[t].n) + (hShort(t) ? ' — ' + hShort(t) : ''))}">${miniSvg(t)}<span>${esc(T(DEF[t].n))}</span></button>`).join('') + '</details>').join('') || '<p class="muted">' + T('Tidak ditemukan.') + '</p>';
 }
 $('q').addEventListener('input', renderLib);
 $('libList').addEventListener('click', e => { const b = e.target.closest('[data-type]'); if (!b || mode === 'run') return; placeType = placeType === b.dataset.type ? null : b.dataset.type; setTool(placeType ? 'place' : 'sel'); renderLib(); $('lib').classList.remove('open'); });
@@ -1501,6 +1850,10 @@ function visOf(c, r) {
   if (isH3(c.type)) { v.out = timerOut(SIM, r.tdef, t, !!SIM.coilOn[t]); const i = (r.h3in || {})[t] || {}; v.s = i.s; v.r = i.r; v.g = i.g; }
   if (MOT.has(c.type)) { const m = r.mot[c.id] || {}; v.mode = m.mode; v.n = d.n; v.ang = d.ang; v.run = Math.abs(d.n || 0) > 1; v.modeTxt = m.mode === 'Y' ? '(Y)' : m.mode === 'D' ? '(Δ)' : m.mode === 'sp' ? 'HILANG FASA' : m.mode === 'noaux' ? 'TANPA BELITAN BANTU' : m.mode === 'brake' ? 'REM DC' : ''; }
   if (c.type === 'psu') v.pow = !!d.pow;
+  { const a = (r.ac || {})[c.id]; v.on2 = !!d.on2; if (D.btn === 'pos') v.pos = d.pos || 0;
+    if (c.type === 'bulb' || c.type === 'sock') { v.ac = a || { V: 0, P: 0, I: 0 }; if (c.type === 'bulb') v.br = (+c.props.W || 0) > 0 ? v.ac.P / (+c.props.W) : 0; v.en = c.type === 'bulb' ? v.br > 0.05 : v.ac.P > 1; }
+    if (c.type === 'ampa') v.I = a ? a.I * ratPrim(c.props.sc) / 5 : 0;
+    if (c.type === 'ct') v.ct = a; if (c.type === 'pm') v.pm = a; if (/^kwh/.test(c.type)) v.kwh = a; if (c.type === 'photo') v.on = !!d.on; }
   if (c.type === 'diode') v.cond = r.potOf(c.id + ':K') === 'R+' || r.potOf(c.id + ':A') === 'R-';
   if (c.type === 'bridge') { v.cond = r.potOf(c.id + ':p') === 'R+'; v.dc = r.dcv.get(r.uf.f(c.id + ':p')); }
   if (c.type === 'sel3') v.pos = d.pos || 0;
@@ -1541,6 +1894,8 @@ function render() {
   world.innerHTML = out.join('');
 }
 function hint() {
+  if (tab === 'sld') { $('hint').textContent = T('Gambar instalasi pemipaan dibuat otomatis dari skema pengawatan. Garis miring pada pipa = jumlah penghantar. Seret untuk menggeser, roda mouse untuk zoom.'); return; }
+  if (tab === 'bth') { $('hint').textContent = mode === 'run' ? T('Simulasi di bilik: klik saklar atau fotosel untuk mengoperasikan; lampu menyala sesuai rangkaian.') : bplace ? T('Klik pada dinding atau plafon untuk menempatkan perangkat. Esc untuk batal.') : btool === 'pipe' ? T('Pipa: klik titik-titik jalur (lurus horizontal/vertikal), klik dua kali atau Enter untuk selesai, Esc untuk batal.') : T('Seret perangkat untuk memindahkan. Tinggi dari lantai tampil saat dipilih. Gunakan alat Pipa untuk jalur konduit.'); return; }
   if (tab === 'pan') { $('hint').textContent = mode === 'run' ? T('Simulasi di panel: tekan tombol di pintu, klik MCB/MPCB untuk ON/OFF. Pada TOR: TEST = trip, R = reset, S = stop (tahan).') : lplace ? (LANG === 'en' ? `Click inside the panel to place ${lplace}. Esc to cancel.` : `Klik di panel untuk menempatkan ${lplace}. Esc untuk batal.`) : T('Seret perangkat di rel DIN, pintu, atau area lapangan. Perangkat merah = bertumpuk.'); return; }
   $('hint').textContent = mode === 'run' ? T('Mode simulasi: tekan & tahan tombol tekan, klik saklar/MCB/selektor untuk mengubah posisi, klik TOR untuk uji trip / reset.')
     : tool === 'place' ? (LANG === 'en' ? `Click on the canvas to place: ${T(DEF[placeType].n)}. Esc to cancel.` : `Klik di kanvas untuk menaruh: ${DEF[placeType].n}. Esc untuk batal.`)
@@ -1670,7 +2025,7 @@ svg.addEventListener('pointerdown', e => {
   const startPan = () => { pan = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y }; svg.style.cursor = 'grabbing'; };
   if (e.button === 1 || spaceDown || tool === 'pan') { e.preventDefault(); return startPan(); }
   if (e.button === 2) { if (draft) { draft = null; render(); hint(); return; } return startPan(); }
-  if (mode === 'run') { if (cEl) { runClick(byId(cEl.dataset.c)); return; } return startPan(); }
+  if (mode === 'run') { if (cEl) { runClick(byId(cEl.dataset.c), e); return; } return startPan(); }
   if (tool === 'place' && placeType) { addComp(placeType, wx, wy); setTool('sel'); return; }
   if (tEl && !e.shiftKey) {
     const key = tEl.dataset.t;
@@ -1724,14 +2079,14 @@ svg.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.clientX, e.cli
 function zoomAt(cx, cy, f) { const V = curV(), r = curSvg().getBoundingClientRect(), k2 = Math.min(5, Math.max(0.1, V.k * f)), wx = (cx - r.left) / V.k + V.x, wy = (cy - r.top) / V.k + V.y; V.k = k2; V.x = wx - (cx - r.left) / k2; V.y = wy - (cy - r.top) / k2; applyView(); }
 $('zIn').onclick = () => { const r = curSvg().getBoundingClientRect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1.25); };
 $('zOut').onclick = () => { const r = curSvg().getBoundingClientRect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, 0.8); };
-$('zFit').onclick = () => tab === 'sch' ? fitView() : fitLayout();
+$('zFit').onclick = () => zFitAny();
 function fitView() {
   const r = svg.getBoundingClientRect(); if (!r.width) return;
   if (!CIRC.comps.length) { Object.assign(view, { x: -40, y: -80, k: 1 }); applyView(); return; }
   let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
   for (const c of CIRC.comps) { const b = boxOf(c); for (const [px, py] of [[b.x, b.y], [b.x + b.w, b.y], [b.x, b.y + b.h], [b.x + b.w, b.y + b.h]]) { const [qx, qy] = rotp(px, py, c.rot || 0); x0 = Math.min(x0, c.x + qx); y0 = Math.min(y0, c.y + qy); x1 = Math.max(x1, c.x + qx); y1 = Math.max(y1, c.y + qy); } }
   x0 -= 30; y0 -= 20; x1 += 30; y1 += 30;
-  const top = 56, k = Math.min(2, Math.max(0.2, Math.min(r.width / (x1 - x0), (r.height - top) / (y1 - y0))));
+  const top = TOPP(), k = Math.min(2, Math.max(0.2, Math.min(r.width / (x1 - x0), (r.height - top) / (y1 - y0))));
   Object.assign(view, { k, x: (x0 + x1) / 2 - r.width / 2 / k, y: (y0 + y1) / 2 - (r.height + top) / 2 / k }); applyView();
 }
 new ResizeObserver(() => applyView()).observe(stage);
@@ -1745,13 +2100,14 @@ function olAction(c, a) {
 }
 $('props').addEventListener('click', e => { const b = e.target.closest('[data-vk]'); if (!b || mode !== 'run' || !SIM) return; const c = tab === 'sch' ? byId(sel && sel.id) : (devices().find(x => x.tag === lsel) || { comps: [] }).comps.find(o => o.type === 'vfd'); if (!c) return; const d = SIM.dev[c.id] || (SIM.dev[c.id] = {}); const v = b.dataset.vk; if (v === 'r') { if (d.burnt) toast(T('Inverter rusak — ganti suplai yang benar lalu Reset simulasi.')); else if (d.fault) { d.fault = null; d.oacc = 0; SIM.log.push({ t: SIM.t, m: `${c.props.tag}: fault direset`, k: '' }); } } else d.kcmd = +v; step(0); renderSide(); });
 $('props').addEventListener('pointerdown', e => { const b = e.target.closest('[data-ol]'); if (!b || mode !== 'run') return; e.preventDefault(); const c = tab === 'sch' ? byId(sel && sel.id) : (devices().find(x => x.tag === lsel) || { comps: [] }).comps.find(o => o.type === 'ol'); if (c) olAction(c, b.dataset.ol); });
-function runClick(c) {
+function runClick(c, ev) {
   if (!c || !SIM) return; const D = DEF[c.type], d = SIM.dev[c.id] || (SIM.dev[c.id] = {}), t = c.props.tag;
   if (tab === 'sch') selectOnly(c.id); renderSide();
   const grp = CIRC.comps.filter(o => o.props.tag === t && DEF[o.type].btn === D.btn);
   if (D.btn === 'mom') { press = grp.map(o => o.id); for (const id of press) (SIM.dev[id] || (SIM.dev[id] = {})).pr = true; }
-  else if (D.btn === 'tog') { const nv = !d.on; for (const o of grp) (SIM.dev[o.id] || (SIM.dev[o.id] = {})).on = nv; SIM.log.push({ t: SIM.t, m: `${t}: ${c.type === 'estop' ? (nv ? 'DITEKAN (darurat)' : 'dilepas') : nv ? 'aktif' : 'nonaktif'}`, k: '' }); }
+  else if (D.btn === 'tog') { const nv = !d.on; for (const o of grp) (SIM.dev[o.id] || (SIM.dev[o.id] = {})).on = nv; SIM.log.push({ t: SIM.t, m: `${t}: ${c.type === 'estop' ? (nv ? 'DITEKAN (darurat)' : 'dilepas') : c.type === 'photo' ? (nv ? 'GELAP (malam)' : 'TERANG (siang)') : c.type === 'sw2w' || c.type === 'swx' ? 'posisi ' + (nv ? '2' : '1') : nv ? 'aktif' : 'nonaktif'}`, k: '' }); }
   else if (c.type === 'fuse') { if (d.blown) { d.blown = false; SIM.log.push({ t: SIM.t, m: `${t}: sekering diganti`, k: '' }); } }
+  else if (D.btn === 'dual') { let right = false; if (ev && tab === 'sch') { const [wx, wy] = toWorld(ev); const [lx] = rotp(wx - c.x, wy - c.y, (360 - (c.rot || 0)) % 360); right = lx > 0; } else right = !!d.on && !d.on2; const k = right ? 'on2' : 'on'; d[k] = !d[k]; SIM.log.push({ t: SIM.t, m: `${t}: saklar ${right ? '2' : '1'} ${d[k] ? 'ON' : 'OFF'}`, k: '' }); }
   else if (D.btn === 'pos') { d.pos = d.pos === 1 ? -1 : (d.pos || 0) + 1; SIM.log.push({ t: SIM.t, m: `${t}: posisi ${['1', '0', '2'][d.pos + 1]}`, k: '' }); }
   else if (D.brk) { if (SIM.fault) return; d.on = !d.on; if (d.on) { d.trip = false; d.h = 0; } SIM.log.push({ t: SIM.t, m: `${t}: ${d.on ? 'ON' : 'OFF'}`, k: '' }); }
   else if (c.type === 'ol') olAction(c, d.trip ? 'reset' : 'test');
@@ -1830,11 +2186,12 @@ $('bOpen').onclick = () => {
 };
 function tryLoad(txt) { try { const before = CIRC ? snapJ() : null; loadCirc(normalize(JSON.parse(txt))); if (before) commit(before); closeDlg(); toast('Proyek dibuka.'); } catch (e) { toast('Gagal membuka: ' + e.message); } }
 $('file').onchange = e => { const f = e.target.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => tryLoad(rd.result); rd.readAsText(f); e.target.value = ''; };
-$('bNew').onclick = () => { const before = snapJ(); loadCirc({ name: 'Proyek baru', comps: [], wires: [] }); commit(before); toast('Proyek baru. Urungkan (Ctrl+Z) untuk kembali.'); };
-$('bEx').onchange = e => { const k = e.target.value; e.target.value = ''; if (!k) return; const before = snapJ(); loadCirc(EXAMPLES[k]()); commit(before); toast('Contoh dimuat: ' + CIRC.name + '. Tekan Jalankan.'); };
+$('bNew').onclick = () => { const before = snapJ(); loadCirc({ name: 'Proyek baru', kind: CIRC.kind, comps: [], wires: [] }); commit(before); toast('Proyek baru. Urungkan (Ctrl+Z) untuk kembali.'); };
+$('bEx').onchange = e => { const k = e.target.value; e.target.value = ''; if (!k) return; const before = snapJ(), ex = EXAMPLES[k](); ex.kind = CIRC.kind; loadCirc(ex); commit(before); if (tab === 'sld' || tab === 'bth') { if (!Object.keys(CIRC.booth.items).length) autoBooth(); renderBLib(); zFitAny(); } toast('Contoh dimuat: ' + CIRC.name + '. Tekan Jalankan.'); };
 $('pname').oninput = () => { CIRC.name = $('pname').value; save(); };
 $('bSvg').onclick = () => {
   if (tab === 'pan') return exportLayoutSvg();
+  if (tab === 'sld' || tab === 'bth') return exportLightSvg();
   let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
   for (const c of CIRC.comps) { const b = boxOf(c), m = Math.max(Math.abs(b.x), Math.abs(b.y), Math.abs(b.x + b.w), Math.abs(b.y + b.h)) + 30; x0 = Math.min(x0, c.x - m); y0 = Math.min(y0, c.y - m); x1 = Math.max(x1, c.x + m); y1 = Math.max(y1, c.y + m); }
   if (x0 > x1) { toast('Kanvas masih kosong.'); return; }
@@ -1852,6 +2209,8 @@ document.addEventListener('keydown', e => {
   if (!$('help').hidden) { if (e.key === 'Escape') closeHelp(); return; }
   if (e.target.matches('input,textarea,select')) return;
   const k = e.key.toLowerCase(), ctl = e.ctrlKey || e.metaKey;
+  if (tab === 'bth' && !ctl && boothKey(k, e)) { e.preventDefault(); return; }
+  if ((tab === 'sld' || tab === 'bth') && !ctl && ['delete', 'backspace', 'r', 'w', 'v', 'h'].includes(k)) return;
   if (ctl && k === 'z') { e.preventDefault(); doUndo(undoS, redoS); }
   else if (ctl && k === 'y') { e.preventDefault(); doUndo(redoS, undoS); }
   else if (ctl && k === 's') { e.preventDefault(); $('bSave').click(); }
@@ -1875,10 +2234,10 @@ document.addEventListener('keydown', e => {
 /* ================= TATA LETAK PANEL ================= */
 const lv = $('lv'), lworld = $('lworld');
 let tab = 'sch', lview = { x: -60, y: -80, k: 0.7 }, lsel = null, lplace = null, ldrag = null;
-const curV = () => tab === 'sch' ? view : lview, curSvg = () => tab === 'sch' ? svg : lv;
+const curV = () => tab === 'sch' ? view : tab === 'pan' ? lview : tab === 'sld' ? sview : bview, curSvg = () => tab === 'sch' ? svg : tab === 'pan' ? lv : tab === 'sld' ? $('sldv') : $('bv');
 const FAMN = { ctr: 'Counter digital (DIN)', pot: 'Potensiometer panel Ø22', asens: 'Sensor analog 0–10 V', diode: 'Dioda daya + heatsink', bridge: 'Penyearah jembatan', k: 'Kontaktor', ka: 'Relay kontrol (plug-in)', kt: 'Timer / TDR', h3: 'Timer multifungsi 48×48 + soket', mcb1: 'MCB 1 kutub', mcb2: 'MCB 2 kutub (1P+N)', mcb3: 'MCB / MCCB 3 kutub', rccb: 'ELCB / RCCB 30 mA', mpcb: 'MPCB', fuse: 'Sekering + holder', ol: 'Thermal overload relay', psu: 'Power supply 24 V DC', vfd: 'Inverter (VFD)', x: 'Terminal blok', pb: 'Tombol tekan Ø22', es: 'Tombol darurat Ø22', sel: 'Selektor 2 posisi Ø22', sel3: 'Selektor 3 posisi Ø22', lamp: 'Lampu indikator Ø22', horn: 'Buzzer Ø22', vm: 'Alat ukur panel 72×72', mot: 'Motor induksi 3~', mot1: 'Motor induksi 1~', cap: 'Kapasitor motor', ls: 'Limit switch', sens: 'Sensor / saklar proses', sol: 'Katup solenoid', src: 'Suplai jala-jala' };
 const FSZ = { ctr: [45, 85], pot: [40, 60], asens: [64, 84], diode: [40, 80], bridge: [50, 64], k: [45, 85], ka: [27, 80], kt: [22.5, 85], h3: [50, 90], mcb1: [18, 85], mcb2: [36, 85], mcb3: [54, 85], rccb: [36, 85], mpcb: [45, 95], fuse: [18, 80], ol: [45, 70], psu: [54, 90], vfd: [100, 170], x: [8, 50], pb: [40, 60], es: [44, 64], sel: [40, 60], sel3: [44, 60], lamp: [40, 60], horn: [40, 60], vm: [72, 84], mot: [170, 110], mot1: [160, 110], cap: [40, 70], ls: [50, 70], sens: [56, 80], sol: [70, 70], src: [130, 60] };
-const TFAM = { ccoil: 'ctr', crst: 'ctr', cno: 'ctr', cnc: 'ctr', pot: 'pot', asens: 'asens', diode: 'diode', bridge: 'bridge', kcoil: 'k', k3: 'k', kno: 'k', knc: 'k', rco: 'k', rcoil: 'ka', tcoil: 'kt', h3cr: 'h3', h3cr8: 'h3', tno: 'kt', tnc: 'kt', tco: 'kt', mcb1: 'mcb1', mcb2: 'mcb2', mcb3: 'mcb3', rccb: 'rccb', mpcb: 'mpcb', fuse: 'fuse', ol: 'ol', olnc: 'ol', olno: 'ol', psu: 'psu', pbno: 'pb', pbnc: 'pb', pbdno: 'pb', pbdnc: 'pb', pbco: 'pb', pblamp: 'pb', foot: 'pb', keysw: 'sel', reed: 'sens', opt: 'sens', am: 'vm', fm: 'vm', psq: 'vm', estop: 'es', sel: 'sel', sel3: 'sel3', lsno: 'ls', lsnc: 'ls', float: 'sens', press: 'sens', prox: 'sens', therm: 'sens', lamp: 'lamp', horn: 'horn', vm: 'vm', sol: 'sol', cap: 'cap', m3: 'mot', m6: 'mot', m1: 'mot1', vfd: 'vfd', term: 'x', src3: 'src', src1: 'src' };
+const TFAM = { ccoil: 'ctr', crst: 'ctr', cno: 'ctr', cnc: 'ctr', pot: 'pot', asens: 'asens', diode: 'diode', bridge: 'bridge', kcoil: 'k', k3: 'k', kno: 'k', knc: 'k', rco: 'k', rcoil: 'ka', tcoil: 'kt', h3cr: 'h3', h3cr8: 'h3', tno: 'kt', tnc: 'kt', tco: 'kt', mcb1: 'mcb1', mcb2: 'mcb2', mcb3: 'mcb3', rccb: 'rccb', mpcb: 'mpcb', fuse: 'fuse', ol: 'ol', olnc: 'ol', olno: 'ol', psu: 'psu', pbno: 'pb', pbnc: 'pb', camfr: 'sel3', cam12: 'sel3', pm: 'vm', ampa: 'vm', pbdno: 'pb', pbdnc: 'pb', pbco: 'pb', pblamp: 'pb', foot: 'pb', keysw: 'sel', reed: 'sens', opt: 'sens', am: 'vm', fm: 'vm', psq: 'vm', estop: 'es', sel: 'sel', sel3: 'sel3', lsno: 'ls', lsnc: 'ls', float: 'sens', press: 'sens', prox: 'sens', therm: 'sens', lamp: 'lamp', horn: 'horn', vm: 'vm', sol: 'sol', cap: 'cap', m3: 'mot', m6: 'mot', m1: 'mot1', vfd: 'vfd', term: 'x', src3: 'src', src1: 'src' };
 const FORD = ['src', 'rccb', 'mcb3', 'mcb2', 'mpcb', 'mcb1', 'fuse', 'psu', 'k', 'ol', 'diode', 'bridge', 'ka', 'kt', 'h3', 'ctr', 'vfd', 'x', 'vm', 'lamp', 'horn', 'pb', 'sel', 'sel3', 'pot', 'es', 'mot', 'mot1', 'cap', 'sol', 'ls', 'sens', 'asens'];
 const ZONE = f => ['pb', 'es', 'sel', 'sel3', 'pot', 'lamp', 'horn', 'vm'].includes(f) ? 'door' : ['mot', 'mot1', 'cap', 'ls', 'sens', 'asens', 'sol', 'src'].includes(f) ? 'field' : 'in';
 const PRESET = { '400×500': [400, 500, 2], '500×700': [500, 700, 2], '600×800': [600, 800, 3], '800×1000': [800, 1000, 4], '1000×1200': [1000, 1200, 4] };
@@ -2013,7 +2372,8 @@ function drawDev(d, v) {
     case 'lamp': { const c = LAMPC[col(d, 'col', 'hijau')] || '#2c2'; return (v.en ? `<circle r="24" style="fill:${c};opacity:.35"/>` : '') + bezel(`<circle r="11" style="fill:${c};opacity:${v.en ? 1 : 0.32}" class="lens"/><ellipse cx="-3" cy="-4" rx="4" ry="2.4" class="gloss"/>`) + (v.burnt ? `<path d="M-8,-8 L8,8 M8,-8 L-8,8" class="burnX"/>` : '') + dplate(d, 18); }
     case 'horn': return bezel(`<circle r="11" class="hornB"/>` + [-6, -2, 2, 6].map(y => `<line x1="-7" x2="7" y1="${y}" y2="${y}" class="grill"/>`).join('')) + (v.en ? `<path d="M17,-8 q6,8 0,16 M22,-12 q9,12 0,24" class="wave"/>` : '') + dplate(d, 18);
     case 'vm': if (ty === 'psq') { const q = v.psq || {}, cl = q.dir > 0 ? '#16c25a' : q.dir < 0 ? '#ff3b30' : '#9aa3ad'; return `<rect x="-36" y="-36" width="72" height="72" rx="4" class="meterF"/><rect x="-30" y="-30" width="60" height="44" rx="2" class="meterD"/>` + [0, 1, 2].map(i => `<circle cx="${-16 + 16 * i}" cy="-18" r="4" style="fill:${q.p && q.p[i] ? '#ffd60a' : '#59606a'}"/>` + sm(-16 + 16 * i, -8, 'L' + (i + 1), 'middle', 'dn b')).join('') + `<path d="M-12,4 A12,8 0 1 ${q.dir < 0 ? 0 : 1} 12,4" style="fill:none;stroke:${cl};stroke-width:2.4"/>` + sm(0, 24, q.dir > 0 ? 'R ✓' : q.dir < 0 ? 'L ✗' : '—', 'middle', 'dn b') + plate(t, 38, 30); }
-      if (ty === 'am' || ty === 'fm') { const am = ty === 'am', X = am ? (v.I || 0) : (v.F || 0), M = am ? (X > 10 ? 50 : 10) : 100, a = -50 + 100 * Math.min(1, X / M); return `<rect x="-36" y="-36" width="72" height="72" rx="3" class="meterF"/><rect x="-31" y="-31" width="62" height="54" rx="2" class="meterD"/><path d="M-24,4 A30,30 0 0 1 24,4" class="scale"/>` + [0, 1, 2, 3, 4, 5].map(i => `<g transform="rotate(${-50 + i * 20} 0 18)"><line x1="0" y1="-12" x2="0" y2="-16" class="tick"/><text x="0" y="-18" class="dn" text-anchor="middle">${M / 5 * i}</text></g>`).join('') + `<line x1="0" y1="18" x2="0" y2="-12" transform="rotate(${a} 0 18)" class="needle"/><circle cx="0" cy="18" r="2" class="needleC"/>` + sm(0, 14, am ? 'A~' : 'Hz', 'middle', 'dn b') + sm(22, 20, X.toFixed(am ? 2 : 1) + (am ? ' A' : ' Hz'), 'end', 'dn b') + plate(t, 38, 30); }
+      if (ty === 'pm') { const m = v.pm; return `<rect x="-36" y="-36" width="72" height="72" rx="3" class="meterF"/><rect x="-30" y="-28" width="60" height="44" rx="2" class="lcdB"/>` + (m ? [m.V[0].toFixed(0) + ' V', fmtA(m.I[0]) + ' A', fmtW(m.P), 'PF ' + m.PF.toFixed(2)] : ['PM', '', '', '']).map((t, i) => `<text x="-26" y="${-19 + i * 10}" class="lcdS" dominant-baseline="central">${esc(t)}</text>`).join('') + plate(t, 38, 30); }
+      if (ty === 'am' || ty === 'fm' || ty === 'ampa') { const am = ty !== 'fm', X = am ? (v.I || 0) : (v.F || 0), M = ty === 'ampa' ? ratPrim(col(d, 'sc', '100/5')) : am ? (X > 10 ? 50 : 10) : 100, a = -50 + 100 * Math.min(1, X / M); return `<rect x="-36" y="-36" width="72" height="72" rx="3" class="meterF"/><rect x="-31" y="-31" width="62" height="54" rx="2" class="meterD"/><path d="M-24,4 A30,30 0 0 1 24,4" class="scale"/>` + [0, 1, 2, 3, 4, 5].map(i => `<g transform="rotate(${-50 + i * 20} 0 18)"><line x1="0" y1="-12" x2="0" y2="-16" class="tick"/><text x="0" y="-18" class="dn" text-anchor="middle">${M / 5 * i}</text></g>`).join('') + `<line x1="0" y1="18" x2="0" y2="-12" transform="rotate(${a} 0 18)" class="needle"/><circle cx="0" cy="18" r="2" class="needleC"/>` + sm(0, 14, am ? 'A~' : 'Hz', 'middle', 'dn b') + sm(22, 20, X.toFixed(am ? 2 : 1) + (am ? ' A' : ' Hz'), 'end', 'dn b') + plate(t, 38, 30); }
       { const V = v.V || 0, a = -50 + 100 * Math.min(1, V / 500); return `<rect x="-36" y="-36" width="72" height="72" rx="3" class="meterF"/><rect x="-31" y="-31" width="62" height="54" rx="2" class="meterD"/><path d="M-24,4 A30,30 0 0 1 24,4" class="scale"/>` + [0, 100, 200, 300, 400, 500].map((n, i) => `<g transform="rotate(${-50 + i * 20} 0 18)"><line x1="0" y1="-12" x2="0" y2="-16" class="tick"/><text x="0" y="-18" class="dn" text-anchor="middle">${n}</text></g>`).join('') + `<line x1="0" y1="18" x2="0" y2="-12" transform="rotate(${a} 0 18)" class="needle"/><circle cx="0" cy="18" r="2" class="needleC"/>` + sm(0, 14, 'V~', 'middle', 'dn b') + sm(22, 20, V + ' V', 'end', 'dn b') + plate(t, 38, 30); }
     case 'mot': case 'mot1': { const bad = ['sp', 'err', 'noaux'].includes(v.mode), one = d.fam === 'mot1'; return `<rect x="-64" y="-48" width="34" height="15" rx="2" class="mb2"/>` + (one ? `<rect x="-26" y="-56" width="22" height="22" rx="10" class="capB"/>` + sm(-15, -43, 'C', 'middle', 'dn wt') : '') + `<rect x="-75" y="-34" width="108" height="68" rx="8" class="mb${bad || v.burnt ? ' badM' : ''}"/>` + [...Array(11)].map((_, i) => `<line x1="${-66 + i * 9}" x2="${-66 + i * 9}" y1="-28" y2="28" class="fin"/>`).join('') + `<rect x="-36" y="-10" width="30" height="16" rx="1" class="namep"/>` + sm(-21, -4, (one ? '1~ ' : '3~ ') + col(d, 'kw', '') + ' kW') + sm(-21, 2, col(d, 'rpm', '') + ' rpm ' + col(d, 'In', '') + ' A') + `<rect x="33" y="-28" width="12" height="56" rx="3" class="mb2"/><rect x="45" y="-4" width="20" height="8" class="shaft"/><g transform="translate(72 0) rotate(${(v.ang || 0).toFixed(1)})"><circle r="12" class="cpl"/><line x1="0" y1="0" x2="0" y2="-11" class="ptrW"/></g><rect x="-66" y="34" width="22" height="8" class="mb2"/><rect x="8" y="34" width="22" height="8" class="mb2"/><text x="-75" y="53" class="dtag">${esc(t)}</text><text x="-58" y="53" class="dn${bad || v.burnt ? ' red' : ''}">${v.burnt ? 'BELITAN TERBAKAR' : v.run || bad ? `${Math.round(Math.abs(v.n || 0))} rpm ${v.modeTxt || ''}` : 'berhenti'}</text>`; }
     case 'cap': return `<rect x="-14" y="-30" width="28" height="52" rx="5" class="capB"/><ellipse cx="0" cy="-30" rx="14" ry="4" class="capT"/>` + sm(0, -8, col(d, 'uf', '') + ' µF', 'middle', 'dn wt') + sm(0, -2, '450 V~', 'middle', 'dn wt') + `<line x1="-5" y1="-34" x2="-5" y2="-38" class="wireS"/><line x1="5" y1="-34" x2="5" y2="-38" class="wireS"/>` + plate(t, 25, 26);
@@ -2035,7 +2395,7 @@ function lvis(d) {
   const coil = f(['kcoil', 'rcoil', 'tcoil', 'h3cr', 'h3cr8']); if (coil) { const q = visOf(coil, r); v.en = q.en; v.burnt = q.burnt; v.rem = q.rem; }
   if (d.fam === 'kt' || d.fam === 'h3') v.out = timerOut(SIM, r.tdef, t, !!SIM.coilOn[t]);
   const cc = f(['ccoil']); if (cc) { v.cnt = (SIM.cnt || {})[t] || 0; v.done = v.cnt >= Math.max(1, +cc.props.nset || 1); }
-  const pc = f(['am', 'fm', 'psq', 'pblamp', 'pot', 'asens', 'diode', 'bridge', 'mcb1', 'mcb2', 'mcb3', 'rccb', 'mpcb', 'fuse', 'ol', 'psu', 'vfd', 'm3', 'm6', 'm1', 'lamp', 'horn', 'sol', 'vm']); if (pc) Object.assign(v, visOf(pc, r));
+  const pc = f(['pm', 'ampa', 'am', 'fm', 'psq', 'pblamp', 'pot', 'asens', 'diode', 'bridge', 'mcb1', 'mcb2', 'mcb3', 'rccb', 'mpcb', 'fuse', 'ol', 'psu', 'vfd', 'm3', 'm6', 'm1', 'lamp', 'horn', 'sol', 'vm']); if (pc) Object.assign(v, visOf(pc, r));
   const bs = d.comps.filter(c => DEF[c.type].btn); if (bs.length) { const dv = c => SIM.dev[c.id] || {}; v.pr = bs.some(c => dv(c).pr); v.tog = bs.some(c => dv(c).on); v.pos = dv(bs[0]).pos || 0; }
   return v;
 }
@@ -2057,9 +2417,9 @@ function scene(forExport) {
   return out.join('');
 }
 function renderLayout() { if (!CIRC) return; if (!CIRC.layout) CIRC.layout = normLayout(); lworld.innerHTML = scene(false); updStat(); }
-function renderActive() { tab === 'sch' ? render() : renderLayout(); }
-function renderSide() { tab === 'sch' ? renderProps() : renderLProps(); }
-function fitLayout() { const r = lv.getBoundingClientRect(); if (!r.width) return; const g = geo(), x0 = -60, y0 = -70, x1 = g.FW + 40, y1 = g.FY + g.FH + 30, top = 56, k = Math.min(3, Math.max(0.1, Math.min(r.width / (x1 - x0), (r.height - top - 30) / (y1 - y0)))); Object.assign(lview, { k, x: (x0 + x1) / 2 - r.width / 2 / k, y: (y0 + y1) / 2 - (r.height + top - 30) / 2 / k }); applyView(); }
+function renderActive() { tab === 'sch' ? render() : tab === 'pan' ? renderLayout() : tab === 'sld' ? renderSLD() : renderBooth(); }
+function renderSide() { tab === 'sch' ? renderProps() : tab === 'pan' ? renderLProps() : tab === 'sld' ? sldSide() : boothSide(); }
+function fitLayout() { const r = lv.getBoundingClientRect(); if (!r.width) return; const g = geo(), x0 = -60, y0 = -70, x1 = g.FW + 40, y1 = g.FY + g.FH + 30, top = TOPP(), k = Math.min(3, Math.max(0.1, Math.min(r.width / (x1 - x0), (r.height - top - 30) / (y1 - y0)))); Object.assign(lview, { k, x: (x0 + x1) / 2 - r.width / 2 / k, y: (y0 + y1) / 2 - (r.height + top - 30) / 2 / k }); applyView(); }
 
 /* ---------- panel kiri & kanan (mode tata letak) ---------- */
 function renderLLib() {
@@ -2111,8 +2471,11 @@ $('props').addEventListener('change', e => {
 });
 function setTab(t) {
   if (t === tab) return; tab = t; draft = null; if (tool === 'place') setTool('sel');
-  lv.style.display = t === 'pan' ? 'block' : 'none'; svg.style.display = t === 'sch' ? 'block' : 'none';
-  $('tabS').classList.toggle('on', t === 'sch'); $('tabP').classList.toggle('on', t === 'pan');
+  lv.style.display = t === 'pan' ? 'block' : 'none'; svg.style.display = t === 'sch' ? 'block' : 'none'; sldv.style.display = t === 'sld' ? 'block' : 'none'; bv.style.display = t === 'bth' ? 'block' : 'none';
+  $('tabS').classList.toggle('on', t === 'sch'); $('tabP').classList.toggle('on', t === 'pan'); $('tabD').classList.toggle('on', t === 'sld'); $('tabB').classList.toggle('on', t === 'bth');
+  document.querySelectorAll('.vb').forEach(b => b.style.display = t === 'bth' ? '' : 'none'); $('libB').style.display = t === 'bth' ? '' : 'none'; $('libD').style.display = t === 'sld' ? '' : 'none';
+  if (t === 'bth') { if (!Object.keys(CIRC.booth.items).length && boothDevices().length) { autoBooth(); save(); } renderBLib(); applyView(); requestAnimationFrame(fitBooth); }
+  if (t === 'sld') { renderLibD(); requestAnimationFrame(fitSLD); }
   document.querySelectorAll('.vs').forEach(b => b.style.display = t === 'sch' ? '' : 'none'); document.querySelectorAll('.vp').forEach(b => b.style.display = t === 'pan' ? '' : 'none');
   $('libS').style.display = t === 'sch' ? '' : 'none'; $('libP').style.display = t === 'pan' ? '' : 'none';
   if (t === 'pan') { if (!Object.keys(CIRC.layout.items).length && devices().length) { autoSize(); autoArrange(); save(); } renderLLib(); applyView(); if (!setTab.fitted) { fitLayout(); setTab.fitted = 1; } }
@@ -2178,7 +2541,7 @@ function updMon() {
 }
 
 /* ---------- menu berkas & bahasa ---------- */
-const APPV = '1.1.0';
+const APPV = '1.2.1';
 $('bAbout').onclick = () => dialog(LANG === 'en'
   ? `<h3>ContactorSim ${APPV}</h3><p>Motor control circuit simulator (1-phase & 3-phase) with IEC 60617 symbols, panel layout and inverter. Developed by <b>Sticktrik</b> for electrical installation labs.</p><p><b>Privacy:</b> ContactorSim does not collect, send or sell personal data. Projects are stored only on your device. No account, no ads, no analytics.</p><div class="row"><a class="b" href="privacy.html" target="_blank" rel="noopener">Privacy policy</a><button class="b" data-x>Close</button></div>`
   : `<h3>ContactorSim ${APPV}</h3><p>Simulator rangkaian kendali motor 1 fasa & 3 fasa dengan simbol IEC 60617, tata letak panel, dan inverter. Dikembangkan oleh <b>Sticktrik</b> untuk laboratorium instalasi listrik.</p><p><b>Privasi:</b> ContactorSim tidak mengumpulkan, mengirim, atau menjual data pribadi. Proyek hanya disimpan di perangkat Anda. Tanpa akun, tanpa iklan, tanpa analitik.</p><div class="row"><a class="b" href="privacy.html" target="_blank" rel="noopener">Kebijakan privasi</a><button class="b" data-x>Tutup</button></div>`);
@@ -2193,16 +2556,412 @@ function applyLang() { if (typeof updPlaceBar === 'function' && $('placeBar')) s
   for (const e of document.querySelectorAll('[data-ip]')) e.placeholder = T(e.dataset.ip);
   $('lgID').classList.toggle('on', LANG === 'id'); $('lgEN').classList.toggle('on', LANG === 'en');
   $('run').querySelector('span').textContent = T(mode === 'run' ? 'Stop' : 'Jalankan');
-  renderLib(); if (tab === 'pan') renderLLib(); renderSide(); hint(); updStat(); if (SIM) { buildMon(); renderStatus(); }
+  renderLib(); if (tab === 'pan') renderLLib(); if (tab === 'sld') renderLibD(); if (tab === 'bth') renderBLib(); try { if (CIRC) { syncWS(); renderActive(); } } catch (e) { } renderSide(); hint(); updStat(); if (SIM) { buildMon(); renderStatus(); }
 }
+// toolbar: di desktop masuk ke baris menu atas (area kerja lebih luas), di ponsel tetap melayang
+function TOPP() { return innerWidth > 980 ? 16 : 56; }
+const TOOLS_HOME = (() => { const t = $('tools'); return { p: t.parentNode, n: t.nextSibling }; })();
+function placeTools() { const t = $('tools'), bar = $('tbar'), want = innerWidth > 980 ? bar : TOOLS_HOME.p; if (t.parentNode !== want) { if (want === bar) bar.appendChild(t); else TOOLS_HOME.p.insertBefore(t, TOOLS_HOME.n); } }
+placeTools(); addEventListener('resize', placeTools);
 function setLang(l) { LANG = l; try { localStorage.setItem('csim:lang', l); } catch (e) { } applyLang(); }
 $('lgID').onclick = () => setLang('id'); $('lgEN').onclick = () => setLang('en');
 /* ---------- mulai ---------- */
+/* ===== ContactorSim — Ruang kerja Instalasi Penerangan: SLD otomatis & tata letak bilik ===== */
+const BOOTH = { W: 1500, H: 2200, D: 1500, F: 450, G: 160 }, BOOTH_SZ = '1500x1500x2200f450';
+const FY0 = () => -BOOTH.D - BOOTH.G - BOOTH.F, FY1 = () => -BOOTH.D - BOOTH.G; // papan depan (tampak luar) di atas plafon pada bukaan
+const sldv = $('sldv'), bv = $('bv'), bworld = $('bworld');
+let sview = { x: -40, y: -40, k: 1 }, bview = { x: -1700, y: -1700, k: 0.25 }, bsel = null, bplace = null, bdrag = null, btool = 'sel', bpipe = null, b3d = false;
+const LIGHT_TYPES = new Set(['bulb', 'sock', 'sw1', 'sw2', 'sw2w', 'swx', 'photo', 'jb', 'kwh1', 'kwhd1', 'kwhd3']);
+const isLightWS = () => CIRC && CIRC.kind === 'light';
+function normBooth(b) { b = b && typeof b === 'object' ? b : {}; if (b.sz !== BOOTH_SZ) b = {}; const items = {}; for (const k in (b.items || {})) { const it = b.items[k]; if (it && isFinite(it.x) && isFinite(it.y)) items[k] = { x: +it.x, y: +it.y }; } const pipes = Array.isArray(b.pipes) ? b.pipes.filter(p => p && Array.isArray(p.pts) && p.pts.length > 1).map(p => Object.assign({ pts: p.pts.map(q => [+q[0] || 0, +q[1] || 0]) }, typeof p.ed === 'string' ? { ed: p.ed } : {})) : []; return { items, pipes, sz: BOOTH_SZ }; }
+
+/* ---------- ruang kerja ---------- */
+const WSKEY = 'csim:ws';
+const lsKey = k => k === 'light' ? LSKEY + ':light' : LSKEY;
+function setWorkspace(k) {
+  if (!CIRC || CIRC.kind === k) return; if (mode === 'run') stopSim(); save();
+  let c = null; try { const s = localStorage.getItem(lsKey(k)); if (s) c = normalize(JSON.parse(s)); } catch (e) { c = null; }
+  if (!c || !c.comps.length) c = k === 'light' ? EXAMPLES.lrumah() : EXAMPLES.dol();
+  c.kind = k; try { localStorage.setItem(WSKEY, k); } catch (e) { }
+  undoS.length = 0; redoS.length = 0; tab = ''; loadCirc(c); setTab(k === 'light' ? 'sld' : 'sch'); syncWS(); updBtns(); requestAnimationFrame(() => (tab === 'sch' ? fitView() : zFitAny()));
+  toast(k === 'light' ? T('Ruang kerja: Instalasi penerangan') : T('Ruang kerja: Kendali motor'));
+}
+function syncWS() {
+  try { renderLib(); } catch (e) { }
+  const L = isLightWS(); $('wsM').classList.toggle('on', !L); $('wsL').classList.toggle('on', L);
+  $('tabP').style.display = L ? 'none' : ''; $('tabD').style.display = L ? '' : 'none'; $('tabB').style.display = L ? '' : 'none';
+  $('tabS').innerHTML = L ? `<span class="long">${T('Skema pengawatan')}</span><span class="short">${T('Skema')}</span>` : T('Skema');
+  for (const o of $('bEx').querySelectorAll('optgroup')) { const lg = o.dataset.ws === 'light'; o.hidden = L ? !lg : lg; o.disabled = o.hidden; }
+  document.body.classList.toggle('wsLight', L);
+}
+$('wsM').onclick = () => setWorkspace('motor'); $('wsL').onclick = () => setWorkspace('light');
+$('tabD').onclick = () => setTab('sld'); $('tabB').onclick = () => setTab('bth');
+function zFitAny() { tab === 'sld' ? fitSLD() : tab === 'bth' ? fitBooth() : tab === 'pan' ? fitLayout() : fitView(); }
+
+/* ---------- SLD otomatis ---------- */
+const SLDIO = { kwh1: [['Li'], ['Lo']], kwhd1: [['Li'], ['Lo']], kwhd3: [['L1i', 'L2i', 'L3i'], ['L1o', 'L2o', 'L3o']], mcb1: [['a'], ['b']], mcb2: [['1'], ['2']], rccb: [['1'], ['2']], fuse: [['a'], ['b']], mcb3: [['1', '3', '5'], ['2', '4', '6']], mpcb: [['1', '3', '5'], ['2', '4', '6']] };
+const NEUTRAL = /^(N|PE|Ni|No|VN)$/;
+function loadInfo(c) {
+  const p = c.props, t = c.type;
+  if (t === 'bulb') return { k: 'lampu', P: +p.W || 0 };
+  if (t === 'sock') return { k: 'stopkontak', P: +p.W || 0, pe: true };
+  if (t === 'photo') return null;
+  if (t === 'lamp' || t === 'pblamp') return { k: 'indikator', P: 2 };
+  if (MOT.has(t)) return { k: 'motor', P: (+p.kw || 0.75) * 1000 / 0.85, ph3: t !== 'm1' };
+  if (t === 'vfd') return { k: 'inverter', P: (parseFloat(p.model) || 0.75) * 1000 / 0.9, ph3: String(p.inp || '').startsWith('3') };
+  if (DEF[t].coil || t === 'horn' || t === 'sol') return { k: 'kontrol', P: 8 };
+  if (t === 'psu') return { k: 'kontrol', P: 40 };
+  return null;
+}
+function buildSLD() {
+  const comps = CIRC.comps.filter(c => DEF[c.type]), uf = new UF();
+  for (const w of CIRC.wires) uf.u(w.a, w.b);
+  const net = new Map(); for (const c of comps) for (const t of DEF[c.type].terms(c.props)) { const k = c.id + ':' + t.id, r = uf.f(k); if (!net.has(r)) net.set(r, []); net.get(r).push({ c, t: t.id }); }
+  const root = { id: 'src', kind: 'src', ch: [], loads: [] }, nodes = new Map(), seen = new Set();
+  const src = comps.find(c => c.type === 'src1' || c.type === 'src3'); root.ph3 = !!(src && src.type === 'src3') || comps.some(c => c.type === 'ph' && /L[23]/.test(c.props.ph));
+  const q = [];
+  for (const c of comps) { if (c.type === 'src1') q.push([uf.f(c.id + ':L'), root]); if (c.type === 'src3') for (const t of ['L1', 'L2', 'L3']) q.push([uf.f(c.id + ':' + t), root]); if (c.type === 'ph' && /^L/.test(c.props.ph || 'L1')) q.push([uf.f(c.id + ':p'), root]); }
+  while (q.length) {
+    const [n, par] = q.shift(); if (seen.has(n)) continue; seen.add(n);
+    for (const { c, t } of net.get(n) || []) {
+      const io = SLDIO[c.type];
+      if (io) { if (NEUTRAL.test(t) || !(io[0].includes(t) || io[1].includes(t))) continue; let nd = nodes.get(c.id); if (!nd) { nd = { id: c.id, c, kind: c.type, ch: [], loads: [], par }; nodes.set(c.id, nd); par.ch.push(nd); } const other = io[0].includes(t) ? io[1] : io[0]; for (const o of other) q.push([uf.f(c.id + ':' + o), nd]); continue; }
+      const li = loadInfo(c); if (li) { if (!par.loads.some(x => x.c === c)) par.loads.push({ c, ...li }); continue; }
+      if (['src1', 'src3', 'ph', 'vm', 'psq', 'fm', 'pm'].includes(c.type) || NEUTRAL.test(t)) continue;
+      for (const o of DEF[c.type].terms(c.props)) if (o.id !== t && !NEUTRAL.test(o.id) && !(c.type === 'ct' && /^S/.test(o.id))) q.push([uf.f(c.id + ':' + o.id), par]);
+    }
+  }
+  const sum = nd => { let P = nd.loads.reduce((a, l) => a + l.P, 0), ph3 = nd.kind === 'mcb3' || nd.kind === 'kwhd3' || nd.loads.some(l => l.ph3); for (const ch of nd.ch) { const s = sum(ch); P += s.P; ph3 = ph3 || s.ph3; } nd.P = P; nd.ph3 = ph3; nd.I = ph3 ? P / (1.732 * 400 * 0.9) : P / 230; return nd; };
+  sum(root); return root;
+}
+const PLN_VA = [450, 900, 1300, 2200, 3500, 4400, 5500, 6600, 7700, 10600, 11000, 13200, 16500, 23000, 33000, 41500, 53000, 66000];
+const cableFor = (In, pe) => { const a = In <= 10 ? '1,5' : In <= 16 ? '2,5' : In <= 25 ? '4' : In <= 32 ? '6' : In <= 50 ? '10' : '16'; return `NYM ${pe ? 3 : 2}×${a} mm²`; };
+/* ---------- gambar instalasi (pemipaan) — simbol IEC 60617 / PUIL ---------- */
+const PANEL_T = new Set(['mcb1', 'mcb2', 'mcb3', 'rccb', 'fuse', 'mpcb', 'pm', 'ampa', 'ct', 'lamp', 'kcoil', 'tcoil', 'h3cr', 'h3cr8', 'rcoil', 'am', 'vm', 'psq', 'fm']);
+const NT = { src1: ['N'], src3: ['N'], kwh1: ['Ni', 'No'], kwhd1: ['Ni', 'No'], kwhd3: ['Ni', 'No'], mcb2: ['3', '4'], rccb: ['3', '4'], sock: ['N'], photo: ['N'], psu: ['N'], pm: ['VN'] };
+const mm2 = In => In <= 10 ? '1,5' : In <= 16 ? '2,5' : In <= 25 ? '4' : In <= 32 ? '6' : In <= 50 ? '10' : '16';
+let _inst = null, _instK = '';
+function instTree() {
+  const sig = JSON.stringify([CIRC.comps.map(c => [c.id, c.type, c.x, c.props.tag, c.props.ph, c.props.rat, c.props.W]), CIRC.wires.map(w => [w.a, w.b])]);
+  if (_inst && sig === _instK) return _inst;
+  const comps = CIRC.comps.filter(c => DEF[c.type]), uf = new UF(), rail = {};
+  for (const w of CIRC.wires) uf.u(w.a, w.b);
+  const lab = (c, t) => c.type === 'ph' ? (c.props.ph || 'L1') : c.type === 'src1' ? (t === 'L' ? 'L1' : t) : c.type === 'src3' ? t : null;
+  for (const c of comps) { const D = DEF[c.type]; if (c.type === 'jb') for (const [a, b] of D.links(c)) uf.u(c.id + ':' + a, c.id + ':' + b);
+    for (const t of D.terms(c.props)) { const l = lab(c, t.id); if (!l) continue; const k = c.id + ':' + t.id; if (rail[l]) uf.u(rail[l], k); else rail[l] = k; } }
+  const dk = c => { if (c.type === 'jb') return null; const f = BFAM[c.type]; if (f) return String(c.props.tag || '').trim() || c.id; if (PANEL_T.has(c.type)) return 'PHB'; if (c.type === 'src1' || c.type === 'src3' || c.type === 'ph') return 'SRC'; return null; };
+  const devs = new Map(), nets = new Map();
+  for (const c of comps) { const k = dk(c); if (!k) continue; let d = devs.get(k); if (!d) devs.set(k, d = { key: k, fam: k === 'PHB' ? 'phb' : k === 'SRC' ? 'src' : BFAM[c.type], comps: [], nets: new Set() }); d.comps.push(c);
+    for (const t of DEF[c.type].terms(c.props)) { const r = uf.f(c.id + ':' + t.id); let n = nets.get(r); if (!n) nets.set(r, n = { devs: new Set() }); n.devs.add(k); d.nets.add(n); const l = lab(c, t.id);
+      if (l ? l === 'PE' : c.type === 'sock' && t.id === 'PE') n.pe = 1; else if (l ? l === 'N' : (NT[c.type] || []).includes(t.id)) n.n = 1; } }
+  for (const n of nets.values()) n.cls = n.pe ? 'PE' : n.n ? 'N' : (n.devs.has('SRC') || n.devs.has('PHB') || [...n.devs].some(k => /kwh/.test((devs.get(k) || {}).fam))) ? 'L' : 'S';
+  // grup = MCB yang mengisi beban (dari analisis SLD)
+  const sld = buildSLD(), grpOf = {}, gList = [];
+  const walk = nd => { if (nd.loads.length) { const g = { id: nd.c ? nd.c.id : 'root', c: nd.c || null, pts: [] }; gList.push(g); for (const l of nd.loads) grpOf[l.c.id] = g; } nd.ch.forEach(walk); }; walk(sld);
+  const G = new Map(); let gRoot = null;
+  const pts = [...devs.values()].filter(d => d.fam === 'lampu' || d.fam === 'stopkontak').sort((a, b) => a.comps[0].x - b.comps[0].x || natCmp(a.key, b.key));
+  for (const p of pts) { let g = p.comps.map(c => grpOf[c.id]).find(Boolean); if (!g) g = gRoot || (gRoot = { id: 'root', c: null, pts: [] }); if (!G.has(g)) G.set(g, g); g.pts.push(p); }
+  const groups = [...gList.filter(g => G.has(g)), ...(gRoot && !gList.includes(gRoot) ? [gRoot] : [])].filter(g => g.pts.length);
+  // pengendali (saklar, fotosel) → lampu yang dikendalikan
+  const target = d => { const seen = new Set([d.key]), q = [d]; while (q.length) { const x = q.shift(); for (const n of x.nets) { if (n.cls !== 'S') continue; for (const k of n.devs) { if (seen.has(k)) continue; seen.add(k); const y = devs.get(k); if (!y) continue; if (y.fam === 'lampu' || y.fam === 'stopkontak') return y; if (y.fam === 'saklar' || y.fam === 'fotosel') q.push(y); } } } return null; };
+  // pohon pipa
+  const tree = new Map(), add = (k, par, g) => { if (tree.has(k)) return; tree.set(k, { key: k, par, kids: [], g }); if (par) tree.get(par).kids.push(k); };
+  if (devs.has('SRC')) add('SRC', null);
+  const kws = [...devs.values()].filter(d => /kwh/.test(d.fam)); let hub = devs.has('SRC') ? 'SRC' : null;
+  for (const k of kws) { add(k.key, kws[0] === k ? hub : kws[0].key); }
+  if (kws.length) hub = kws[0].key;
+  if (!devs.has('PHB') && !hub) devs.set('PHB', { key: 'PHB', fam: 'phb', comps: [], nets: new Set() });
+  if (devs.has('PHB')) { add('PHB', hub); hub = 'PHB'; }
+  const tdOf = {}, tds = []; let nTD = 0;
+  for (const g of groups) { let prev = hub; g.tds = []; for (const p of g.pts) { const td = 'TD' + (++nTD); tds.push(td); g.tds.push(td); add(td, prev, g); add(p.key, td, g); tdOf[p.key] = td; prev = td; } }
+  for (const d of devs.values()) if ((d.fam === 'saklar' || d.fam === 'fotosel') && !tree.has(d.key)) { const t = target(d), td = t ? tdOf[t.key] : tds[0]; add(d.key, td || hub, td ? tree.get(td).g : null); }
+  // urutan pasca (anak dulu) & hitung penghantar per pipa (Steiner pada pohon)
+  const root = [...tree.values()].find(n => !n.par), post = [], st = [root.key]; while (st.length) { const k = st.pop(); post.push(k); st.push(...tree.get(k).kids); } post.reverse();
+  const edges = new Map(); for (const k of post) { const n = tree.get(k); if (n.par) edges.set(n.par + '>' + k, { a: n.par, b: k, L: 0, S: 0, N: 0, PE: 0, g: n.g }); }
+  const route = (set, cls) => { const T = [...set].filter(k => tree.has(k)); if (T.length < 2) return; const S = new Set(T), cnt = {}; for (const k of post) { const n = tree.get(k); cnt[k] = (cnt[k] || 0) + (S.has(k) ? 1 : 0); if (n.par) { if (cnt[k] > 0 && cnt[k] < T.length) edges.get(n.par + '>' + k)[cls]++; cnt[n.par] = (cnt[n.par] || 0) + cnt[k]; } } };
+  const pe = new Set(); for (const n of nets.values()) if (n.cls === 'PE') n.devs.forEach(k => pe.add(k)); else route(n.devs, n.cls);
+  const socks = [...devs.values()].filter(d => d.fam === 'stopkontak'), peAdded = socks.filter(d => !pe.has(d.key)).map(d => d.key);
+  if (socks.length) { pe.add(hub); socks.forEach(d => pe.add(d.key)); } route(pe, 'PE');
+  for (const e of edges.values()) { e.n = e.L + e.S + e.N + e.PE; const In = e.g && e.g.c ? ratIn(e.g.c.props.rat || e.g.c.props.Ir) : Math.max(10, ...groups.map(g => g.c ? ratIn(g.c.props.rat) : 10)); e.mm = mm2(In); e.src = e.a === 'SRC'; }
+  _instK = sig; return (_inst = { devs, tree, edges, groups, tds, tdOf, hub, peAdded, sld, root: root.key });
+}
+const edgeTxt = e => { const p = []; if (e.L) p.push(`${e.L} ${T('fasa')}`); if (e.S) p.push(`${e.S} ${T('kabel saklar')}`); if (e.N) p.push(`${e.N} ${T('netral')}`); if (e.PE) p.push(`${e.PE} PE`); return p.join(' + ') || T('kosong'); };
+// arsiran jumlah penghantar pada pipa: garis miring = fasa / kabel saklar, miring + bulatan = netral, miring + palang = PE
+function tickSvg(x1, y1, x2, y2, e, s = 1, cls = 'stk') {
+  const L = Math.hypot(x2 - x1, y2 - y1); if (!e || !e.n || L < 1) return ''; const ux = (x2 - x1) / L, uy = (y2 - y1) / L, nx = -uy, ny = ux, mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+  const kinds = [...Array(e.L + e.S).fill('L'), ...Array(e.N).fill('N'), ...Array(e.PE).fill('PE')], sp = 6.5 * s, h = 8.5 * s, dx = nx + ux * 0.55, dy = ny + uy * 0.55, dl = Math.hypot(dx, dy), tx = dx / dl, ty = dy / dl;
+  return kinds.map((k, i) => { const o = (i - (kinds.length - 1) / 2) * sp, cx = mx + ux * o, cy = my + uy * o, ax = cx - tx * h, ay = cy - ty * h, bx = cx + tx * h, by = cy + ty * h;
+    let r = `<line x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" class="${cls}"/>`;
+    if (k === 'N') r += `<circle cx="${(bx + tx * 2.4 * s).toFixed(1)}" cy="${(by + ty * 2.4 * s).toFixed(1)}" r="${(2.4 * s).toFixed(1)}" class="${cls} o"/>`;
+    if (k === 'PE') r += `<line x1="${(bx - ux * 3.2 * s).toFixed(1)}" y1="${(by - uy * 3.2 * s).toFixed(1)}" x2="${(bx + ux * 3.2 * s).toFixed(1)}" y2="${(by + uy * 3.2 * s).toFixed(1)}" class="${cls}"/>`;
+    return r; }).join('');
+}
+// simbol denah instalasi (IEC 60617 bagian 11)
+function instSym(d, x, y, v = {}) {
+  const f = d.fam, c0 = d.comps[0] || {}, t = c0.type, fl = (x0, y0, a) => { const r = a * Math.PI / 180, ex = x0 + 20 * Math.cos(r), ey = y0 - 20 * Math.sin(r), fx = ex + 6 * Math.cos(r - Math.PI / 2), fy = ey - 6 * Math.sin(r - Math.PI / 2); return `<path d="M${x0},${y0} L${ex.toFixed(1)},${ey.toFixed(1)} L${fx.toFixed(1)},${fy.toFixed(1)}" class="ss o"/>`; };
+  if (f === 'lampu') return (v.br > 0.05 ? `<circle cx="${x}" cy="${y}" r="${18 + 14 * Math.min(1.2, v.br)}" class="sglow"/>` : '') + `<circle cx="${x}" cy="${y}" r="14" class="ss${v.burnt ? ' burnt' : ''}"/><path d="M${x - 10},${y - 10} L${x + 10},${y + 10} M${x + 10},${y - 10} L${x - 10},${y + 10}" class="ss o"/>`;
+  if (f === 'saklar') { const k = `<circle cx="${x}" cy="${y}" r="6" class="ss${v.on || v.on2 ? ' on' : ''}"/>`; const a = (x0, y0, ang) => fl(x0 + 6 * Math.cos(ang * Math.PI / 180), y0 - 6 * Math.sin(ang * Math.PI / 180), ang);
+    if (t === 'sw2') return k + a(x, y, 70) + a(x, y, 25);
+    if (t === 'sw2w' || t === 'swx') return k + a(x, y, 45) + a(x, y, 225) + (t === 'swx' ? a(x, y, 135) + a(x, y, 315) : '');
+    return k + a(x, y, 45); }
+  if (f === 'stopkontak') return `<line x1="${x}" y1="${y - 16}" x2="${x}" y2="${y - 6}" class="ss o"/><line x1="${x - 13}" y1="${y - 6}" x2="${x + 13}" y2="${y - 6}" class="ss o"/><path d="M${x - 13},${y - 6} A13,13 0 0 0 ${x + 13},${y - 6}" class="ss${v.P > 1 ? ' on' : ''}"/><line x1="${x - 9}" y1="${y - 11}" x2="${x + 9}" y2="${y - 11}" class="ss o"/>`;
+  if (f === 'fotosel') return `<rect x="${x - 11}" y="${y - 11}" width="22" height="22" class="ss${v.on ? ' on' : ''}"/><path d="M${x - 4},${y + 5} L${x + 5},${y - 4} M${x + 5},${y - 4} l-5,0 M${x + 5},${y - 4} l0,5" class="ss o"/><path d="M${x - 22},${y - 20} l8,8 M${x - 22},${y - 12} l8,8" class="ss o"/>`;
+  if (f === 'tdos') return `<circle cx="${x}" cy="${y}" r="8" class="ss"/><circle cx="${x}" cy="${y}" r="3" class="sdot"/>`;
+  if (f === 'phb') return `<rect x="${x - 32}" y="${y - 20}" width="64" height="40" class="ss"/><path d="M${x - 32},${y + 20} L${x + 32},${y - 20} L${x + 32},${y + 20} Z" class="sfill"/>`;
+  if (/kwh/.test(f)) return `<rect x="${x - 28}" y="${y - 20}" width="56" height="40" class="ss"/><text x="${x}" y="${y}" class="st b" text-anchor="middle" dominant-baseline="central">kWh</text>`;
+  if (f === 'src') return `<path d="M${x - 30},${y} h40 m-10,-7 l10,7 l-10,7" class="ss o"/><text x="${x - 30}" y="${y - 14}" class="st b">PLN</text>`;
+  return `<rect x="${x - 10}" y="${y - 10}" width="20" height="20" class="ss"/>`;
+}
+function devSpec(d) { const c = d.comps[0] || { props: {} }, p = c.props; if (d.fam === 'lampu') return (p.W || 0) + ' W'; if (d.fam === 'stopkontak') return +p.W > 0 ? `${p.fn || ''} ${p.W} W`.trim() : T('kosong'); if (d.fam === 'saklar') return T(c.type === 'sw2' ? 'seri' : c.type === 'sw2w' ? 'tukar' : c.type === 'swx' ? 'silang' : 'tunggal'); if (d.fam === 'fotosel') return T('fotosel'); return ''; }
+function renderSLD() {
+  if (!CIRC) return; const I = instTree(), r = SIM && SIM.last, out = [], top = [], pos = {}, ROW = 370, X0 = 470;
+  const vis = d => { if (!r) return {}; const v = {}; for (const c of d.comps) { const o = visOf(c, r); if (c.type === 'bulb') { v.br = Math.max(v.br || 0, o.br || 0); v.burnt = o.burnt; } if (o.on) v.on = 1; if (o.on2) v.on2 = 1; if (o.ac && o.ac.P) v.P = (v.P || 0) + o.ac.P; } return v; };
+  const nG = Math.max(1, I.groups.length), yc0 = 190, hubY = yc0 + (nG - 1) * ROW / 2; let maxX = 700;
+  // kepala: PLN → kWh → PHB
+  const chain = []; for (let k = I.hub; k; k = I.tree.get(k).par) chain.unshift(k);
+  const hx = 330; chain.forEach((k, i) => { pos[k] = [hx - (chain.length - 1 - i) * 135, hubY]; });
+  I.groups.forEach((g, gi) => { const yc = yc0 + gi * ROW; let x = X0 + 40;
+    const In = g.c ? ratIn(g.c.props.rat || g.c.props.Ir) : 0;
+    top.push(`<text x="${X0 + 20}" y="${yc - 186}" class="st b">${g.c ? esc(g.c.props.tag || '') + ' · ' + esc(g.c.props.rat || '') : T('Grup tanpa MCB')}</text><text x="${X0 + 20}" y="${yc - 169}" class="st mut">${g.c ? `NYA ${mm2(In)} mm² · ${T('pipa PVC')} Ø20 mm` : ''}</text>`);
+    for (const td of g.tds) { const n = I.tree.get(td), kids = n.kids.filter(k => !g.tds.includes(k)), up = kids.filter(k => (I.devs.get(k) || {}).fam === 'lampu'), dn = kids.filter(k => !up.includes(k) && !g.tds.includes(k));
+      const w = Math.max(180, dn.length * 120 + 60, up.length * 120 + 60), tx = x + w / 2; pos[td] = [tx, yc];
+      up.forEach((k, i) => pos[k] = [tx + (i - (up.length - 1) / 2) * 120, yc - 92]); dn.forEach((k, i) => pos[k] = [tx + (i - (dn.length - 1) / 2) * 120, yc + 100]); x += w; }
+    maxX = Math.max(maxX, x + 40); });
+  // pengendali yang tidak masuk kolom (cadangan)
+  for (const [k, n] of I.tree) if (!pos[k] && n.par && pos[n.par]) pos[k] = [pos[n.par][0] + 60, pos[n.par][1] + 100];
+  // pipa
+  let laneI = 0;
+  for (const e of I.edges.values()) { const A = pos[e.a], B = pos[e.b]; if (!A || !B) continue; const dash = e.src ? ' sr' : e.n ? '' : ' nil';
+    if (e.a === I.hub && e.b.startsWith('TD')) { const gi = I.groups.findIndex(g => g.tds[0] === e.b), lx = 380 + gi * 16, py = A[1] + (gi - (nG - 1) / 2) * 8;
+      out.push(`<polyline points="${A[0] + 32},${py} ${lx},${py} ${lx},${B[1]} ${B[0]},${B[1]}" class="spipe${dash}"/>` + tickSvg(lx, B[1], B[0], B[1], e)); laneI++; continue; }
+    out.push(`<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" class="spipe${dash}"/>` + tickSvg(A[0], A[1], B[0], B[1], e));
+    if (e.src) out.push(`<text x="${(A[0] + B[0]) / 2}" y="${A[1] + 28}" class="st mut" text-anchor="middle">SR</text>`); }
+  // simbol & label
+  for (const [k, p] of Object.entries(pos)) { const d = I.devs.get(k) || (k.startsWith('TD') ? { key: k, fam: 'tdos', comps: [] } : null); if (!d) continue; const [x, y] = p, v = vis(d);
+    out.push(instSym(d, x, y, v));
+    if (d.fam === 'tdos') out.push(`<text x="${x + 11}" y="${y - 11}" class="st sm">${esc(k)}</text>`);
+    else if (d.fam === 'phb') out.push(`<text x="${x}" y="${y - 30}" class="st b" text-anchor="middle">PHB</text><text x="${x}" y="${y + 38}" class="st sm" text-anchor="middle">${esc(d.comps.filter(c => /mcb|rccb|fuse/.test(c.type)).map(c => c.props.tag).join(' · '))}</text>`);
+    else if (/kwh/.test(d.fam)) out.push(`<text x="${x}" y="${y - 30}" class="st b" text-anchor="middle">${esc(k)}</text><text x="${x}" y="${y + 38}" class="st sm" text-anchor="middle">${d.fam === 'kwh3' ? '3~' : '1~'}</text>`);
+    else if (d.fam === 'src') out.push(`<text x="${x - 30}" y="${y + 22}" class="st sm">${I.sld.ph3 ? '3~ 400/230 V' : '1~ 230 V'}</text>`);
+    else { const above = d.fam === 'lampu'; out.push(`<text x="${x}" y="${above ? y - 24 : y + 32}" class="st b" text-anchor="middle">${esc(k)}</text><text x="${x}" y="${above ? y - 40 : y + 47}" class="st sm" text-anchor="middle">${esc(devSpec(d))}</text>`); } }
+  if (!I.groups.length) top.push(`<text x="${X0}" y="${yc0}" class="st b">${T('Belum ada rangkaian penerangan di skema pengawatan.')}</text>`);
+  // legenda & kotak judul
+  const yb = yc0 + (nG - 1) * ROW + 230, Lg = [['lampu', 'Lampu'], ['sw1', 'Saklar tunggal'], ['sw2', 'Saklar seri'], ['sw2w', 'Saklar tukar (hotel)'], ['swx', 'Saklar silang'], ['stopkontak', 'Stopkontak + PE'], ['fotosel', 'Fotosel'], ['tdos', 'T-dos (kotak sambung)'], ['phb', 'PHB'], ['kwh', 'kWh meter']];
+  let lg = `<g transform="translate(20 ${yb})"><rect width="760" height="${Math.ceil(Lg.length / 2) * 34 + 150}" class="sbox"/><text x="14" y="24" class="st b">${T('Keterangan simbol')}</text>`;
+  Lg.forEach(([k, n], i) => { const cx = 40 + (i % 2) * 380, cy = 56 + Math.floor(i / 2) * 34, d = /^sw/.test(k) ? { fam: 'saklar', comps: [{ type: k }] } : { fam: k, comps: [] }; lg += instSym(d, cx, cy) + `<text x="${cx + 44}" y="${cy + 5}" class="st">${T(n)}</text>`; });
+  const ly = 56 + Math.ceil(Lg.length / 2) * 34 + 4; lg += `<line x1="16" y1="${ly}" x2="64" y2="${ly}" class="spipe"/><text x="84" y="${ly + 5}" class="st">${T('Pipa konduit (garis putus = kabel SR)')}</text>`;
+  [[{ L: 1, S: 0, N: 0, PE: 0, n: 1 }, 'Fasa / kabel saklar'], [{ L: 0, S: 0, N: 1, PE: 0, n: 1 }, 'Netral (N)'], [{ L: 0, S: 0, N: 0, PE: 1, n: 1 }, 'Pentanahan (PE)'], [{ L: 1, S: 1, N: 1, PE: 0, n: 3 }, '3 penghantar: 2 fasa/saklar + N']].forEach(([e, n], i) => { const cx = 16 + (i % 2) * 380, cy = ly + 34 + Math.floor(i / 2) * 32; lg += `<line x1="${cx}" y1="${cy}" x2="${cx + 48}" y2="${cy}" class="spipe"/>` + tickSvg(cx, cy, cx + 48, cy, e) + `<text x="${cx + 68}" y="${cy + 5}" class="st">${T(n)}</text>`; });
+  lg += '</g>';
+  const Pw = I.sld.P, VA = Pw / 0.9, pln = PLN_VA.find(v => v >= VA) || PLN_VA[PLN_VA.length - 1], W = Math.max(maxX, 1300), tb = `<g transform="translate(${W - 520} ${yb})"><rect width="520" height="128" class="sbox"/><line x1="0" y1="34" x2="520" y2="34" class="ss o"/><text x="12" y="22" class="st b">${T('Gambar instalasi (pemipaan)')} — ${esc(CIRC.name.length > 30 ? CIRC.name.slice(0, 29) + '…' : CIRC.name)}</text><text x="12" y="56" class="st">${T('Daya terpasang')}: ${fmtW(Pw)} (${Math.round(VA)} VA) · ${T('Saran daya PLN')}: ${pln} VA</text><text x="12" y="76" class="st">${I.tds.length} T-dos · ${[...I.edges.values()].filter(e => !e.src).length} ${T('ruas pipa')} · ${T('penghantar NYA dalam pipa PVC')}</text><text x="12" y="96" class="st mut">${T('Simbol menurut IEC 60617 / PUIL 2011')}</text><text x="12" y="116" class="st mut">ContactorSim · ${new Date().toLocaleDateString(LANG === 'en' ? 'en-GB' : 'id-ID')}</text></g>`;
+  $('sworld').innerHTML = top.join('') + out.join('') + lg + tb;
+  sldv.dataset.w = W + 20; sldv.dataset.h = yb + Math.ceil(Lg.length / 2) * 34 + 170; renderSLD.root = I.sld; renderSLD.VA = VA; renderSLD.pln = pln;
+}
+function fitSLD() { const r = sldv.getBoundingClientRect(); if (!r.width) return; renderSLD(); const w = +sldv.dataset.w || 800, h = +sldv.dataset.h || 600, top = TOPP(), k = Math.min(1.6, Math.max(0.15, Math.min(r.width / (w + 40), (r.height - top - 40) / (h + 20)))); Object.assign(sview, { k, x: -20 - (r.width / k - w - 20) / 2, y: -top / k - 10 }); applyView(); }
+function sldSide() {
+  const I = instTree(), root = I.sld, groups = [], pln = PLN_VA.find(v => v >= root.P / 0.9) || PLN_VA[PLN_VA.length - 1]; const walk = n => { if (n.c && !/^kwh/.test(n.kind)) groups.push(n); n.ch.forEach(walk); }; walk(root);
+  const rows = [...I.edges.values()].map(e => `<tr${e.n ? '' : ' class="nil"'}><td><b>${esc(e.a === 'SRC' ? 'PLN' : e.a)} → ${esc(e.b)}</b></td><td>${e.n}</td><td>${esc(edgeTxt(e))}${e.src ? ' · SR' : ` · NYA ${e.mm} mm²`}</td></tr>`).join('');
+  P.innerHTML = `<h3>${T('Gambar instalasi (pemipaan)')}</h3><p class="sub">${T('Dibuat otomatis dari skema pengawatan: tiap titik beban mendapat T-dos, saklar dicabangkan dari T-dos lampu yang dikendalikannya.')}</p>
+  <div class="ro"><div class="m"><b>${T('Daya terpasang')}</b><br>${fmtW(root.P)} · ${Math.round(root.P / 0.9)} VA</div><div class="m"><b>${T('Saran daya PLN')}</b><br>${pln} VA</div><div class="m"><b>T-dos</b><br>${I.tds.length} ${T('buah')}</div></div>
+  <h3 style="margin-top:14px">${T('Isi tiap pipa')}</h3><table class="ptab"><tr><th>${T('Ruas')}</th><th>n</th><th>${T('Penghantar')}</th></tr>${rows}</table>` + (I.peAdded.length ? `<div class="chk bad">${T('PE stopkontak belum disambung di skema')} (${esc(I.peAdded.join(', '))}). ${T('Pada gambar, PE tetap dihitung karena wajib menurut PUIL.')}</div>` : '') +
+  `<h3 style="margin-top:14px">${T('Pemeriksaan grup')}</h3>` + (groups.length ? groups.map(g => { const In = ratIn(g.c.props.rat || g.c.props.Ir), ok = !In || g.I <= In, Ii = SIM && SIM.last && SIM.last.ac && SIM.last.ac[g.c.id] ? SIM.last.ac[g.c.id].I : null; return `<div class="chk ${ok ? 'ok' : 'bad'}"><b>${esc(g.c.props.tag)}</b> ${esc(g.c.props.rat || '')} — ${fmtA(g.I)} A ${ok ? '✓' : '✗ ' + T('melebihi rating')}${Ii != null ? ` · <span class="okT">${T('terukur')} ${fmtA(Ii)} A</span>` : ''}</div>`; }).join('') : `<p class="muted">${T('Belum ada MCB grup.')}</p>`);
+}
+
+/* ---------- tata letak bilik ---------- */
+const BFAM = { bulb: 'lampu', sock: 'stopkontak', sw1: 'saklar', sw2: 'saklar', sw2w: 'saklar', swx: 'saklar', photo: 'fotosel', jb: 'tdos', kwh1: 'kwh', kwhd1: 'kwh', kwhd3: 'kwh3' };
+const BSZ = { lampu: [140, 140], stopkontak: [86, 86], saklar: [86, 86], fotosel: [70, 110], tdos: [80, 80], kwh: [140, 230], kwh3: [190, 300] };
+const BNAME = { lampu: 'Lampu + fitting', stopkontak: 'Stopkontak', saklar: 'Saklar', fotosel: 'Sensor fotosel', tdos: 'Kotak sambung (T-dos)', kwh: 'kWh meter', kwh3: 'kWh meter 3 fasa', phb: 'PHB (box MCB)' };
+const HGUIDE = { saklar: [1250, 1500], stopkontak: [300, 1250], kwh: [1600, 2000], kwh3: [1600, 2000], phb: [1500, 2000] };
+function boothDevices() {
+  const g = new Map(); let phb = null;
+  for (const c of CIRC.comps) {
+    const f = c.type === 'jb' ? null : BFAM[c.type]; if (f) { const t = String(c.props.tag || '').trim() || c.id; let d = g.get(t); if (!d) g.set(t, d = { key: t, fam: f, comps: [] }); d.comps.push(c); continue; }
+    if (['mcb1', 'mcb2', 'mcb3', 'rccb', 'fuse', 'mpcb', 'pm', 'ampa', 'ct', 'lamp', 'kcoil', 'tcoil', 'h3cr', 'h3cr8', 'rcoil', 'am', 'vm'].includes(c.type)) { if (!phb) phb = { key: 'PHB', fam: 'phb', comps: [] }; phb.comps.push(c); }
+  }
+  const out = [...g.values()]; try { for (const td of instTree().tds) out.push({ key: td, fam: 'tdos', comps: [], auto: 1 }); } catch (e) { } if (phb) { const mod = phb.comps.reduce((a, c) => a + (c.type === 'mcb3' || c.type === 'mpcb' ? 3 : c.type === 'mcb2' || c.type === 'rccb' ? 2 : /^(mcb1|fuse)$/.test(c.type) ? 1 : 0), 0); phb.mod = mod; phb.sz = [Math.max(220, Math.min(560, mod * 18 + 90)), mod > 16 ? 400 : 320]; out.unshift(phb); }
+  return out.sort((a, b) => ['kwh3', 'kwh', 'phb', 'saklar', 'stopkontak', 'fotosel', 'lampu', 'tdos'].indexOf(a.fam) - ['kwh3', 'kwh', 'phb', 'saklar', 'stopkontak', 'fotosel', 'lampu', 'tdos'].indexOf(b.fam) || natCmp(a.key, b.key));
+}
+const bsz = d => d.sz || BSZ[d.fam] || [80, 80];
+function wallOf(x, y) { return y < -BOOTH.D ? 'front' : y < 0 ? 'ceil' : x < 0 ? 'left' : x > BOOTH.W ? 'right' : 'back'; }
+function clampBooth(x, y, w, h) {
+  const wl = wallOf(x, y), g = v => Math.round(v / 25) * 25;
+  const R = wl === 'front' ? [0, FY0(), BOOTH.W, FY1()] : wl === 'ceil' ? [0, -BOOTH.D, BOOTH.W, 0] : wl === 'left' ? [-BOOTH.D, 0, 0, BOOTH.H] : wl === 'right' ? [BOOTH.W, 0, BOOTH.W + BOOTH.D, BOOTH.H] : [0, 0, BOOTH.W, BOOTH.H];
+  return { x: clamp(g(x), R[0] + w / 2, R[2] - w / 2), y: clamp(g(y), R[1] + h / 2, R[3] - h / 2) };
+}
+const WALLN = { front: 'Papan depan (tampak luar)', back: 'Dinding belakang', left: 'Dinding kiri', right: 'Dinding kanan', ceil: 'Plafon' };
+const hFloor = y => y < -BOOTH.D ? BOOTH.H - (y - FY0()) : BOOTH.H - y;
+const yOfH = (wl, h) => wl === 'front' ? FY0() + (BOOTH.H - h) : BOOTH.H - h;
+function autoBooth() {
+  const ds = boothDevices(), it = {}, I0 = instTree(), W = BOOTH.W, fy = FY0() + BOOTH.F / 2; let sx = 120, lampI = 0, sockX = 150, tdI = 0, fx = 120;
+  // lampu teras: lampu yang dikendalikan fotosel → dipasang di papan depan
+  const teras = new Set(); for (const [k, n] of I0.tree) if ((I0.devs.get(k) || {}).fam === 'fotosel') { const td = I0.tree.get(n.par); if (td) for (const c of td.kids) if ((I0.devs.get(c) || {}).fam === 'lampu') teras.add(c); }
+  const lamps = ds.filter(d => d.fam === 'lampu' && !teras.has(d.key)), nL = lamps.length, cols = Math.max(1, Math.min(3, nL)), rows = Math.ceil(nL / cols);
+  const front = (d, w, h) => { const q = clampBooth(fx + w / 2, fy, w, h); fx += w + 90; return q; };
+  for (const d of ds) { const [w, h] = bsz(d);
+    if (d.fam === 'kwh' || d.fam === 'kwh3' || d.fam === 'phb') it[d.key] = front(d, w, h);
+    else if (d.fam === 'saklar') { it[d.key] = clampBooth(sx, BOOTH.H - 1400, w, h); sx += 150; }
+    else if (d.fam === 'stopkontak') { it[d.key] = clampBooth(BOOTH.W + 300 + (sockX - 150), BOOTH.H - 400, w, h); sockX += 200; }
+    else if (d.fam === 'lampu' && !teras.has(d.key)) { const i = lampI++, cI = i % cols, rI = Math.floor(i / cols); it[d.key] = clampBooth(BOOTH.W * (cI + 0.5) / cols, -BOOTH.D * (rI + 0.5) / rows, w, h); }
+  }
+  // fotosel & lampu teras di sisi kanan papan depan
+  let rx = W - 80; for (const d of ds) if (d.fam === 'fotosel' || teras.has(d.key)) { const [w, h] = bsz(d); it[d.key] = clampBooth(rx - w / 2, fy, w, h); rx -= w + 260; }
+  const I = I0;
+  for (const d of ds) { if (d.fam !== 'tdos') continue; const [w, h] = bsz(d), n = I.tree.get(d.key), pk = n && n.kids.find(k => !k.startsWith('TD') && it[k] && /lampu|stopkontak/.test((I.devs.get(k) || {}).fam)), p = pk && it[pk];
+    let q; if (!p) q = [W * (tdI + 0.5) / Math.max(1, I.tds.length), -BOOTH.D + 150]; else { const wl = wallOf(p.x, p.y); q = wl === 'ceil' ? [p.x, p.y + 220 > -60 ? p.y - 220 : p.y + 220] : wl === 'front' ? [p.x - 160, p.y] : [p.x, 120]; }
+    it[d.key] = clampBooth(q[0], q[1], w, h); tdI++; }
+  CIRC.booth.items = it; autoRoute();
+}
+// rute pipa otomatis dari pohon gambar instalasi (dinding → naik ke plafon → T-dos)
+function routeB(A, B, oa, ob) {
+  const W = BOOTH.W, wa = wallOf(A.x, A.y), wb = wallOf(B.x, B.y), out = [];
+  const up = (P, w, o) => { const x = P.x + o; return w === 'front' ? { part: [[x, P.y], [x, FY0()]], E: [x, -BOOTH.D], ed: 'f' } : w === 'back' ? { part: [[x, P.y], [x, 0]], E: [x, 0], ed: 'b' } : w === 'left' ? { part: [[x, P.y], [x, 0]], E: [0, x], ed: 'l' } : { part: [[x, P.y], [x, 0]], E: [W, -(x - W)], ed: 'r' }; };
+  const ceil = (E, ed, C) => ed === 'b' || ed === 'f' ? [E, [E[0], C[1]], C] : [E, [C[0], E[1]], C];
+  if (wa === 'ceil' && wb === 'ceil') out.push([[A.x, A.y], [B.x, A.y], [B.x, B.y]]);
+  else if (wa !== 'ceil' && wb !== 'ceil' && wa === wb) out.push([[A.x, A.y], [B.x + ob, A.y], [B.x + ob, B.y]]);
+  else { const segs = []; let ca, cb;
+    if (wa === 'ceil') ca = { E: [A.x, A.y], ed: 'c' }; else { const u = up(A, wa, oa); segs.push(u); ca = u; }
+    if (wb === 'ceil') cb = { E: [B.x, B.y], ed: 'c' }; else { const u = up(B, wb, ob); segs.push(u); cb = u; }
+    let mid = ca.ed === 'c' ? ceil(cb.E, cb.ed, ca.E).reverse() : cb.ed === 'c' ? ceil(ca.E, ca.ed, cb.E) : /[bf]/.test(ca.ed) || /[bf]/.test(cb.ed) ? [ca.E, [cb.E[0], ca.E[1]], cb.E] : [ca.E, [ca.E[0], cb.E[1]], cb.E];
+    if (wa === 'back') { mid = [...segs[0].part, ...mid.slice(1)]; segs.shift(); } else if (wb === 'back' && wa === 'ceil') { mid = [...mid, ...segs[segs.length - 1].part.slice().reverse().slice(1)]; segs.pop(); }
+    out.push(mid, ...segs.map(s => s.part)); }
+  return out.map(p => p.filter((q, i, a) => !i || q[0] !== a[i - 1][0] || q[1] !== a[i - 1][1])).filter(p => p.length > 1);
+}
+function autoRoute() {
+  const I = instTree(), B = CIRC.booth, it = B.items, cnt = {}, idx = {};
+  B.pipes = B.pipes.filter(p => !p.ed);
+  for (const e of I.edges.values()) { if (e.src) continue; cnt[e.a] = (cnt[e.a] || 0) + 1; cnt[e.b] = (cnt[e.b] || 0) + 1; }
+  const off = k => { const n = cnt[k] || 1, i = idx[k] = (idx[k] || 0); idx[k]++; const p = it[k]; return p && wallOf(p.x, p.y) !== 'ceil' && n > 1 ? Math.round((i - (n - 1) / 2) * 50) : 0; };
+  for (const e of I.edges.values()) { if (e.src || !it[e.a] || !it[e.b]) continue; const oa = off(e.a), ob = off(e.b); for (const pts of routeB(it[e.a], it[e.b], oa, ob)) B.pipes.push({ pts, ed: e.a + '>' + e.b }); }
+}
+// proyeksi perspektif bilik (kamera di depan bilik)
+function to3D(x, y) { const wl = wallOf(x, y); return wl === 'front' ? [x, 0, hFloor(y)] : wl === 'ceil' ? [x, BOOTH.D + y, BOOTH.H] : wl === 'left' ? [0, BOOTH.D + x, BOOTH.H - y] : wl === 'right' ? [BOOTH.W, BOOTH.D - (x - BOOTH.W), BOOTH.H - y] : [x, BOOTH.D, BOOTH.H - y]; }
+function proj([X, Y, Z]) { const f = 2600, cx = BOOTH.W / 2 + 150, cy = -2800, cz = 1150, d = Y - cy; return [f * (X - cx) / d, -f * (Z - cz) / d]; }
+const P3 = (x, y) => proj(to3D(x, y));
+function devIcon(d, x, y, v) {
+  const [w, h] = bsz(d), x0 = x - w / 2, y0 = y - h / 2, c0 = d.comps[0];
+  if (d.fam === 'lampu') { const br = v.br || 0; return (br > 0.05 ? `<circle cx="${x}" cy="${y}" r="${60 + 160 * Math.min(1.3, br)}" style="fill:rgba(255,214,90,${(0.15 + 0.3 * Math.min(1, br)).toFixed(2)})"/>` : '') + `<circle cx="${x}" cy="${y}" r="70" class="bdev"/><circle cx="${x}" cy="${y}" r="44" style="fill:${v.burnt ? '#444' : br > 0.05 ? '#ffe27a' : '#f8fafc'};stroke:#64748b;stroke-width:4"/>`; }
+  if (d.fam === 'saklar') { const n = c0.type === 'sw2' ? 2 : 1, rk = c0.type === 'sw2w' ? '2W' : c0.type === 'swx' ? 'X' : ''; let s = `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="10" class="bdev"/>`; for (let i = 0; i < n; i++) { const rw = n === 2 ? 30 : 44, rx = n === 2 ? x - 34 + i * 38 : x - 22, on = i ? v.on2 : v.on; s += `<rect x="${rx}" y="${y - 26}" width="${rw}" height="52" rx="5" style="fill:${on ? '#dcfce7' : '#f1f5f9'};stroke:#94a3b8;stroke-width:3"/><rect x="${rx + 4}" y="${on ? y - 22 : y + 2}" width="${rw - 8}" height="20" rx="3" style="fill:${on ? '#16a34a' : '#cbd5e1'}"/>`; } return s + (rk ? `<text x="${x}" y="${y + 36}" class="bt" text-anchor="middle" style="font-size:16px">${rk}</text>` : ''); }
+  if (d.fam === 'stopkontak') return `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="10" class="bdev"/><circle cx="${x}" cy="${y}" r="30" style="fill:#f1f5f9;stroke:#94a3b8;stroke-width:3"/><circle cx="${x - 12}" cy="${y}" r="5" style="fill:#334155"/><circle cx="${x + 12}" cy="${y}" r="5" style="fill:#334155"/>` + (v.P > 1 ? `<circle cx="${x + 32}" cy="${y - 32}" r="7" style="fill:#16a34a"/>` : '');
+  if (d.fam === 'fotosel') return `<rect x="${x0}" y="${y0 + 30}" width="${w}" height="${h - 30}" rx="8" class="bdev"/><path d="M${x0 + 6},${y0 + 32} A${w / 2 - 6},30 0 0 1 ${x0 + w - 6},${y0 + 32} Z" style="fill:${v.on ? '#1e293b' : '#fde68a'};stroke:#64748b;stroke-width:3"/>`;
+  if (d.fam === 'tdos') return `<circle cx="${x}" cy="${y}" r="40" class="bdev"/><path d="M${x - 22},${y} h44 M${x},${y - 22} v44" style="stroke:#94a3b8;stroke-width:4"/>`;
+  if (d.fam === 'kwh' || d.fam === 'kwh3') { const m = v.kwh || {}; return `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="10" style="fill:#e5e7eb;stroke:#64748b;stroke-width:4"/><rect x="${x0 + 18}" y="${y0 + 24}" width="${w - 36}" height="44" rx="4" style="fill:#1f3b2c"/><text x="${x}" y="${y0 + 52}" text-anchor="middle" class="bt" style="fill:#7dffa8;font-size:24px">${((+c0.props.start || 0) + (m.kwh || 0)).toFixed(2)}</text><circle cx="${x0 + 30}" cy="${y0 + 90}" r="7" style="fill:${m.led ? '#ff3b30' : '#7f1d1d'}"/><text x="${x}" y="${y0 + h - 22}" text-anchor="middle" class="bt" style="font-size:20px">kWh</text>`; }
+  if (d.fam === 'phb') { let s = `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="10" style="fill:#f8fafc;stroke:#475569;stroke-width:5"/><rect x="${x0 + 20}" y="${y - 45}" width="${w - 40}" height="90" rx="4" style="fill:#e2e8f0;stroke:#94a3b8;stroke-width:3"/>`; let mx = x0 + 30; for (const c of d.comps) { const n = c.type === 'mcb3' || c.type === 'mpcb' ? 3 : c.type === 'mcb2' || c.type === 'rccb' ? 2 : /^(mcb1|fuse)$/.test(c.type) ? 1 : 0; if (!n || mx + n * 18 > x0 + w - 24) continue; const on = SIM && SIM.dev[c.id] && (c.type === 'fuse' ? !SIM.dev[c.id].blown : SIM.dev[c.id].on); s += `<rect x="${mx}" y="${y - 40}" width="${n * 18 - 2}" height="80" rx="2" style="fill:#fff;stroke:#64748b;stroke-width:2"/><rect x="${mx + n * 9 - 6}" y="${on ? y - 26 : y - 6}" width="10" height="18" rx="2" style="fill:${c.type === 'rccb' ? '#2563eb' : on ? '#16a34a' : '#334155'}"/>`; mx += n * 18; } return s + `<text x="${x}" y="${y0 + 34}" text-anchor="middle" class="bt" style="font-size:22px">PHB</text>`; }
+  return `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" class="bdev"/>`;
+}
+function bvis(d) { const r = SIM && SIM.last; if (!r) return {}; const v = {}; for (const c of d.comps) { const o = visOf(c, r); if (c.type === 'bulb') { v.br = Math.max(v.br || 0, o.br || 0); v.burnt = o.burnt; } if (o.on) v.on = true; if (o.on2) v.on2 = true; if (o.ac && o.ac.P) v.P = (v.P || 0) + o.ac.P; if (o.kwh) v.kwh = o.kwh; } return v; }
+function renderBooth() {
+  if (!CIRC) return; if (!CIRC.booth) CIRC.booth = normBooth(); const B = CIRC.booth, ds = boothDevices(), out = [], W = BOOTH.W, H = BOOTH.H, D = BOOTH.D;
+  if (b3d) return renderBooth3D(ds);
+  const F = BOOTH.F, wallR = [[-D, 0, D, H, 'left'], [0, 0, W, H, 'back'], [W, 0, D, H, 'right'], [0, -D, W, D, 'ceil'], [0, FY0(), W, F, 'front']];
+  for (const [x, y, w, h, k] of wallR) out.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="bwall ${k}"/>`);
+  let grid = ''; for (let gx = -D; gx <= W + D; gx += 100) grid += `M${gx},0V${H}`; for (let gy = 0; gy <= H; gy += 100) grid += `M${-D},${gy}H${W + D}`; for (let gx = 0; gx <= W; gx += 100) grid += `M${gx},${-D}V0`; for (let gy = -D; gy < 0; gy += 100) grid += `M0,${gy}H${W}`; for (let gx = 0; gx <= W; gx += 100) grid += `M${gx},${FY0()}V${FY1()}`; for (let gy = FY0(); gy <= FY1(); gy += 50) grid += `M0,${gy}H${W}`;
+  out.push(`<path d="${grid}" class="bgrid"/>`);
+  for (const [x, y, w, h] of wallR) out.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="bedge"/>`);
+  for (const [hh, lab] of [[1400, 'saklar 1,40 m'], [300, 'stopkontak 0,30 m'], [1800, 'kWh / PHB 1,80 m']]) out.push(`<line x1="${-D}" y1="${H - hh}" x2="${W + D}" y2="${H - hh}" class="bguide"/><text x="${W + D + 20}" y="${H - hh + 8}" class="bt mut">${T(lab)}</text>`);
+  out.push(`<line x1="${-D}" y1="${H + 80}" x2="${W + D}" y2="${H + 80}" class="bdim"/>` + [[-D, 0], [0, W], [W, W + D]].map(([a, b]) => `<line x1="${a}" y1="${H + 60}" x2="${a}" y2="${H + 100}" class="bdim"/><line x1="${b}" y1="${H + 60}" x2="${b}" y2="${H + 100}" class="bdim"/><text x="${(a + b) / 2}" y="${H + 70}" class="bt" text-anchor="middle">${b - a} mm</text>`).join('') + `<line x1="${-D - 80}" y1="0" x2="${-D - 80}" y2="${H}" class="bdim"/><text transform="translate(${-D - 100} ${H / 2}) rotate(-90)" class="bt" text-anchor="middle">${H} mm</text>`);
+  out.push(`<text x="${W + 30}" y="${FY1() - 10}" class="bt mut">↥ ${((H - F) / 1000).toFixed(2)} m</text><text x="${W + 30}" y="${FY0() + 50}" class="bt mut">↥ ${(H / 1000).toFixed(2)} m</text>`);
+  out.push(`<text x="${W / 2}" y="${H + 170}" class="bt b" text-anchor="middle">${T('Bukaan bilik instalasi')} ${W / 1000} × ${D / 1000} × ${H / 1000} m (${T('lebar × dalam × tinggi')})</text>`);
+  const selEd = bsel && bsel[0] === 'p' && B.pipes[+bsel.slice(1)] ? B.pipes[+bsel.slice(1)].ed : null, I = instTree(), best = {};
+  for (let i = 0; i < B.pipes.length; i++) { const p = B.pipes[i]; out.push(`<polyline points="${ptsStr(p.pts)}" class="bpipe${bsel === 'p' + i || (selEd && p.ed === selEd) ? ' sel' : ''}${p.ed ? ' au' : ''}" data-pipe="${i}"/>`); if (p.ed) for (let j = 1; j < p.pts.length; j++) { const L = Math.hypot(p.pts[j][0] - p.pts[j - 1][0], p.pts[j][1] - p.pts[j - 1][1]); if (!best[p.ed] || L > best[p.ed][0]) best[p.ed] = [L, p.pts[j - 1], p.pts[j]]; } }
+  for (const k in best) { const e = I.edges.get(k), [, a, b] = best[k]; if (e) out.push(tickSvg(a[0], a[1], b[0], b[1], e, 7, 'btk')); }
+  for (const [x, y, w, h, k] of wallR) out.push(`<text x="${x + w / 2}" y="${k === 'front' ? y - 30 : y + 90}" class="bt b hl" text-anchor="middle">${T(WALLN[k])} · ${(w / 1000).toLocaleString(LANG === 'en' ? 'en' : 'id')} × ${(h / 1000).toLocaleString(LANG === 'en' ? 'en' : 'id')} m</text>`);
+  if (bpipe && bpipe.pts.length) out.push(`<polyline points="${ptsStr([...bpipe.pts, bpipe.cur || bpipe.pts[bpipe.pts.length - 1]])}" class="bpipe draft"/>`);
+  for (const d of ds) { const p = B.items[d.key]; if (!p) continue; const [w, h] = bsz(d), v = bvis(d); out.push(`<g class="bitem${bsel === d.key ? ' sel' : ''}${mode === 'run' && ['saklar', 'fotosel'].includes(d.fam) ? ' ia' : ''}" data-bk="${esc(d.key)}">${devIcon(d, p.x, p.y, v)}<rect x="${p.x - w / 2 - 10}" y="${p.y - h / 2 - 10}" width="${w + 20}" height="${h + 20}" class="bhit"/><text x="${p.x}" y="${d.fam === 'lampu' && wallOf(p.x, p.y) === 'ceil' ? p.y - h / 2 - 25 : p.y + h / 2 + 60}" class="bt b hl" text-anchor="middle">${esc(d.key)}</text>${bsel === d.key && wallOf(p.x, p.y) !== 'ceil' ? `<text x="${p.x}" y="${p.y + h / 2 + 120}" class="bt mut" text-anchor="middle">↥ ${(hFloor(p.y) / 1000).toFixed(2)} m</text>` : ''}</g>`); }
+  bworld.innerHTML = out.join(''); updStat();
+}
+function renderBooth3D(ds) {
+  const W = BOOTH.W, H = BOOTH.H, D = BOOTH.D, B = CIRC.booth, out = [], poly = pts => pts.map(p => proj(p).map(v => v.toFixed(1)).join(',')).join(' ');
+  out.push(`<polygon points="${poly([[0, 0, 0], [W, 0, 0], [W, D, 0], [0, D, 0]])}" class="b3floor"/>`);
+  out.push(`<polygon points="${poly([[0, 0, 0], [0, D, 0], [0, D, H], [0, 0, H]])}" class="b3wall l"/><polygon points="${poly([[W, 0, 0], [W, D, 0], [W, D, H], [W, 0, H]])}" class="b3wall r"/><polygon points="${poly([[0, D, 0], [W, D, 0], [W, D, H], [0, D, H]])}" class="b3wall b"/><polygon points="${poly([[0, 0, H], [W, 0, H], [W, D, H], [0, D, H]])}" class="b3wall c"/>`);
+  const isF = p => p.pts.some(q => q[1] < -D), pipe = p => `<polyline points="${p.pts.map(q => P3(q[0], q[1]).map(v => v.toFixed(1)).join(',')).join(' ')}" class="b3pipe"/>`;
+  for (const p of B.pipes) if (!isF(p)) out.push(pipe(p));
+  const items = ds.filter(d => B.items[d.key]).map(d => { const p = B.items[d.key], [X, Y, Z] = to3D(p.x, p.y); return { d, p, depth: Y }; }).sort((a, b) => b.depth - a.depth);
+  let board = false; const drawBoard = () => { board = true; out.push(`<polygon points="${poly([[0, 0, H - BOOTH.F], [W, 0, H - BOOTH.F], [W, 0, H], [0, 0, H]])}" class="b3front"/>`); for (const p of B.pipes) if (isF(p)) out.push(pipe(p)); };
+  for (const { d, p, depth } of items) { if (!board && depth < 1) drawBoard(); const [w, h] = bsz(d), v = bvis(d), cs = [[p.x - w / 2, p.y - h / 2], [p.x + w / 2, p.y - h / 2], [p.x + w / 2, p.y + h / 2], [p.x - w / 2, p.y + h / 2]].map(([x, y]) => P3(x, y)); const col = d.fam === 'lampu' ? (v.br > 0.05 ? '#ffe27a' : '#f8fafc') : d.fam === 'phb' ? '#f1f5f9' : /kwh/.test(d.fam) ? '#e5e7eb' : '#ffffff'; const [cx3, cy3] = P3(p.x, p.y);
+    out.push((d.fam === 'lampu' && v.br > 0.05 ? `<circle cx="${cx3}" cy="${cy3}" r="${(120 + 200 * Math.min(1.2, v.br)) * 0.75}" style="fill:rgba(255,214,90,${(0.18 + 0.3 * Math.min(1, v.br)).toFixed(2)})"/>` : '') + `<polygon points="${cs.map(q => q.map(v => v.toFixed(1)).join(',')).join(' ')}" style="fill:${col};stroke:#475569;stroke-width:3"/>${d.fam === 'tdos' ? '' : `<text x="${cx3}" y="${cy3 + 6}" class="bt b" text-anchor="middle" style="font-size:46px">${esc(d.key)}</text>`}`); }
+  if (!board) drawBoard();
+  out.push(`<text x="${proj([W / 2, 0, 0])[0]}" y="${proj([0, 0, -150])[1] + 40}" class="bt b" text-anchor="middle">${T('Tampilan 3D bilik (dari depan)')}</text>`);
+  bworld.innerHTML = out.join(''); updStat();
+}
+function fitBooth() { const r = bv.getBoundingClientRect(); if (!r.width) return; const top = TOPP(); let x0, y0, x1, y1; if (b3d) { const ps = [[0, 0, 0], [BOOTH.W, 0, 0], [0, 0, BOOTH.H], [BOOTH.W, 0, BOOTH.H]].map(proj); x0 = Math.min(...ps.map(p => p[0])) - 100; x1 = Math.max(...ps.map(p => p[0])) + 100; y0 = Math.min(...ps.map(p => p[1])) - 100; y1 = Math.max(...ps.map(p => p[1])) + 280; } else { x0 = -BOOTH.D - 200; x1 = BOOTH.W + BOOTH.D + 420; y0 = FY0() - 120; y1 = BOOTH.H + 220; } const k = Math.max(0.05, Math.min(1, Math.min(r.width / (x1 - x0), (r.height - top - 30) / (y1 - y0)))); Object.assign(bview, { k, x: (x0 + x1) / 2 - r.width / 2 / k, y: y0 - top / k }); applyView(); renderBooth(); }
+function renderBLib() {
+  const ds = boothDevices(), B = CIRC.booth;
+  $('libB').innerHTML = `<p class="muted" style="margin:4px 2px 8px">${T('Perangkat diambil dari skema pengawatan. Klik perangkat lalu klik pada dinding atau plafon untuk menempatkannya.')}</p>` + (ds.length ? `<div class="list">` + ds.map(d => `<button class="it${bplace === d.key ? ' on' : ''}${B.items[d.key] ? ' placed' : ''}" data-bdev="${esc(d.key)}"><span class="bico ${d.fam}"></span><span><b>${esc(d.key)}</b> · ${esc(T(BNAME[d.fam] || d.fam))}${B.items[d.key] ? ` <small class="muted">· ${esc(T(WALLN[wallOf(B.items[d.key].x, B.items[d.key].y)]))}</small>` : ` <small class="warnT">· ${T('belum ditempatkan')}</small>`}</span></button>`).join('') + `</div>` : `<p class="muted">${T('Belum ada perangkat penerangan di skema.')}</p>`);
+}
+function boothSide() {
+  const ds = boothDevices(), B = CIRC.booth, d = ds.find(x => x.key === bsel), pi = bsel && bsel[0] === 'p' && !d ? +bsel.slice(1) : null;
+  if (d && B.items[d.key]) { const p = B.items[d.key], wl = wallOf(p.x, p.y), g = HGUIDE[d.fam], hh = hFloor(p.y);
+    P.innerHTML = `<h3>${esc(d.key)} · ${esc(T(BNAME[d.fam] || d.fam))}</h3><p class="sub">${T(WALLN[wl])}</p>` + (wl !== 'ceil' ? `<label class="fld">${T('Tinggi dari lantai (mm, titik tengah)')}<input type="number" step="25" id="bH" value="${hh}"></label>` : '') + `<label class="fld">${T('Posisi horizontal (mm)')}<input type="number" step="25" id="bX" value="${Math.round(wl === 'left' ? p.x + BOOTH.D : wl === 'right' ? p.x - BOOTH.W : p.x)}"></label>` + (g && wl !== 'ceil' ? `<div class="chk ${hh >= g[0] && hh <= g[1] ? 'ok' : 'bad'}">${T('Tinggi anjuran')} ${(g[0] / 1000).toFixed(2)}–${(g[1] / 1000).toFixed(2)} m ${hh >= g[0] && hh <= g[1] ? '✓' : '✗'}</div>` : '') + `<div class="row" style="margin-top:10px"><button class="b" data-bk2="out">${T('Lepas dari bilik')}</button></div><p class="muted" style="margin-top:10px">${d.auto ? T('Dibuat otomatis dari gambar instalasi (titik percabangan).') : d.comps.map(c => esc(T(DEF[c.type].n))).join(', ')}</p>`; return; }
+  if (pi != null && B.pipes[pi]) { const p = B.pipes[pi], ps = p.ed ? B.pipes.filter(q => q.ed === p.ed) : [p], e = p.ed && instTree().edges.get(p.ed); let L = 0; for (const q of ps) for (let i = 1; i < q.pts.length; i++) L += Math.hypot(q.pts[i][0] - q.pts[i - 1][0], q.pts[i][1] - q.pts[i - 1][1]); P.innerHTML = `<h3>${T('Pipa konduit')}${p.ed ? ' ' + esc(p.ed.replace('>', ' → ')) : ''}</h3><p class="sub">${(L / 1000).toFixed(2)} m${p.ed ? ' · ' + T('rute otomatis') : ''}</p>` + (e ? `<div class="ro"><div class="m"><b>${e.n} ${T('penghantar')}</b><br>${esc(edgeTxt(e))} · NYA ${e.mm} mm²</div></div>` : p.ed ? `<div class="chk bad">${T('Ruas ini sudah tidak ada di gambar instalasi. Tekan Pipa otomatis untuk memperbarui.')}</div>` : '') + `<div class="row" style="margin-top:10px"><button class="b" data-bk2="delpipe">${T('Hapus pipa')}</button></div>`; return; }
+  const placed = ds.filter(x => B.items[x.key]); let pipeL = 0; for (const p of B.pipes) for (let i = 1; i < p.pts.length; i++) pipeL += Math.hypot(p.pts[i][0] - p.pts[i - 1][0], p.pts[i][1] - p.pts[i - 1][1]);
+  const checks = placed.filter(x => HGUIDE[x.fam] && wallOf(B.items[x.key].x, B.items[x.key].y) !== 'ceil').map(x => { const hh = hFloor(B.items[x.key].y), g = HGUIDE[x.fam], ok = hh >= g[0] && hh <= g[1]; return `<div class="chk ${ok ? 'ok' : 'bad'}"><b>${esc(x.key)}</b> ${(hh / 1000).toFixed(2)} m ${ok ? '✓' : '✗ ' + T('anjuran') + ' ' + (g[0] / 1000).toFixed(2) + '–' + (g[1] / 1000).toFixed(2) + ' m'}</div>`; }).join('');
+  P.innerHTML = `<h3>${T('Tata letak bilik instalasi')}</h3><p class="sub">${BOOTH.W / 1000} × ${BOOTH.D / 1000} × ${BOOTH.H / 1000} m · ${placed.length}/${ds.length} ${T('perangkat ditempatkan')}</p><div class="ro"><div class="m"><b>${T('Panjang pipa konduit')}</b><br>${(pipeL / 1000).toFixed(2)} m · ${new Set(B.pipes.map((p, i) => p.ed || i)).size} ${T('jalur')}</div></div>` + (checks ? `<h3 style="margin-top:14px">${T('Pemeriksaan tinggi pemasangan')}</h3>${checks}` : '') + `<p class="muted" style="margin-top:12px">${T('Tombol Pipa otomatis membuat jalur konduit dari gambar instalasi (dinding → plafon → T-dos), lengkap dengan arsiran jumlah kabel. Alat Pipa untuk menggambar jalur tambahan secara manual.')}</p>`;
+}
+// interaksi bilik
+const toBW = e => { const r = bv.getBoundingClientRect(); return [(e.clientX - r.left) / bview.k + bview.x, (e.clientY - r.top) / bview.k + bview.y]; };
+const snap25 = v => Math.round(v / 25) * 25;
+let bpan = null;
+function setBTool(t) { btool = t; bpipe = null; $('bSel').classList.toggle('on', t === 'sel'); $('bPipe').classList.toggle('on', t === 'pipe'); bv.style.cursor = t === 'pipe' ? 'crosshair' : ''; renderBooth(); hint(); }
+bv.addEventListener('pointerdown', e => {
+  if (tab !== 'bth') return; const [wx, wy] = toBW(e), g = e.target.closest('[data-bk]'), pp = e.target.closest('[data-pipe]');
+  if (e.button === 1 || e.button === 2 || spaceDown || b3d) { bpan = { x: e.clientX, y: e.clientY, vx: bview.x, vy: bview.y }; bv.setPointerCapture(e.pointerId); return; }
+  if (mode === 'run') { if (g) { const d = boothDevices().find(x => x.key === g.dataset.bk); if (d && ['saklar', 'fotosel'].includes(d.fam)) { const c = d.comps.find(c => DEF[c.type].btn) || d.comps[0]; let ev = null; if (c.type === 'sw2') { const p = CIRC.booth.items[d.key]; const right = wx > p.x; const dd = SIM.dev[c.id] || (SIM.dev[c.id] = {}); const k = right ? 'on2' : 'on'; dd[k] = !dd[k]; SIM.log.push({ t: SIM.t, m: `${c.props.tag}: saklar ${right ? '2' : '1'} ${dd[k] ? 'ON' : 'OFF'}`, k: '' }); step(0); renderSide(); return; } runClick(c, ev); } return; } bpan = { x: e.clientX, y: e.clientY, vx: bview.x, vy: bview.y }; bv.setPointerCapture(e.pointerId); return; }
+  if (btool === 'pipe') { const pt = [snap25(wx), snap25(wy)]; if (!bpipe) bpipe = { pts: [pt] }; else { const l = bpipe.pts[bpipe.pts.length - 1]; const q = Math.abs(pt[0] - l[0]) > Math.abs(pt[1] - l[1]) ? [pt[0], l[1]] : [l[0], pt[1]]; if (e.detail >= 2) { finishPipe(); return; } bpipe.pts.push(q); } renderBooth(); return; }
+  if (bplace) { const d = boothDevices().find(x => x.key === bplace); if (d) { const before = snapJ(), [w, h] = bsz(d); CIRC.booth.items[d.key] = clampBooth(wx, wy, w, h); commit(before); bsel = d.key; } bplace = null; renderBLib(); renderBooth(); renderSide(); hint(); return; }
+  if (g) { const k = g.dataset.bk, p = CIRC.booth.items[k]; bsel = k; bdrag = { k, ox: wx - p.x, oy: wy - p.y, before: snapJ(), moved: false }; bv.setPointerCapture(e.pointerId); renderBooth(); renderSide(); return; }
+  if (pp) { bsel = 'p' + pp.dataset.pipe; renderBooth(); renderSide(); return; }
+  bsel = null; bpan = { x: e.clientX, y: e.clientY, vx: bview.x, vy: bview.y }; bv.setPointerCapture(e.pointerId); renderBooth(); renderSide();
+});
+bv.addEventListener('pointermove', e => {
+  if (tab !== 'bth') return; const [wx, wy] = toBW(e); $('stXY').textContent = b3d ? '' : `${T(WALLN[wallOf(wx, wy)])} · ↥ ${wy >= 0 || wy < -BOOTH.D ? Math.round(hFloor(wy)) : '–'} mm`;
+  if (bpan) { bview.x = bpan.vx - (e.clientX - bpan.x) / bview.k; bview.y = bpan.vy - (e.clientY - bpan.y) / bview.k; applyView(); return; }
+  if (bdrag) { const d = boothDevices().find(x => x.key === bdrag.k); if (!d) return; const [w, h] = bsz(d), p = clampBooth(wx - bdrag.ox, wy - bdrag.oy, w, h), cur = CIRC.booth.items[bdrag.k]; if (p.x !== cur.x || p.y !== cur.y) { CIRC.booth.items[bdrag.k] = p; bdrag.moved = true; renderBooth(); } return; }
+  if (bpipe && bpipe.pts.length) { const l = bpipe.pts[bpipe.pts.length - 1], pt = [snap25(wx), snap25(wy)]; bpipe.cur = Math.abs(pt[0] - l[0]) > Math.abs(pt[1] - l[1]) ? [pt[0], l[1]] : [l[0], pt[1]]; renderBooth(); }
+});
+bv.addEventListener('pointerup', () => { if (bdrag) { if (bdrag.moved) { commit(bdrag.before); renderBLib(); } bdrag = null; renderSide(); } bpan = null; });
+bv.addEventListener('dblclick', e => { if (bpipe) { e.preventDefault(); finishPipe(); } });
+bv.addEventListener('contextmenu', e => { e.preventDefault(); if (bpipe) { bpipe = null; renderBooth(); } else if (bplace) { bplace = null; renderBLib(); hint(); } });
+bv.addEventListener('wheel', e => { if (tab !== 'bth') return; e.preventDefault(); zoomAt(e.clientX, e.clientY, e.deltaY < 0 ? 1.15 : 1 / 1.15); }, { passive: false });
+sldv.addEventListener('wheel', e => { if (tab !== 'sld') return; e.preventDefault(); zoomAt(e.clientX, e.clientY, e.deltaY < 0 ? 1.15 : 1 / 1.15); }, { passive: false });
+let span = null;
+sldv.addEventListener('pointerdown', e => { span = { x: e.clientX, y: e.clientY, vx: sview.x, vy: sview.y }; sldv.setPointerCapture(e.pointerId); });
+sldv.addEventListener('pointermove', e => { if (!span) return; sview.x = span.vx - (e.clientX - span.x) / sview.k; sview.y = span.vy - (e.clientY - span.y) / sview.k; applyView(); });
+sldv.addEventListener('pointerup', () => { span = null; });
+function finishPipe() { if (bpipe && bpipe.pts.length > 1) { const before = snapJ(); CIRC.booth.pipes.push({ pts: bpipe.pts.filter((p, i, a) => !i || p[0] !== a[i - 1][0] || p[1] !== a[i - 1][1]) }); commit(before); } bpipe = null; renderBooth(); renderSide(); }
+$('libB').addEventListener('click', e => { const b = e.target.closest('[data-bdev]'); if (!b || mode === 'run') return; const k = b.dataset.bdev; if (CIRC.booth.items[k]) { bsel = k; bplace = null; } else bplace = bplace === k ? null : k; renderBLib(); renderBooth(); renderSide(); hint(); $('lib').classList.remove('open'); });
+$('props').addEventListener('click', e => { const b = e.target.closest('[data-bk2]'); if (!b || tab !== 'bth') return; const before = snapJ(); if (b.dataset.bk2 === 'out' && bsel) { delete CIRC.booth.items[bsel]; bsel = null; } if (b.dataset.bk2 === 'delpipe' && bsel) { delPipe(+bsel.slice(1)); bsel = null; } commit(before); renderBLib(); renderBooth(); renderSide(); });
+$('props').addEventListener('change', e => { if (tab !== 'bth' || !bsel || !CIRC.booth.items[bsel]) return; const d = boothDevices().find(x => x.key === bsel); if (!d) return; const p = CIRC.booth.items[bsel], wl = wallOf(p.x, p.y), [w, h] = bsz(d), before = snapJ(); let x = p.x, y = p.y; if (e.target.id === 'bH') y = yOfH(wl, +e.target.value || 0); if (e.target.id === 'bX') { const v = +e.target.value || 0; x = wl === 'left' ? v - BOOTH.D : wl === 'right' ? v + BOOTH.W : v; } const q = clampBooth(x, y, w, h); if (wallOf(q.x, q.y) === wl) { CIRC.booth.items[bsel] = q; commit(before); } renderBooth(); renderSide(); });
+function delPipe(i) { const B = CIRC.booth, p = B.pipes[i]; if (!p) return; B.pipes = p.ed ? B.pipes.filter(q => q.ed !== p.ed) : B.pipes.filter((q, j) => j !== i); }
+$('bRoute').onclick = () => { if (mode === 'run') return; const before = snapJ(); autoRoute(); commit(before); bsel = null; renderBooth(); renderSide(); toast(T('Jalur pipa dibuat otomatis dari gambar instalasi.')); };
+$('bSel').onclick = () => setBTool('sel'); $('bPipe').onclick = () => setBTool('pipe');
+$('bAuto').onclick = () => { if (mode === 'run') return; const before = snapJ(); autoBooth(); commit(before); renderBLib(); renderBooth(); renderSide(); toast(T('Perangkat ditata otomatis. Geser untuk menyesuaikan.')); };
+$('b3d').onclick = () => { b3d = !b3d; $('b3d').classList.toggle('on', b3d); bsel = null; bpipe = null; fitBooth(); };
+function boothKey(k, e) {
+  if (k === 'escape') { if (bpipe) { bpipe = null; renderBooth(); return true; } if (bplace) { bplace = null; renderBLib(); hint(); return true; } }
+  if (k === 'enter' && bpipe) { finishPipe(); return true; }
+  if ((k === 'delete' || k === 'backspace') && bsel && mode === 'edit') { const before = snapJ(); if (bsel[0] === 'p' && !CIRC.booth.items[bsel]) delPipe(+bsel.slice(1)); else delete CIRC.booth.items[bsel]; bsel = null; commit(before); renderBLib(); renderBooth(); renderSide(); return true; }
+  if (k === 'p' && mode === 'edit') { setBTool(btool === 'pipe' ? 'sel' : 'pipe'); return true; }
+  return false;
+}
+function renderLibD() {
+  const it = (d, n) => `<div class="lg"><svg viewBox="-26 -24 52 48" width="46" height="40">${instSym(d, 0, 0)}</svg><span>${T(n)}</span></div>`, tk = (e, n) => `<div class="lg"><svg viewBox="-26 -24 52 48" width="46" height="40"><line x1="-24" y1="0" x2="24" y2="0" class="spipe"/>${tickSvg(-24, 0, 24, 0, e)}</svg><span>${T(n)}</span></div>`;
+  $('libD').innerHTML = `<p class="muted" style="margin:4px 2px 10px">${T('Gambar instalasi pemipaan disusun otomatis dari skema pengawatan. Jumlah garis miring pada pipa = jumlah penghantar di dalam pipa tersebut.')}</p><div class="legend">` +
+    it({ fam: 'lampu', comps: [] }, 'Lampu') + it({ fam: 'saklar', comps: [{ type: 'sw1' }] }, 'Saklar tunggal') + it({ fam: 'saklar', comps: [{ type: 'sw2' }] }, 'Saklar seri') + it({ fam: 'saklar', comps: [{ type: 'sw2w' }] }, 'Saklar tukar (hotel)') + it({ fam: 'saklar', comps: [{ type: 'swx' }] }, 'Saklar silang') + it({ fam: 'stopkontak', comps: [] }, 'Stopkontak + PE') + it({ fam: 'fotosel', comps: [] }, 'Fotosel') + it({ fam: 'tdos', comps: [] }, 'T-dos (kotak sambung)') + it({ fam: 'phb', comps: [] }, 'PHB') + it({ fam: 'kwh', comps: [] }, 'kWh meter') +
+    tk({ L: 1, S: 0, N: 0, PE: 0, n: 1 }, 'Fasa / kabel saklar') + tk({ L: 0, S: 0, N: 1, PE: 0, n: 1 }, 'Netral (N)') + tk({ L: 0, S: 0, N: 0, PE: 1, n: 1 }, 'Pentanahan (PE)') + tk({ L: 1, S: 0, N: 1, PE: 1, n: 3 }, 'Contoh: L + N + PE') +
+    `</div><p class="muted" style="margin-top:12px">${T('Contoh membaca: pipa dari T-dos ke saklar tunggal berisi 2 penghantar (fasa masuk dan kabel saklar ke lampu); pipa ke lampu berisi kabel saklar dan netral.')}</p>`;
+}
+function exportLightSvg() {
+  const S = tab === 'sld' ? sldv : bv, g = tab === 'sld' ? $('sworld') : bworld, bb = g.getBBox(), pad = 40;
+  const css = [...document.styleSheets].flatMap(s => { try { return [...s.cssRules].map(r => r.cssText); } catch (e) { return []; } }).filter(t => /^\.(ss|st|stk|btk|spipe|sglow|sdot|sfill|sbox|bus|bwall|bgrid|bedge|bguide|bdim|bt|bdev|bpipe|b3|bhit|bitem|mut|warn|live|over)/.test(t)).join('\n').replace(/var\(--sans\)/g, 'Arial,sans-serif');
+  const data = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${bb.x - pad} ${bb.y - pad} ${bb.width + 2 * pad} ${bb.height + 2 * pad}" width="${Math.round((bb.width + 2 * pad) * (tab === 'bth' ? 0.4 : 1))}"><style>${css}</style><rect x="${bb.x - pad}" y="${bb.y - pad}" width="${bb.width + 2 * pad}" height="${bb.height + 2 * pad}" fill="#fff"/>${g.innerHTML}</svg>`;
+  offer(slug(CIRC.name) + (tab === 'sld' ? '-instalasi' : '-bilik') + '.svg', data, 'image/svg+xml');
+}
+
 (function init() {
-  let c = null; try { const s = localStorage.getItem(LSKEY); if (s) c = normalize(JSON.parse(s)); } catch (e) { c = null; }
-  if (!c || !c.comps.length) c = EXAMPLES.dol();
-  renderLib(); applyView(); loadCirc(c); applyLang();
-  requestAnimationFrame(() => fitView());
+  let ws = 'motor'; try { ws = localStorage.getItem('csim:ws') === 'light' ? 'light' : 'motor'; } catch (e) { }
+  let c = null; try { const s = localStorage.getItem(ws === 'light' ? LSKEY + ':light' : LSKEY); if (s) c = normalize(JSON.parse(s)); } catch (e) { c = null; }
+  if (!c || !c.comps.length) c = ws === 'light' ? EXAMPLES.lrumah() : EXAMPLES.dol(); c.kind = ws;
+  renderLib(); applyView(); loadCirc(c); syncWS(); applyLang(); if (ws === 'light') setTab('sld');
+  requestAnimationFrame(() => zFitAny());
 })();
 
 /* ---------- Bantuan ---------- */
