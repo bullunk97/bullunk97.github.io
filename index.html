@@ -86,7 +86,7 @@ select.hb{max-width:200px;background:#111c33;border-color:#334155;padding-right:
       <hr><label class="mfld"><span data-i>Nama proyek</span><input id="pname" value="Proyek"></label>
     </div>
   </div>
-  <select class="hb" id="bEx" aria-label="Contoh rangkaian"><option value="" data-i>Contoh rangkaian…</option><optgroup data-il="Motor 3 fasa" label="Motor 3 fasa"><option value="dol" data-i>DOL start-stop</option><option value="cam" data-i>Cam switch maju-mundur</option><option value="brk" data-i>DOL + rem DC (dioda daya)</option><option value="fr" data-i>Forward-reverse + interlock</option><option value="yd" data-i>Star-delta dengan timer</option></optgroup><optgroup data-il="Inverter" label="Inverter"><option value="vfd" data-i>Inverter 0,75 kW: FWD/REV terminal</option><option value="vfdms" data-i>Inverter multi-speed (X1/X2)</option><option value="vfdpot" data-i>Inverter + potensiometer (AI)</option><option value="vfdus" data-i>Inverter + sensor ultrasonik (AI)</option></optgroup><optgroup data-il="Motor 1 fasa" label="Motor 1 fasa"><option value="m1" data-i>Start-stop motor kapasitor</option><option value="m1fr" data-i>Forward-reverse 1 fasa</option></optgroup><optgroup data-il="Timer" label="Timer"><option value="h3" data-i>Timer H3CR-A 11-pin: start &amp; reset</option><option value="h3b2" data-i>Lampu flip-flop H3CR-A8 (mode B2)</option></optgroup><optgroup data-il="Lainnya" label="Lainnya"><option value="ctr" data-i>Counter produk konveyor</option><option value="meter" data-i>Alat ukur: amperemeter &amp; urutan fasa</option></optgroup><optgroup data-ws="light" data-il="Instalasi penerangan" label="Instalasi penerangan"><option value="lrumah" data-i>Instalasi rumah: kWh + MCB 2 grup</option><option value="lsw1" data-i>Saklar tunggal 1 lampu</option><option value="lsw2" data-i>Saklar seri 2 lampu</option><option value="lhotel" data-i>Saklar tukar (hotel) 2 tempat</option><option value="lsilang" data-i>Saklar silang 3 tempat</option><option value="lfoto" data-i>Fotosel lampu taman</option></optgroup><optgroup data-ws="light" data-il="Teknik pengukuran" label="Teknik pengukuran"><option value="lukur" data-i>Lampu pijar seri: V &amp; A</option><option value="lct" data-i>CT + power meter 3 fasa</option><option value="lkwh" data-i>Konstanta kWh meter (putaran)</option></optgroup></select>
+  <select class="hb" id="bEx" aria-label="Contoh rangkaian"><option value="" data-i>Contoh rangkaian…</option><optgroup data-il="Motor 3 fasa" label="Motor 3 fasa"><option value="dol" data-i>DOL start-stop</option><option value="cam" data-i>Cam switch maju-mundur</option><option value="brk" data-i>DOL + rem DC (dioda daya)</option><option value="fr" data-i>Forward-reverse + interlock</option><option value="yd" data-i>Star-delta dengan timer</option></optgroup><optgroup data-il="Inverter" label="Inverter"><option value="vfd" data-i>Inverter 0,75 kW: FWD/REV terminal</option><option value="vfdms" data-i>Inverter multi-speed 4 kecepatan (X1–X4)</option><option value="vfdpot" data-i>Inverter + potensiometer (AI)</option><option value="vfdai2" data-i>Inverter 2 input analog (AI1 + AI2)</option><option value="vfdus" data-i>Inverter + sensor ultrasonik (AI)</option></optgroup><optgroup data-il="Motor 1 fasa" label="Motor 1 fasa"><option value="m1" data-i>Start-stop motor kapasitor</option><option value="m1fr" data-i>Forward-reverse 1 fasa</option></optgroup><optgroup data-il="Timer" label="Timer"><option value="h3" data-i>Timer H3CR-A 11-pin: start &amp; reset</option><option value="h3b2" data-i>Lampu flip-flop H3CR-A8 (mode B2)</option></optgroup><optgroup data-il="Lainnya" label="Lainnya"><option value="ctr" data-i>Counter produk konveyor</option><option value="meter" data-i>Alat ukur: amperemeter &amp; urutan fasa</option></optgroup><optgroup data-ws="light" data-il="Instalasi penerangan" label="Instalasi penerangan"><option value="lrumah" data-i>Instalasi rumah: kWh + MCB 2 grup</option><option value="lsw1" data-i>Saklar tunggal 1 lampu</option><option value="lsw2" data-i>Saklar seri 2 lampu</option><option value="lhotel" data-i>Saklar tukar (hotel) 2 tempat</option><option value="lsilang" data-i>Saklar silang 3 tempat</option><option value="lfoto" data-i>Fotosel lampu taman</option></optgroup><optgroup data-ws="light" data-il="Teknik pengukuran" label="Teknik pengukuran"><option value="lukur" data-i>Lampu pijar seri: V &amp; A</option><option value="lct" data-i>CT + power meter 3 fasa</option><option value="lkwh" data-i>Konstanta kWh meter (putaran)</option></optgroup></select>
   <span class="vsep"></span>
   <div class="ws" role="group" aria-label="Ruang kerja"><button id="wsM" class="on" title="Kendali motor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><path d="M9 15V9l3 4 3-4v6"/></svg><span class="lbl" data-i>Motor</span></button><button id="wsL" title="Instalasi penerangan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><span class="lbl" data-i>Penerangan</span></button></div>
   <nav class="tabs" aria-label="Tampilan"><button id="tabD" style="display:none"><span class="long" data-i>Gambar instalasi</span><span class="short" data-i>Instalasi</span></button><button id="tabS" class="on" data-i>Skema</button><button id="tabP"><span class="long" data-i>Tata letak panel</span><span class="short" data-i>Panel</span></button><button id="tabB" style="display:none"><span class="long" data-i>Tata letak bilik</span><span class="short" data-i>Bilik</span></button></nav>
@@ -147,7 +147,9 @@ select.hb{max-width:200px;background:#111c33;border-color:#334155;padding-right:
 .tph{fill:transparent;cursor:crosshair}
 .wl{stroke:#46505a;stroke-width:1.7;fill:none;stroke-linejoin:round}.live .wl{stroke-width:3.4}.live .wh{stroke-opacity:.22;stroke-width:11}.short .wl{animation:shortB .5s steps(2) infinite}@keyframes shortB{50%{stroke:#ffd60a}}
 .wh{stroke:transparent;stroke-width:12;fill:none;cursor:pointer}.wire.sel .wl{stroke:#b5652a;stroke-dasharray:6 3}
-.jd{fill:#1d2733}.band{fill:rgba(181,101,42,.07);stroke:#b5652a;stroke-width:1;stroke-dasharray:5 3;pointer-events:none}.ok2{fill:#138a3d!important}
+.jd{fill:#1d2733}.wv{fill:#fff;stroke:#b5652a;stroke-width:1.6;pointer-events:none}.wm{fill:#b5652a;opacity:.55;pointer-events:none}.wire .wh{cursor:move}
+.flw{fill:none;stroke-width:4.6;stroke-linecap:round;stroke-dasharray:0 14;animation:flw .6s linear infinite;pointer-events:none}.flw.h{stroke:#fff;stroke-width:7.6}.flw.p{stroke:#ff1a1a}.flw.n{stroke:#1d5bff}@keyframes flw{to{stroke-dashoffset:-14}}
+@media (prefers-reduced-motion:reduce){.flw{animation:none}}.band{fill:rgba(181,101,42,.07);stroke:#b5652a;stroke-width:1;stroke-dasharray:5 3;pointer-events:none}.ok2{fill:#138a3d!important}
 .rng{display:flex;align-items:center;gap:8px}.rng input{flex:1;accent-color:var(--ac);padding:0!important;min-height:30px}.rng output{min-width:64px;text-align:right;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
 .olbox{border:1px solid var(--ln);border-radius:8px;padding:10px;margin:6px 0 10px;background:var(--pn2)}.olbox .k{display:flex;justify-content:space-between;font-size:13px;margin-top:6px}.olT{border-color:#d0201b!important;color:#d0201b}.olS{border-color:#b26b00!important;color:#b26b00}.olR{border-color:#1e3a8a!important;color:#1e3a8a}
 .lay .olb{cursor:pointer}.lay .tstOn{fill:#ff9f0a}.lay .usT{fill:#2b2f33}.lay .usC{fill:#9aa1a7}.lay .waveB{fill:none;stroke:#2b7bd1;stroke-width:1.4}.lay .tank{fill:#f4f6f8;stroke:#6a7077;stroke-width:1}.lay .waterF{fill:#7ab8f0}.lay .arrowB{fill:none;stroke:#2b7bd1;stroke-width:1.6}.dOn{fill:#ffb020}.blkF{fill:#1d2733}.draft{pointer-events:none;stroke:#b5652a;stroke-width:1.6;stroke-dasharray:5 4;fill:none}
@@ -190,8 +192,8 @@ select.hb{max-width:200px;background:#111c33;border-color:#334155;padding-right:
 </style>
 <main id="stage">
   <svg id="cv" xmlns="http://www.w3.org/2000/svg">
-    <defs><pattern id="gp" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="0" cy="0" r="1" fill="#cfd6df"/></pattern><pattern id="gp2" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="#e8ecf1" stroke-width="1"/></pattern></defs>
-    <rect x="-5000" y="-5000" width="10000" height="10000" fill="url(#gp2)"/><rect x="-5000" y="-5000" width="10000" height="10000" fill="url(#gp)"/>
+    <defs><pattern id="gp" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="0" cy="0" r=".95" fill="#aab4c1"/></pattern><pattern id="gp2" width="50" height="50" patternUnits="userSpaceOnUse"><circle cx="0" cy="0" r="1.9" fill="#7b8797"/></pattern></defs>
+    <rect x="-5000" y="-5000" width="10000" height="10000" fill="url(#gp)"/><rect x="-5000" y="-5000" width="10000" height="10000" fill="url(#gp2)"/>
     <g id="world"></g>
   </svg>
   <svg id="lv" class="lay" xmlns="http://www.w3.org/2000/svg" style="display:none">
@@ -390,14 +392,20 @@ function contact(h, dx, kind, closed, mark) {
   s += h.ln(dx, 16, ex, ey, 'bl' + (closed ? ' cl' : ''));
   if (mark === 'k') s += `<path d="M${dx - 5},-16 A5,5 0 0 0 ${dx + 5},-16" class="s"/>`;
   if (mark === 'x') s += h.ln(dx - 4, -20, dx + 4, -12) + h.ln(dx - 4, -12, dx + 4, -20);
-  return { s, mx: (dx + ex) / 2 };
+  return { s, mx: (dx + ex) / 2, b: [dx, 16, ex, ey] };
 }
-function act(h, mx, head, col) {
+/* Simbol aktuator & penunda menurut IEC 60617 (DB S00148, S00167, S00169, S00171, S00243–S00246, S00254, S00259):
+   push = tekan (bentuk E) · turn = putar · v = penahan posisi (latching) · parasut = tunda, gerak diperlambat ke arah pusat busur */
+function latch(h, x) { return h.pl([[x - 4, 0], [x, 5], [x + 4, 0]]); }
+function delayA(h, mx, head) { const a = mx - 17; return (head === 'tm' ? `<path d="M${a + 7},-7 A7,7 0 0 0 ${a + 7},7" class="s"/>` : `<path d="M${a - 7},-7 A7,7 0 0 1 ${a - 7},7" class="s"/>`) + h.ln(a, -2.2, mx - 1, -2.2) + h.ln(a, 2.2, mx - 1, 2.2); }
+function manA(h, mx, ax, lat) { const d = ax < mx ? -1 : 1; return h.ln(mx + 2 * d, 0, ax, 0, 'dash') + h.ln(ax, -7, ax, 7) + (lat ? latch(h, (mx + ax) / 2) : ''); }
+function act(h, mx, head, col, k) {
+  if (head === 'tm' || head === 'tm2') return delayA(h, mx, head);
+  if (head === 'ls') { const b = k ? k.b : [0, 16, -12, -12], bx = y => b[0] + (b[2] - b[0]) * (16 - y) / (16 - b[3]); return `<path d="M${bx(-7).toFixed(1)},-7 L${(bx(0) - 9).toFixed(1)},0 L${bx(7).toFixed(1)},7" class="s"/>`; }
   let s = h.ln(mx - 2, 0, -22, 0, 'dash');
-  if (head === 'push') s += h.pl([[-18, -8], [-24, -8], [-24, 8], [-18, 8]]) + (col ? h.rc(-30, -6, 6, 12, '', ) .replace('class="s "', `class="s" style="fill:${col}"`) : '');
-  if (head === 'mush') s += `<path d="M-24,-11 A11,11 0 0 0 -24,11 Z" class="s" style="fill:#d92d20"/>` + h.ln(-24, -11, -24, 11);
-  if (head === 'turn') s += h.pl([[-32, -8], [-24, -8], [-24, 8], [-16, 8]]);
-  if (head === 'ls') s += h.pl([[-22, 0], [-30, -7], [-30, 7], [-22, 0]]);
+  if (head === 'push') s += h.pl([[-18, -8], [-24, -8], [-24, 8], [-18, 8]]);
+  if (head === 'mush') s += `<path d="M-24,-9 A9,9 0 0 0 -24,9" class="s"/>` + h.ln(-24, -9, -24, 9) + latch(h, -13) + h.ci(-12, -15, 5) + h.ln(-15.5, -15, -8.5, -15) + h.pl([[-11, -17.5], [-8.5, -15], [-11, -12.5]]);
+  if (head === 'turn') s += h.pl([[-32, -8], [-24, -8], [-24, 8], [-16, 8]]) + latch(h, -12);
   if (head === 'th') s += h.pl([[-22, 0], [-26, 0], [-26, -6], [-32, -6], [-32, 6], [-26, 6], [-26, 0]]);
   if (head === 'tm') s += `<path d="M-12,-9 A9,9 0 0 0 -12,9" class="s"/>` + h.ln(-12, -9, -12, 9);
   if (head === 'float') s += h.ln(-22, 0, -27, 0) + h.ci(-32, 0, 5) + `<path d="M-40,9 q3,-3 6,0 t6,0 t6,0" class="s"/>`;
@@ -405,12 +413,11 @@ function act(h, mx, head, col) {
   if (head === 'therm') s += h.rc(-36, -7, 14, 14, 'f') + h.tx(-29, 0, 'θ', 'middle', 'lb b');
   if (head === 'prox') s += h.pl([[-22, 0], [-29, -7], [-36, 0], [-29, 7], [-22, 0]], 'f') + h.rc(-31, -2, 4, 4);
   if (head === 'cnt') s += h.rc(-34, -7, 14, 14, 'f') + h.tx(-27, 0, 'C', 'middle', 'lb b');
-  if (head === 'pushd') s += h.pl([[-18, -8], [-24, -8], [-24, 8], [-18, 8]]) + (col ? h.rc(-30, -6, 6, 12, '').replace('class="s "', `class="s" style="fill:${col}"`) : '') + h.pl([[-15, -4], [-11, 0], [-15, 4]]);
+  if (head === 'pushd') s += h.pl([[-18, -8], [-24, -8], [-24, 8], [-18, 8]]) + latch(h, -12);
   if (head === 'key') s += h.ci(-31, 0, 4) + h.ln(-27, 0, -22, 0) + h.ln(-25, 0, -25, 3);
   if (head === 'foot') s += h.pl([[-22, 0], [-26, 0], [-36, -7], [-36, 7], [-26, 7]]);
   if (head === 'reed') s += h.rc(-38, -6, 16, 12, 'f') + h.tx(-34, 0, 'N', 'middle', 'lb b') + h.tx(-26, 0, 'S', 'middle', 'lb b');
   if (head === 'opt') s += h.pl([[-22, 0], [-29, -7], [-36, 0], [-29, 7], [-22, 0]], 'f') + h.ln(-40, -12, -34, -6) + h.ln(-43, -8, -37, -2);
-  if (head === 'tm2') s += `<path d="M-14,-9 A9,9 0 0 1 -14,9" class="s"/>` + h.ln(-14, -9, -14, 9);
   return s;
 }
 const lblT = (h, dx, a, b) => h.tx(dx + 5, -31, a) + h.tx(dx + 5, 31, b);
@@ -433,14 +440,18 @@ function simpleContact(kind, head, opts = {}) {
     const closed = kind === 'no' ? !!v.op : !v.op;
     const k = contact(h, 0, kind, closed, opts.mark);
     const [a, b] = opts.lab ? opts.lab(p) : (kind === 'no' ? seqNO(p) : seqNC(p));
-    return k.s + act(h, k.mx, head, head === 'push' ? BTNC[p.col] : null) + lblT(h, 0, a, b) + tagT(h, 16, 0, p.tag);
+    return k.s + act(h, k.mx, head, null, k) + lblT(h, 0, a, b) + tagT(h, 16, 0, p.tag);
   };
 }
 
+// terminal inverter: daya, perintah digital (FWD/REV, multi-speed X1–X4, COM) dan analog (+10V, AI1, AI2, GND)
+const VFDT = [['R', -40, -80, 'L1'], ['S', -20, -80, 'L2'], ['T', 0, -80, 'L3'], ['U', -40, 180, 'U'], ['V', -20, 180, 'V'], ['W', 0, 180, 'W'], ['FWD', 80, -60, 'FWD'], ['REV', 80, -40, 'REV'], ['X1', 80, -20, 'X1'], ['X2', 80, 0, 'X2'], ['X3', 80, 20, 'X3'], ['X4', 80, 40, 'X4'], ['COM', 80, 60, 'COM'], ['P10', 80, 80, '+10V'], ['AI', 80, 100, 'AI1'], ['AI2', 80, 120, 'AI2'], ['GND', 80, 140, 'GND']];
+const VFDSRC = ['Keypad (setpoint)', 'Analog AI1 0–10 V', 'Analog AI2 0–10 V', 'AI1 + AI2 (jumlah)'];
+const vfdSrc = p => { const f = String(p.fsrc || ''); return f.startsWith('AI1 +') ? 3 : f.includes('AI2') ? 2 : f.startsWith('Analog') ? 1 : 0; };
 const PBCOL = { k: 'col', l: 'Warna', t: 'sel', o: ['hijau', 'hitam', 'merah', 'kuning', 'biru'] };
 function pbPair(c, v, aKind, aClosed, bKind, bClosed, labs, extra) {
   const h = H(c.rot || 0), A = contact(h, -20, aKind, aClosed, ''), B = contact(h, 20, bKind, bClosed, ''), col = BTNC[c.props.col];
-  return A.s + B.s + h.ln(B.mx - 2, 0, -42, 0, 'dash') + h.pl([[-38, -8], [-44, -8], [-44, 8], [-38, 8]]) + (col ? `<rect x="-50" y="-6" width="6" height="12" class="s" style="fill:${col}"/>` : '')
+  return A.s + B.s + h.ln(B.mx - 2, 0, -42, 0, 'dash') + h.pl([[-38, -8], [-44, -8], [-44, 8], [-38, 8]])
     + h.tx(-16, -31, labs[0]) + h.tx(-16, 31, labs[1]) + h.tx(24, -31, labs[2]) + h.tx(24, 31, labs[3]) + tagT(h, 34, -6, c.props.tag) + (extra || '');
 }
 const DEF = {
@@ -528,7 +539,7 @@ const DEF = {
     terms: () => [{ id: 'a', x: -20, y: -40, l: '13' }, { id: 'b', x: -20, y: 40, l: '14' }, { id: 'x1', x: 20, y: -40, l: 'X1' }, { id: 'x2', x: 20, y: 40, l: 'X2' }],
     links: (c, S) => S.dev(c.id).pr ? [['a', 'b']] : [],
     draw(c, v) { const h = H(c.rot || 0), A = contact(h, -20, 'no', !!v.pr, ''), col = LAMPC[{ hitam: 'putih' }[c.props.col] || c.props.col] || '#2c2';
-      return A.s + h.ln(A.mx - 2, 0, -42, 0, 'dash') + h.pl([[-38, -8], [-44, -8], [-44, 8], [-38, 8]]) + `<rect x="-50" y="-6" width="6" height="12" class="s" style="fill:${BTNC[c.props.col] || '#888'}"/>` + h.ln(20, -40, 20, -11) + h.ln(20, 11, 20, 40)
+      return A.s + h.ln(A.mx - 2, 0, -42, 0, 'dash') + h.pl([[-38, -8], [-44, -8], [-44, 8], [-38, 8]]) + h.ln(20, -40, 20, -11) + h.ln(20, 11, 20, 40)
         + (v.en ? `<circle cx="20" r="17" style="fill:${col};opacity:.35"/>` : '') + `<circle cx="20" r="11" class="s" style="fill:${v.burnt ? '#333' : v.en ? col : '#fff'}"/>` + h.ln(12, -8, 28, 8) + h.ln(28, -8, 12, 8) + h.ln(-6, 0, 9, 0, 'dash')
         + h.tx(-16, -31, '13') + h.tx(-16, 31, '14') + h.tx(24, -31, 'X1') + h.tx(24, 31, 'X2') + tagT(h, 36, -6, c.props.tag); } },
   keysw: { n: 'Saklar kunci (key switch) 0-1', cat: 'Tombol & Saklar', pre: 'S', d: { seq: 1, fn: 'KUNCI' }, terms: p => T2(...seqNO(p)), box: B1, f: [F_TAG, F_FN, F_SEQ], links: (c, S) => S.dev(c.id).on ? [['a', 'b']] : [], draw: (c, v) => simpleContact('no', 'key')(c, { op: v.on }), btn: 'tog' },
@@ -574,21 +585,21 @@ const DEF = {
   },
   /* ---------- INVERTER ---------- */
   vfd: {
-    n: 'Inverter / VFD', cat: 'Inverter & Analog', pre: 'T', d: { model: '0.75', inp: '1~ 220 V', cmd: 'Terminal (FWD/REV)', fsrc: 'Keypad (setpoint)', f: 50, fmax: 50, acc: 3, dec: 3, sp1: 15, sp2: 30, sp3: 45 }, box: { x: -62, y: -82, w: 144, h: 224 },
-    terms: () => [['R', -40, -80, 'L1'], ['S', -20, -80, 'L2'], ['T', 0, -80, 'L3'], ['U', -40, 140, 'U'], ['V', -20, 140, 'V'], ['W', 0, 140, 'W'], ['FWD', 80, -40, 'FWD'], ['REV', 80, -20, 'REV'], ['X1', 80, 0, 'X1'], ['X2', 80, 20, 'X2'], ['COM', 80, 40, 'COM'], ['P10', 80, 60, '+10V'], ['AI', 80, 80, 'AI'], ['GND', 80, 100, 'GND']].map(a => ({ id: a[0], x: a[1], y: a[2], l: a[3] })),
+    n: 'Inverter / VFD', cat: 'Inverter & Analog', pre: 'T', d: { model: '0.75', inp: '1~ 220 V', cmd: 'Terminal (FWD/REV)', fsrc: 'Keypad (setpoint)', f: 50, fmax: 50, fmax2: 50, acc: 3, dec: 3, sp1: 15, sp2: 30, sp3: 45, sp4: 50 }, box: { x: -62, y: -82, w: 144, h: 264 },
+    terms: () => VFDT.map(a => ({ id: a[0], x: a[1], y: a[2], l: a[3] })),
     f: [F_TAG, { k: 'model', l: 'Daya inverter (kW)', t: 'sel', o: Object.keys(VFDI) }, { k: 'inp', l: 'Suplai input', t: 'sel', o: ['1~ 220 V', '3~ 380 V'] },
-      { k: 'cmd', l: 'Sumber perintah jalan', t: 'sel', o: ['Terminal (FWD/REV)', 'Keypad (RUN/STOP)'], live: 1 }, { k: 'fsrc', l: 'Sumber frekuensi', t: 'sel', o: ['Keypad (setpoint)', 'Analog AI 0–10 V'], live: 1 },
-      { k: 'f', l: 'Frekuensi keypad (Hz)', t: 'range', min: 0, max: 60, step: 0.5, live: 1 }, { k: 'fmax', l: 'Frekuensi pada AI 10 V (Hz)', t: 'num', min: 1, max: 60, step: 1, live: 1 },
+      { k: 'cmd', l: 'Sumber perintah jalan', t: 'sel', o: ['Terminal (FWD/REV)', 'Keypad (RUN/STOP)'], live: 1 }, { k: 'fsrc', l: 'Sumber frekuensi', t: 'sel', o: VFDSRC, live: 1 },
+      { k: 'f', l: 'Frekuensi keypad (Hz)', t: 'range', min: 0, max: 60, step: 0.5, live: 1 }, { k: 'fmax', l: 'Frekuensi pada AI1 10 V (Hz)', t: 'num', min: 1, max: 60, step: 1, live: 1 }, { k: 'fmax2', l: 'Frekuensi pada AI2 10 V (Hz)', t: 'num', min: 1, max: 60, step: 1, live: 1 },
       { k: 'acc', l: 'Waktu akselerasi 0–50 Hz (s)', t: 'num', min: 0.1, step: 0.1, live: 1 }, { k: 'dec', l: 'Waktu deselerasi 50–0 Hz (s)', t: 'num', min: 0.1, step: 0.1, live: 1 },
-      { k: 'sp1', l: 'Multi-speed 1: X1 (Hz)', t: 'num', min: 0, max: 60, step: 0.5, live: 1 }, { k: 'sp2', l: 'Multi-speed 2: X2 (Hz)', t: 'num', min: 0, max: 60, step: 0.5, live: 1 }, { k: 'sp3', l: 'Multi-speed 3: X1+X2 (Hz)', t: 'num', min: 0, max: 60, step: 0.5, live: 1 }],
+      ...[1, 2, 3, 4].map(i => ({ k: 'sp' + i, l: `Multi-speed ${i}: X${i} (Hz)`, t: 'num', min: 0, max: 60, step: 0.5, live: 1 }))],
     draw(c, v) {
-      const h = H(c.rot || 0), p = c.props; let s = h.rc(-60, -60, 120, 180, 'f') + h.rc(-50, -30, 52, 52) + h.ln(-50, 22, 2, -30) + h.tx(-36, -16, '~', 'middle', 'tg') + h.tx(-12, 10, '~', 'middle', 'tg') + h.tx(-12, 0, 'f', 'middle', 'lb');
+      const h = H(c.rot || 0), p = c.props; let s = h.rc(-60, -70, 120, 230, 'f') + h.rc(-50, -30, 52, 52) + h.ln(-50, 22, 2, -30) + h.tx(-36, -16, '~', 'middle', 'tg') + h.tx(-12, 10, '~', 'middle', 'tg') + h.tx(-12, 0, 'f', 'middle', 'lb');
       [[-40, 'L1'], [-20, 'L2'], [0, 'L3']].forEach(([x, l]) => s += h.ln(x, -80, x, -60) + h.tx(x, -50, l, 'middle'));
-      [[-40, 'U'], [-20, 'V'], [0, 'W']].forEach(([x, l]) => s += h.ln(x, 120, x, 140) + h.tx(x, 110, l, 'middle'));
-      [[-40, 'FWD'], [-20, 'REV'], [0, 'X1'], [20, 'X2'], [40, 'COM'], [60, '+10V'], [80, 'AI'], [100, 'GND']].forEach(([y, l]) => s += h.ln(60, y, 80, y) + h.tx(56, y, l, 'end'));
-      const an = String(p.fsrc || '').startsWith('Analog');
-      s += `<rect x="-50" y="32" width="62" height="34" rx="3" class="lcd"/>` + h.tx(-19, 41, (v.f || 0).toFixed(1) + ' Hz', 'middle', 'lcdt') + h.tx(-19, 50, v.fault ? 'ERR ' + v.fault : !v.pow ? 'OFF' : v.f > 0.05 ? (v.dir > 0 ? 'FWD' : 'REV') + (v.ms ? ' MS' + v.ms : '') : 'READY', 'middle', 'lcdt') + h.tx(-19, 59, v.ms ? 'X' + (v.ms === 3 ? '1+X2' : v.ms) : an ? 'AI ' + (v.ai != null ? v.ai.toFixed(1) + 'V' : '--') : String(p.cmd || '').startsWith('Keypad') ? 'KEYPAD' : 'TERMINAL', 'middle', 'lcdt');
-      s += h.tx(-50, 84, (p.model || '0.75') + ' kW · ' + (p.inp || '1~ 220 V'), 'start', 'lb') + h.tx(-50, 96, 'Out 3~ ' + (String(p.inp || '').startsWith('3') ? '380' : '220') + ' V', 'start', 'lb');
+      [[-40, 'U'], [-20, 'V'], [0, 'W']].forEach(([x, l]) => s += h.ln(x, 160, x, 180) + h.tx(x, 150, l, 'middle'));
+      VFDT.slice(6).forEach(([id, x, y, l]) => s += h.ln(60, y, 80, y) + h.tx(56, y, l, 'end')); s += h.ln(24, 70, 58, 70, 'dsh');
+      const an = vfdSrc(p) > 0;
+      s += `<rect x="-50" y="32" width="62" height="34" rx="3" class="lcd"/>` + h.tx(-19, 41, (v.f || 0).toFixed(1) + ' Hz', 'middle', 'lcdt') + h.tx(-19, 50, v.fault ? 'ERR ' + v.fault : !v.pow ? 'OFF' : v.f > 0.05 ? (v.dir > 0 ? 'FWD' : 'REV') + (v.ms ? ' MS' + v.ms : '') : 'READY', 'middle', 'lcdt') + h.tx(-19, 59, v.ms ? 'X' + v.ms + ' → ' + (+p['sp' + v.ms] || 0) + ' Hz' : an ? ['', 'AI1 ', 'AI2 ', 'AI1+AI2 '][vfdSrc(p)] + (vfdSrc(p) === 3 ? '' : (vfdSrc(p) === 1 ? v.ai : v.ai2) != null ? (vfdSrc(p) === 1 ? v.ai : v.ai2).toFixed(1) + 'V' : '--') : String(p.cmd || '').startsWith('Keypad') ? 'KEYPAD' : 'TERMINAL', 'middle', 'lcdt');
+      s += h.tx(-50, 84, (p.model || '0.75') + ' kW', 'start', 'lb b') + h.tx(-50, 96, 'In ' + (p.inp || '1~ 220 V'), 'start', 'lb') + h.tx(-50, 108, 'Out 3~ ' + (String(p.inp || '').startsWith('3') ? '380' : '220') + ' V', 'start', 'lb');
       return s + tagT(h, 62, -70, c.props.tag);
     }
   },
@@ -654,7 +665,7 @@ const DEF = {
     n: 'Kontak timer tukar (15-16-18)', cat: 'Timer & Counter', ref: 'timer', box: { x: -36, y: -42, w: 72, h: 84 }, f: [F_TAG],
     terms: () => [{ id: 'nc', x: -20, y: -40, l: '16' }, { id: 'no', x: 20, y: -40, l: '18' }, { id: 'c', x: 0, y: 40, l: '15' }],
     links: (c, S) => S.tout(c.props.tag) ? [['c', 'no']] : [['c', 'nc']],
-    draw(c, v) { const h = H(c.rot || 0); return h.ln(-20, -40, -20, -16) + h.ln(20, -40, 20, -16) + h.ln(0, 40, 0, 16) + h.ln(0, 16, v.op ? 20 : -20, -16, 'bl cl') + h.ln(v.op ? 10 : -10, 0, -22, 0, 'dash') + act(h, -20, S_tmHead(c)) + h.tx(-16, -31, '16') + h.tx(24, -31, '18') + h.tx(4, 31, '15') + tagT(h, 12, 10, c.props.tag); }
+    draw(c, v) { const h = H(c.rot || 0); return h.ln(-20, -40, -20, -16) + h.ln(20, -40, 20, -16) + h.ln(0, 40, 0, 16) + h.ln(0, 16, v.op ? 20 : -20, -16, 'bl cl') + delayA(h, v.op ? 10 : -10, S_tmHead(c)) + h.tx(-16, -31, '16') + h.tx(24, -31, '18') + h.tx(4, 31, '15') + tagT(h, 12, 10, c.props.tag); }
   },
   /* ---------- tambahan: beban & aktuator ---------- */
   horn: {
@@ -849,7 +860,7 @@ function solve(circ, sim, opt) {
   for (const c of comps.filter(c => c.type === 'vfd')) {
     const ins = ['R', 'S', 'T'].map(t => potOf(K(c.id, t))).filter(p => p && p !== 'X' && p !== 'PE'), ph = new Set(ins.filter(isL));
     const three = String(c.props.inp || '').startsWith('3'), dsn = new Set(ins), vin = ph.size >= 2 ? 400 : (ph.size === 1 && dsn.has('N')) ? 230 : 0, cm = uf.f(K(c.id, 'COM'));
-    res.vfd[c.id] = { pow: three ? ph.size === 3 : vin > 0, vin, three, lu: three && ph.size > 0 && ph.size < 3, ov: !three && vin === 400, fwd: uf.f(K(c.id, 'FWD')) === cm, rev: uf.f(K(c.id, 'REV')) === cm, x1: uf.f(K(c.id, 'X1')) === cm, x2: uf.f(K(c.id, 'X2')) === cm, ai: aval(uf.f(K(c.id, 'AI'))) };
+    res.vfd[c.id] = { pow: three ? ph.size === 3 : vin > 0, vin, three, lu: three && ph.size > 0 && ph.size < 3, ov: !three && vin === 400, fwd: uf.f(K(c.id, 'FWD')) === cm, rev: uf.f(K(c.id, 'REV')) === cm, x1: uf.f(K(c.id, 'X1')) === cm, x2: uf.f(K(c.id, 'X2')) === cm, x3: uf.f(K(c.id, 'X3')) === cm, x4: uf.f(K(c.id, 'X4')) === cm, ai: aval(uf.f(K(c.id, 'AI'))), ai2: aval(uf.f(K(c.id, 'AI2'))) };
   }
   res.psu = {}; for (const c of comps.filter(c => c.type === 'psu')) res.psu[c.id] = volt(potOf(K(c.id, 'L')), potOf(K(c.id, 'N')));
   res.mot = {};
@@ -957,9 +968,11 @@ function tick(circ, sim, dt) {
     if (!cmd.pow || d.burnt) { if (d.pow) log(`${tag}: kehilangan suplai`, 'warn'); d.pow = false; d.f = 0; d.kcmd = 0; continue; }
     if (!d.pow) log(`${tag}: suplai ${cmd.vin === 400 ? '3~ 380 V' : '1~ 220 V'} masuk, READY (model ${p.model} kW)`); d.pow = true;
     if (d.fault) { d.f = 0; continue; }
-    const kp = String(p.cmd || '').startsWith('Keypad'), an = String(p.fsrc || '').startsWith('Analog'); d.ai = cmd.ai;
-    const want = kp ? (d.kcmd || 0) : cmd.fwd !== cmd.rev ? (cmd.fwd ? 1 : -1) : 0, ms = (cmd.x1 ? 1 : 0) + (cmd.x2 ? 2 : 0);
-    const tg = ms ? Math.max(0, +p['sp' + ms] || 0) : an ? (cmd.ai != null ? clampN(cmd.ai, 0, 10) / 10 * Math.max(1, +p.fmax || 50) : 0) : Math.max(0, +p.f || 0);
+    const kp = String(p.cmd || '').startsWith('Keypad'), src = vfdSrc(p); d.ai = cmd.ai; d.ai2 = cmd.ai2;
+    // multi-speed X1..X4: tiap terminal memilih kecepatan 1..4; bila beberapa aktif, nomor tertinggi diprioritaskan
+    const want = kp ? (d.kcmd || 0) : cmd.fwd !== cmd.rev ? (cmd.fwd ? 1 : -1) : 0, ms = cmd.x4 ? 4 : cmd.x3 ? 3 : cmd.x2 ? 2 : cmd.x1 ? 1 : 0;
+    const fa1 = cmd.ai != null ? clampN(cmd.ai, 0, 10) / 10 * Math.max(1, +p.fmax || 50) : 0, fa2 = cmd.ai2 != null ? clampN(cmd.ai2, 0, 10) / 10 * Math.max(1, +p.fmax2 || 50) : 0;
+    const tg = ms ? Math.max(0, +p['sp' + ms] || 0) : src === 1 ? fa1 : src === 2 ? fa2 : src === 3 ? Math.min(60, fa1 + fa2) : Math.max(0, +p.f || 0);
     if (ms !== (d.ms || 0)) log(`${tag}: ${ms ? `multi-speed ${ms} aktif (${tg} Hz)` : 'multi-speed nonaktif'}`); d.ms = ms;
     const up = 50 / Math.max(0.1, +p.acc || 3) * dt, dn = 50 / Math.max(0.1, +p.dec || 3) * dt;
     if (want !== (d.want || 0)) log(`${tag}: perintah ${want > 0 ? 'FWD' : want < 0 ? 'REV' : 'STOP'}${kp ? ' (keypad)' : ''}`);
@@ -1054,39 +1067,50 @@ function dolCtl(x, ol, k, n0) { // kontrol start-stop standar, kolom mulai x
 }
 const EXAMPLES = {
   vfd: () => mkCirc('Inverter 0,75 kW: FWD/REV terminal', [
-    ['src1', 100, 60, { tag: 'Sumber 1~' }], ['mcb2', 80, 160, { tag: 'Q1', rat: 'C16' }], ['vfd', 100, 300, { tag: 'T1', model: '0.75', inp: '1~ 220 V', f: 40 }], ['m3', 80, 520, { tag: 'M1', kw: '0.75', Un: '220 V (Δ)', In: 3.5, rpm: 1400, load: 60 }],
-    ['sel', 260, 400, { tag: 'S1', fn: 'FWD' }], ['sel', 340, 400, { tag: 'S2', fn: 'REV' }],
-    ['text', 220, 520, { text: 'S1 = FWD, S2 = REV · frekuensi diatur di properti T1' }], ['text', 220, 140, { text: 'Inverter input 1~ 220 V → output 3~ 220 V: motor dihubung Δ' }]
+    ['src1', 100, 60, { tag: 'Sumber 1~' }], ['mcb2', 80, 160, { tag: 'Q1', rat: 'C16' }], ['vfd', 100, 300, { tag: 'T1', model: '0.75', inp: '1~ 220 V', f: 40 }], ['m3', 80, 560, { tag: 'M1', kw: '0.75', Un: '220 V (Δ)', In: 3.5, rpm: 1400, load: 60 }],
+    ['sel', 260, 420, { tag: 'S1', fn: 'FWD' }], ['sel', 340, 420, { tag: 'S2', fn: 'REV' }],
+    ['text', 240, 560, { text: 'S1 = FWD, S2 = REV · frekuensi diatur di properti T1' }], ['text', 220, 140, { text: 'Inverter input 1~ 220 V → output 3~ 220 V: motor dihubung Δ' }]
   ], [
     ['1.L', '2.1'], ['1.N', '2.3'], ['2.2', '3.R'], ['2.4', '3.S'], ['3.U', '4.U'], ['3.V', '4.V'], ['3.W', '4.W'],
-    ['3.FWD', '5.a', [[260, 260]]], ['3.REV', '6.a', [[340, 280]]], ['3.COM', '5.b', [[220, 340], [220, 460], [260, 460]]], ['5.b', '6.b']
+    ['3.FWD', '5.a', [[260, 240]]], ['3.REV', '6.a', [[340, 260]]], ['3.COM', '5.b', [[220, 360], [220, 480], [260, 480]]], ['5.b', '6.b']
   ]),
-  vfdms: () => mkCirc('Inverter multi-speed (X1/X2)', [
-    ['src1', 100, 60, { tag: 'Sumber 1~' }], ['mcb2', 80, 160, { tag: 'Q1', rat: 'C16' }], ['vfd', 100, 300, { tag: 'T1', model: '0.75', inp: '1~ 220 V', f: 10, sp1: 15, sp2: 30, sp3: 50 }], ['m3', 80, 520, { tag: 'M1', kw: '0.75', Un: '220 V (Δ)', In: 3.5, rpm: 1400, load: 60 }],
-    ['sel', 220, 560, { tag: 'S1', fn: 'RUN' }], ['sel', 300, 560, { tag: 'S2', fn: 'SPEED 1' }], ['sel', 380, 560, { tag: 'S3', fn: 'SPEED 2' }],
-    ['text', 200, 680, { text: 'X1 = 15 Hz, X2 = 30 Hz, X1+X2 = 50 Hz, tanpa X = keypad 10 Hz' }]
+  vfdms: () => mkCirc('Inverter multi-speed 4 kecepatan (X1–X4)', [
+    ['src1', 100, 60, { tag: 'Sumber 1~' }], ['mcb2', 80, 160, { tag: 'Q1', rat: 'C16' }], ['vfd', 100, 300, { tag: 'T1', model: '0.75', inp: '1~ 220 V', f: 10, sp1: 15, sp2: 25, sp3: 35, sp4: 50 }], ['m3', 80, 560, { tag: 'M1', kw: '0.75', Un: '220 V (Δ)', In: 3.5, rpm: 1400, load: 60 }],
+    ['sel', 220, 600, { tag: 'S1', fn: 'RUN' }], ['sel', 300, 600, { tag: 'S2', fn: 'SPEED 1' }], ['sel', 380, 600, { tag: 'S3', fn: 'SPEED 2' }], ['sel', 460, 600, { tag: 'S4', fn: 'SPEED 3' }], ['sel', 540, 600, { tag: 'S5', fn: 'SPEED 4' }],
+    ['text', 200, 720, { text: 'X1 = 15 Hz, X2 = 25 Hz, X3 = 35 Hz, X4 = 50 Hz (nomor tertinggi diprioritaskan), tanpa X = keypad 10 Hz' }]
   ], [
     ['1.L', '2.1'], ['1.N', '2.3'], ['2.2', '3.R'], ['2.4', '3.S'], ['3.U', '4.U'], ['3.V', '4.V'], ['3.W', '4.W'],
-    ['3.FWD', '5.a', [[220, 260]]], ['3.X1', '6.a', [[300, 300]]], ['3.X2', '7.a', [[380, 320]]], ['3.COM', '5.b', [[440, 340], [440, 620], [220, 620]]], ['5.b', '6.b'], ['6.b', '7.b']
+    ['3.FWD', '5.a', [[220, 240]]], ['3.X1', '6.a', [[300, 280]]], ['3.X2', '7.a', [[380, 300]]], ['3.X3', '8.a', [[460, 320]]], ['3.X4', '9.a', [[540, 340]]],
+    ['3.COM', '5.b', [[600, 360], [600, 680], [220, 680]]], ['5.b', '6.b'], ['6.b', '7.b'], ['7.b', '8.b'], ['8.b', '9.b']
   ]),
   vfdpot: () => mkCirc('Inverter + potensiometer (AI 0–10 V)', [
-    ['src1', 100, 60, { tag: 'Sumber 1~' }], ['mcb2', 80, 160, { tag: 'Q1', rat: 'C16' }], ['vfd', 100, 300, { tag: 'T1', model: '0.75', inp: '1~ 220 V', fsrc: 'Analog AI 0–10 V', fmax: 50 }], ['m3', 80, 520, { tag: 'M1', kw: '0.75', Un: '220 V (Δ)', In: 3.5, rpm: 1400, load: 60 }],
-    ['sel', 220, 560, { tag: 'S1', fn: 'FWD' }], ['sel', 280, 560, { tag: 'S2', fn: 'REV' }], ['pot', 440, 540, { tag: 'R1', pos: 60 }],
-    ['text', 200, 680, { text: 'Geser R1 (panel kanan) saat simulasi: 0–10 V → 0–50 Hz' }]
+    ['src1', 100, 60, { tag: 'Sumber 1~' }], ['mcb2', 80, 160, { tag: 'Q1', rat: 'C16' }], ['vfd', 100, 300, { tag: 'T1', model: '0.75', inp: '1~ 220 V', fsrc: 'Analog AI1 0–10 V', fmax: 50 }], ['m3', 80, 560, { tag: 'M1', kw: '0.75', Un: '220 V (Δ)', In: 3.5, rpm: 1400, load: 60 }],
+    ['sel', 220, 600, { tag: 'S1', fn: 'FWD' }], ['sel', 280, 600, { tag: 'S2', fn: 'REV' }], ['pot', 480, 580, { tag: 'R1', pos: 60 }],
+    ['text', 200, 720, { text: 'Geser R1 (panel kanan) saat simulasi: 0–10 V → 0–50 Hz' }]
   ], [
     ['1.L', '2.1'], ['1.N', '2.3'], ['2.2', '3.R'], ['2.4', '3.S'], ['3.U', '4.U'], ['3.V', '4.V'], ['3.W', '4.W'],
-    ['3.FWD', '5.a', [[220, 260]]], ['3.REV', '6.a', [[280, 280]]], ['3.COM', '5.b', [[340, 340], [340, 620], [220, 620]]], ['5.b', '6.b'],
-    ['3.P10', '7.1', [[440, 360]]], ['3.AI', '7.2', [[500, 380], [500, 540]]], ['3.GND', '7.3', [[400, 400], [400, 600], [440, 600]]]
+    ['3.FWD', '5.a', [[220, 240]]], ['3.REV', '6.a', [[280, 260]]], ['3.COM', '5.b', [[340, 360], [340, 660], [220, 660]]], ['5.b', '6.b'],
+    ['3.P10', '7.1', [[480, 380]]], ['3.AI', '7.2', [[540, 400], [540, 580]]], ['3.GND', '7.3', [[420, 440], [420, 640], [480, 640]]]
+  ]),
+  vfdai2: () => mkCirc('Inverter 2 input analog (AI1 kasar + AI2 halus)', [
+    ['src1', 100, 60, { tag: 'Sumber 1~' }], ['mcb2', 80, 160, { tag: 'Q1', rat: 'C16' }], ['vfd', 100, 300, { tag: 'T1', model: '0.75', inp: '1~ 220 V', fsrc: 'AI1 + AI2 (jumlah)', fmax: 40, fmax2: 10 }], ['m3', 80, 560, { tag: 'M1', kw: '0.75', Un: '220 V (Δ)', In: 3.5, rpm: 1400, load: 60 }],
+    ['sel', 220, 600, { tag: 'S1', fn: 'RUN' }], ['pot', 480, 580, { tag: 'R1', pos: 50 }], ['pot', 640, 580, { tag: 'R2', pos: 50 }],
+    ['text', 200, 720, { text: 'R1 → AI1 (0–40 Hz, kasar), R2 → AI2 (0–10 Hz, halus); f = AI1 + AI2. Ubah sumber frekuensi T1 ke AI1 saja / AI2 saja untuk membandingkan.' }]
+  ], [
+    ['1.L', '2.1'], ['1.N', '2.3'], ['2.2', '3.R'], ['2.4', '3.S'], ['3.U', '4.U'], ['3.V', '4.V'], ['3.W', '4.W'],
+    ['3.FWD', '5.a', [[220, 240]]], ['3.COM', '5.b', [[340, 360], [340, 660], [220, 660]]],
+    ['3.P10', '6.1', [[480, 380]]], ['6.1', '7.1', [[480, 520], [640, 520]]], ['3.AI', '6.2', [[540, 400], [540, 580]]], ['3.AI2', '7.2', [[700, 420], [700, 580]]],
+    ['3.GND', '6.3', [[420, 440], [420, 640], [480, 640]]], ['6.3', '7.3', [[480, 660], [640, 660]]]
   ]),
   vfdus: () => mkCirc('Inverter + sensor ultrasonik (AI 0–10 V)', [
-    ['src1', 100, 60, { tag: 'Sumber 1~' }], ['mcb2', 80, 160, { tag: 'Q1', rat: 'C16' }], ['vfd', 100, 300, { tag: 'T1', model: '0.75', inp: '1~ 220 V', fsrc: 'Analog AI 0–10 V', fmax: 50, acc: 2 }], ['m3', 80, 520, { tag: 'M1', kw: '0.75', Un: '220 V (Δ)', In: 3.5, rpm: 1400, load: 60 }],
-    ['sel', 220, 560, { tag: 'S1', fn: 'RUN' }], ['psu', 560, 300, { tag: 'G1' }], ['ph', 560, 220, { ph: 'L1' }], ['ph', 600, 220, { ph: 'N' }], ['asens', 480, 580, { tag: 'B1', kind: 'Ultrasonik (jarak)', val: 200 }],
-    ['text', 360, 680, { text: 'Ubah jarak B1 saat simulasi: 2–400 cm → 0–10 V → 0–50 Hz' }], ['text', 520, 160, { text: 'G1 24 V DC untuk sensor; 0 V = GND T1' }]
+    ['src1', 100, 60, { tag: 'Sumber 1~' }], ['mcb2', 80, 160, { tag: 'Q1', rat: 'C16' }], ['vfd', 100, 300, { tag: 'T1', model: '0.75', inp: '1~ 220 V', fsrc: 'Analog AI1 0–10 V', fmax: 50, acc: 2 }], ['m3', 80, 560, { tag: 'M1', kw: '0.75', Un: '220 V (Δ)', In: 3.5, rpm: 1400, load: 60 }],
+    ['sel', 220, 600, { tag: 'S1', fn: 'RUN' }], ['psu', 560, 300, { tag: 'G1' }], ['ph', 560, 220, { ph: 'L1' }], ['ph', 600, 220, { ph: 'N' }], ['asens', 480, 620, { tag: 'B1', kind: 'Ultrasonik (jarak)', val: 200 }],
+    ['text', 360, 720, { text: 'Ubah jarak B1 saat simulasi: 2–400 cm → 0–10 V → 0–50 Hz' }], ['text', 520, 160, { text: 'G1 24 V DC untuk sensor; 0 V = GND T1' }]
   ], [
     ['1.L', '2.1'], ['1.N', '2.3'], ['2.2', '3.R'], ['2.4', '3.S'], ['3.U', '4.U'], ['3.V', '4.V'], ['3.W', '4.W'],
-    ['3.FWD', '5.a', [[220, 260]]], ['3.COM', '5.b', [[200, 340], [200, 620], [220, 620]]],
-    ['7.p', '6.L'], ['8.p', '6.N', [[600, 250], [580, 250]]], ['6.P', '9.p', [[560, 480], [460, 480]]], ['6.M', '9.m', [[580, 500], [500, 500]]],
-    ['9.o', '3.AI', [[480, 520], [420, 520], [420, 380]]], ['3.GND', '9.m', [[400, 400], [400, 560], [500, 560]]]
+    ['3.FWD', '5.a', [[220, 240]]], ['3.COM', '5.b', [[200, 360], [200, 660], [220, 660]]],
+    ['7.p', '6.L'], ['8.p', '6.N', [[600, 250], [580, 250]]], ['6.P', '9.p', [[560, 520], [460, 520]]], ['6.M', '9.m', [[580, 540], [500, 540]]],
+    ['9.o', '3.AI', [[480, 545], [420, 545], [420, 400]]], ['3.GND', '9.m', [[400, 440], [400, 600], [500, 600]]]
   ]),
   ctr: () => mkCirc('Counter produk konveyor', [
     ['src3', 100, 60], ['mcb3', 80, 160, { tag: 'Q1', rat: 'C16' }], ['k3', 80, 280, { tag: 'K1' }], ['ol', 80, 400, { tag: 'F2', Ir: 3.6 }], ['m3', 80, 520, { tag: 'M1', load: 50 }],
@@ -1223,8 +1247,7 @@ function bulbDraw(c, v) {
   let s = h.ln(0, -40, 0, -15) + h.ln(0, 15, 0, 40);
   if (on) s += `<circle r="${18 + 14 * Math.min(1.4, br)}" style="fill:${gl}${(0.18 + 0.32 * Math.min(1, br)).toFixed(2)})"/>`;
   s += `<circle r="15" class="s" style="fill:${v.burnt ? '#3a3a3a' : on ? gl + (0.55 + 0.45 * Math.min(1, br)).toFixed(2) + ')' : '#fff'}"/>`;
-  s += `<path d="M-7,6 L-7,-1 C-7,-9 7,-9 7,-1 L7,6" class="s" style="fill:none"/>` + `<path d="M-5,-2 q2.5,-4 5,0 t5,0" class="s" style="fill:none;stroke-width:1.4"/>`;
-  if (v.burnt) s += h.ln(-6, -6, 6, 6, 'warnS') + h.ln(6, -6, -6, 6, 'warnS');
+  s += h.ln(-10.6, -10.6, 10.6, 10.6, v.burnt ? 'warnS' : '') + h.ln(10.6, -10.6, -10.6, 10.6, v.burnt ? 'warnS' : ''); // IEC 60617 S00965: lampu
   return s + h.tx(5, -31, 'X1') + h.tx(5, 31, 'X2') + tagT(h, 20, -10, c.props.tag) + h.tx(20, 4, c.props.W + ' W', 'start', 'lb b') + (v.ac ? h.tx(20, 17, v.burnt ? tr('PUTUS') : Math.round(v.ac.V) + ' V · ' + fmtW(v.ac.P), 'start', v.burnt ? 'lb warn' : 'lb') : '');
 }
 function boxPaths(c, v, ins, outs, map, title) {
@@ -1251,19 +1274,22 @@ Object.assign(DEF, {
     draw(c, v) { const h = H(c.rot || 0), on = v.ac && v.ac.P > 1; return h.ln(-20, -40, -20, -8) + h.ln(0, -40, 0, -14) + h.ln(20, -40, 20, -8) + `<path d="M-24,-8 A24,24 0 0 0 24,-8 Z" class="s f"/>` + h.ln(-8, -8, -8, 4) + h.ln(8, -8, 8, 4) + h.ln(-24, -8, 24, -8) + (+c.props.W > 0 ? `<rect x="-10" y="14" width="20" height="12" rx="2" class="s" style="fill:${on ? '#ffd60a' : '#e5e7eb'}"/>` : '') + tagT(h, 30, -10, c.props.tag) + h.tx(30, 4, (+c.props.W > 0 ? (c.props.fn || '') + ' ' + c.props.W + ' W' : tr('kosong')), 'start', 'lb') + (v.ac && v.ac.P > 1 ? h.tx(30, 17, fmtA(v.ac.I) + ' A', 'start', 'lb b') : ''); },
   },
   sw1: { n: 'Saklar tunggal (SPST)', cat: 'Instalasi penerangan', pre: 'S', d: {}, terms: () => T2('L', '1'), box: B1, f: [F_TAG], btn: 'tog', links: (c, S) => S.dev(c.id).on ? [['a', 'b']] : [],
-    draw(c, v) { const h = H(c.rot || 0), k = contact(h, 0, 'no', !!v.on, ''); return k.s + h.ci(0, 16, 2.6, 'dotS') + lblT(h, 0, 'L', '1') + tagT(h, 14, -6, c.props.tag) + h.tx(14, 9, v.on ? 'ON' : 'OFF', 'start', v.on ? 'lb b ok2' : 'lb'); } },
-  sw2: { n: 'Saklar seri / ganda (2 lampu)', cat: 'Instalasi penerangan', pre: 'S', d: {}, btn: 'dual', box: { x: -40, y: -42, w: 100, h: 84 }, f: [F_TAG],
+    draw(c, v) { const h = H(c.rot || 0), k = contact(h, 0, 'no', !!v.on, ''); return k.s + manA(h, k.mx, -28, true) + lblT(h, 0, 'L', '1') + tagT(h, 14, -6, c.props.tag) + h.tx(14, 9, v.on ? 'ON' : 'OFF', 'start', v.on ? 'lb b ok2' : 'lb'); } },
+  sw2: { n: 'Saklar seri / ganda (2 lampu)', cat: 'Instalasi penerangan', pre: 'S', d: {}, btn: 'dual', box: { x: -54, y: -42, w: 134, h: 84 }, f: [F_TAG],
     terms: () => [{ id: 'L', x: 0, y: -40, l: 'L' }, { id: '1', x: -20, y: 40, l: '1' }, { id: '2', x: 20, y: 40, l: '2' }],
     links: (c, S) => { const d = S.dev(c.id), r = []; if (d.on) r.push(['L', '1']); if (d.on2) r.push(['L', '2']); return r; },
-    draw(c, v) { const h = H(c.rot || 0); let s = h.ln(0, -40, 0, -24) + h.ln(-20, -24, 20, -24); for (const [dx, on] of [[-20, v.on], [20, v.on2]]) { s += h.ln(dx, -24, dx, -16) + h.ln(dx, 40, dx, 16) + h.ln(dx, 16, on ? dx : dx - 12, on ? -16 : -12, 'bl' + (on ? ' cl' : '')); } return s + h.tx(4, -31, 'L') + h.tx(-16, 31, '1') + h.tx(24, 31, '2') + tagT(h, 30, -6, c.props.tag) + h.tx(30, 9, (v.on ? '1' : '–') + ' ' + (v.on2 ? '2' : '–'), 'start', 'lb b'); } },
-  sw2w: { n: 'Saklar tukar / hotel (SPDT)', cat: 'Instalasi penerangan', pre: 'S', d: {}, btn: 'tog', box: { x: -40, y: -42, w: 100, h: 84 }, f: [F_TAG],
+    draw(c, v) { const h = H(c.rot || 0); let s = h.ln(0, -40, 0, -24) + h.ln(-20, -24, 20, -24); for (const [dx, on, ax] of [[-20, v.on, -46], [20, v.on2, 46]]) { const ex = on ? dx : dx - 12; s += h.ln(dx, -24, dx, -16) + h.ln(dx, 40, dx, 16) + h.ln(dx, 16, ex, on ? -16 : -12, 'bl' + (on ? ' cl' : '')) + manA(h, (dx + ex) / 2, ax, true); } return s + h.tx(4, -31, 'L') + h.tx(-16, 31, '1') + h.tx(24, 31, '2') + tagT(h, 54, -6, c.props.tag) + h.tx(54, 9, (v.on ? '1' : '–') + ' ' + (v.on2 ? '2' : '–'), 'start', 'lb b'); } },
+  sw2w: { n: 'Saklar tukar / hotel (SPDT)', cat: 'Instalasi penerangan', pre: 'S', d: {}, btn: 'tog', box: { x: -50, y: -42, w: 110, h: 84 }, f: [F_TAG],
     terms: () => [{ id: 'C', x: 0, y: -40, l: 'C' }, { id: '1', x: -20, y: 40, l: '1' }, { id: '2', x: 20, y: 40, l: '2' }],
     links: (c, S) => S.dev(c.id).on ? [['C', '2']] : [['C', '1']],
-    draw(c, v) { const h = H(c.rot || 0); return h.ln(0, -40, 0, -14) + h.ln(-20, 40, -20, 14) + h.ln(20, 40, 20, 14) + h.ln(0, -14, v.on ? 19 : -19, 12, 'bl cl') + h.ci(0, -14, 2.6, 'dotS') + h.tx(4, -31, 'C') + h.tx(-16, 31, '1') + h.tx(24, 31, '2') + tagT(h, 30, -6, c.props.tag) + h.tx(30, 9, tr('posisi') + ' ' + (v.on ? '2' : '1'), 'start', 'lb'); } },
-  swx: { n: 'Saklar silang (intermediate)', cat: 'Instalasi penerangan', pre: 'S', d: {}, btn: 'tog', box: { x: -40, y: -42, w: 104, h: 84 }, f: [F_TAG],
+    draw(c, v) { const h = H(c.rot || 0), ex = v.on ? 19 : -13, ey = v.on ? 12 : 15, x0 = ex * 16 / (ey + 16); return h.ln(0, -40, 0, -16) + h.ln(-20, 40, -20, 16) + h.ln(-20, 16, -12, 16) + h.ln(20, 40, 20, 14) + h.ln(0, -16, ex, ey, 'bl cl') + manA(h, x0, -42, true) + h.tx(4, -31, 'C') + h.tx(-16, 31, '1') + h.tx(24, 31, '2') + tagT(h, 30, -6, c.props.tag) + h.tx(30, 9, tr('posisi') + ' ' + (v.on ? '2' : '1'), 'start', 'lb'); } },
+  swx: { n: 'Saklar silang (intermediate)', cat: 'Instalasi penerangan', pre: 'S', d: {}, btn: 'tog', box: { x: -56, y: -42, w: 136, h: 84 }, f: [F_TAG],
     terms: () => [{ id: 'a1', x: -20, y: -40, l: '1' }, { id: 'a2', x: 20, y: -40, l: '2' }, { id: 'b1', x: -20, y: 40, l: '3' }, { id: 'b2', x: 20, y: 40, l: '4' }],
     links: (c, S) => S.dev(c.id).on ? [['a1', 'b2'], ['a2', 'b1']] : [['a1', 'b1'], ['a2', 'b2']],
-    draw(c, v) { const h = H(c.rot || 0); let s = h.ln(-20, -40, -20, -16) + h.ln(20, -40, 20, -16) + h.ln(-20, 40, -20, 16) + h.ln(20, 40, 20, 16); s += v.on ? h.ln(-20, -16, 20, 16, 'bl cl') + h.ln(20, -16, -20, 16, 'bl cl') : h.ln(-20, -16, -20, 16, 'bl cl') + h.ln(20, -16, 20, 16, 'bl cl'); s += h.rc(-28, -20, 56, 40, 'dsh'); return s + h.tx(-16, -31, '1') + h.tx(24, -31, '2') + h.tx(-16, 31, '3') + h.tx(24, 31, '4') + tagT(h, 32, -6, c.props.tag) + h.tx(32, 9, v.on ? tr('silang') : tr('lurus'), 'start', 'lb'); } },
+    // dua kontak tukar yang terkopel mekanis, kontak tetap disilang (IEC 60617-7, S00230 ×2)
+    draw(c, v) { const h = H(c.rot || 0), x = !!v.on; let s = h.ln(-20, -40, -20, -33) + h.ln(-30, -33, 8, -33) + h.ln(-30, -33, -30, -14) + h.ln(8, -33, 8, -14) + h.ln(20, -40, 20, -25) + h.ln(-8, -25, 30, -25) + h.ln(30, -25, 30, -14) + h.ln(-8, -25, -8, -14) + h.ln(-20, 40, -20, 18) + h.ln(20, 40, 20, 18);
+      const e1 = x ? -9 : -29, e2 = x ? 9 : 29, m2 = (20 + e2) / 2; s += h.ln(-20, 18, e1, -13, 'bl cl') + h.ln(20, 18, e2, -13, 'bl cl') + h.ln(m2 - 2, 2, -46, 2, 'dash') + h.ln(-46, -5, -46, 9) + `<polyline points="-40,2 -36,7 -32,2" class="s"/>`;
+      return s + h.tx(-16, -38, '1') + h.tx(24, -38, '2') + h.tx(-16, 31, '3') + h.tx(24, 31, '4') + tagT(h, 38, -6, c.props.tag) + h.tx(38, 9, v.on ? tr('silang') : tr('lurus'), 'start', 'lb'); } },
   photo: { n: 'Sensor fotosel (photocell)', cat: 'Instalasi penerangan', pre: 'B', d: { Uc: '230' }, btn: 'tog', coil: 1, load: ['L', 'N'], box: { x: -40, y: -42, w: 120, h: 84 }, f: [F_TAG],
     terms: () => [{ id: 'L', x: -20, y: -40, l: 'L' }, { id: 'N', x: 20, y: -40, l: 'N' }, { id: 'Ld', x: -20, y: 40, l: tr('Beban') }],
     links: (c, S) => S.coil(c.props.tag) && S.dev(c.id).on ? [['L', 'Ld']] : [],
@@ -1538,6 +1564,7 @@ const EN = {
   'TERBAKAR': 'BURNT', 'PUTUS': 'BLOWN', 'menghantar': 'conducting', 'BUKA': 'OPEN', 'TUTUP': 'CLOSED', 'hitung': 'count', 'reset': 'reset', 'U = utama, Z = bantu': 'U = main, Z = auxiliary', 'TRIP (bocor)': 'TRIP (leakage)', 'Catatan': 'Note',
   "Gambar instalasi": "Installation drawing", "Instalasi": "Installation", "Gambar instalasi (pemipaan)": "Installation drawing (conduit)", "Pipa otomatis": "Auto conduit", "Gambar instalasi pemipaan dibuat otomatis dari skema pengawatan. Garis miring pada pipa = jumlah penghantar. Seret untuk menggeser, roda mouse untuk zoom.": "The conduit installation drawing is generated from the wiring diagram. Slash marks on a conduit = number of conductors. Drag to pan, mouse wheel to zoom.", "fasa": "phase", "kabel saklar": "switch wire", "netral": "neutral", "Grup tanpa MCB": "Group without MCB", "pipa PVC": "PVC conduit", "ruas pipa": "conduit runs", "penghantar NYA dalam pipa PVC": "NYA conductors in PVC conduit", "Simbol menurut IEC 60617 / PUIL 2011": "Symbols per IEC 60617 / PUIL 2011", "Saran daya PLN": "Suggested supply rating", "Keterangan simbol": "Legend", "Lampu": "Lamp", "Saklar tunggal": "One-way switch", "Saklar seri": "Two-gang switch", "Saklar tukar (hotel)": "Two-way switch", "Saklar silang": "Intermediate switch", "Stopkontak + PE": "Socket outlet + PE", "Fotosel": "Photocell", "T-dos (kotak sambung)": "Junction box (T-box)", "kWh meter": "kWh meter", "Pipa konduit (garis putus = kabel SR)": "Conduit (dashed = service cable)", "Fasa / kabel saklar": "Phase / switch wire", "Netral (N)": "Neutral (N)", "Pentanahan (PE)": "Protective earth (PE)", "3 penghantar: 2 fasa/saklar + N": "3 conductors: 2 phase/switch + N", "Contoh: L + N + PE": "Example: L + N + PE", "Dibuat otomatis dari skema pengawatan: tiap titik beban mendapat T-dos, saklar dicabangkan dari T-dos lampu yang dikendalikannya.": "Generated from the wiring diagram: each load point gets a junction box; switches branch from the box of the lamp they control.", "buah": "pcs", "Isi tiap pipa": "Conductors per conduit", "Ruas": "Run", "Penghantar": "Conductors", "PE stopkontak belum disambung di skema": "Socket PE not wired in the diagram", "Pada gambar, PE tetap dihitung karena wajib menurut PUIL.": "The drawing still includes PE because PUIL requires it.", "terukur": "measured", "tunggal": "one-way", "seri": "two-gang", "tukar": "two-way", "silang": "intermediate", "fotosel": "photocell", "Gambar instalasi pemipaan disusun otomatis dari skema pengawatan. Jumlah garis miring pada pipa = jumlah penghantar di dalam pipa tersebut.": "The conduit installation drawing is built from the wiring diagram. The number of slash marks on a conduit = the number of conductors inside it.", "Contoh membaca: pipa dari T-dos ke saklar tunggal berisi 2 penghantar (fasa masuk dan kabel saklar ke lampu); pipa ke lampu berisi kabel saklar dan netral.": "Example: the conduit from a junction box to a one-way switch holds 2 conductors (incoming phase and switch wire); the conduit to the lamp holds the switch wire and neutral.", "rute otomatis": "auto route", "penghantar": "conductors", "Ruas ini sudah tidak ada di gambar instalasi. Tekan Pipa otomatis untuk memperbarui.": "This run no longer exists in the installation drawing. Press Auto conduit to update.", "Dibuat otomatis dari gambar instalasi (titik percabangan).": "Generated from the installation drawing (branch point).", "Tombol Pipa otomatis membuat jalur konduit dari gambar instalasi (dinding → plafon → T-dos), lengkap dengan arsiran jumlah kabel. Alat Pipa untuk menggambar jalur tambahan secara manual.": "Auto conduit routes conduits from the installation drawing (wall → ceiling → junction box) with conductor slash marks. Use the Conduit tool to draw extra runs manually.", "Jalur pipa dibuat otomatis dari gambar instalasi.": "Conduit runs generated from the installation drawing.",
   'Papan depan (tampak luar)': 'Front fascia board (outside view)', 'Alat': 'Tools',
+  "Inverter multi-speed 4 kecepatan (X1–X4)": "Inverter 4-step multi-speed (X1–X4)", "Inverter 2 input analog (AI1 + AI2)": "Inverter with 2 analog inputs (AI1 + AI2)", "Inverter 2 input analog (AI1 kasar + AI2 halus)": "Inverter with 2 analog inputs (AI1 coarse + AI2 fine)", "Analog AI1 0–10 V": "Analog AI1 0–10 V", "Analog AI2 0–10 V": "Analog AI2 0–10 V", "AI1 + AI2 (jumlah)": "AI1 + AI2 (sum)", "Frekuensi pada AI1 10 V (Hz)": "Frequency at AI1 10 V (Hz)", "Frekuensi pada AI2 10 V (Hz)": "Frequency at AI2 10 V (Hz)", "Multi-speed 3: X3 (Hz)": "Multi-speed 3: X3 (Hz)", "Multi-speed 4: X4 (Hz)": "Multi-speed 4: X4 (Hz)", "X1 = 15 Hz, X2 = 25 Hz, X3 = 35 Hz, X4 = 50 Hz (nomor tertinggi diprioritaskan), tanpa X = keypad 10 Hz": "X1 = 15 Hz, X2 = 25 Hz, X3 = 35 Hz, X4 = 50 Hz (highest number has priority), no X = keypad 10 Hz", "R1 → AI1 (0–40 Hz, kasar), R2 → AI2 (0–10 Hz, halus); f = AI1 + AI2. Ubah sumber frekuensi T1 ke AI1 saja / AI2 saja untuk membandingkan.": "R1 → AI1 (0–40 Hz, coarse), R2 → AI2 (0–10 Hz, fine); f = AI1 + AI2. Set T1 frequency source to AI1 only / AI2 only to compare.",
 };
 const PH = [
   [/waktu tunda tercapai/, 'delay time reached'], [/TRIP — beban lebih \(I = ([\d.]+) A, rating ([\d.]+) A\)/, 'TRIP — overload (I = $1 A, rating $2 A)'], [/PUTUS — beban lebih \(I = ([\d.]+) A, rating ([\d.]+) A\)/, 'BLOWN — overload (I = $1 A, rating $2 A)'], [/TRIP — arus bocor (\d+) mA > 30 mA/, 'TRIP — leakage $1 mA > 30 mA'], [/lampu PUTUS — tegangan (\d+) V melebihi nominal (\d+) V/, 'bulb BURNT — $1 V exceeds rated $2 V'], [/BAHAYA — sekunder CT terbuka saat primer berarus! Hubung singkatkan S1-S2 atau pasang alat ukur\./, 'DANGER — CT secondary open with primary current! Short S1-S2 or connect a meter.'], [/GELAP \(malam\)/, 'DARK (night)'], [/TERANG \(siang\)/, 'LIGHT (day)'], [/saklar (\d) (ON|OFF)/, 'switch $1 $2'], [/posisi (\d)$/, 'position $1'], [/direset \(input reset 2–7\)/, 'reset (reset input 2–7)'], [/flicker mulai \(ON dulu\), periode/, 'flicker started (ON first), period'], [/flicker mulai \(OFF dulu\), periode/, 'flicker started (OFF first), period'],
@@ -1614,7 +1641,7 @@ const HELP = {
   m6: ['Motor 3 fasa 6 terminal (U1 V1 W1 / U2 V2 W2) untuk hubungan bintang (Y) atau segitiga (Δ).', 'Y: U2-V2-W2 disatukan. Δ: U1-W2, V1-U2, W1-V2.', ''],
   m1: ['Motor induksi 1 fasa dengan belitan utama (U1-U2) dan belitan bantu (Z1-Z2) melalui kapasitor.', 'Menukar ujung belitan bantu Z1/Z2 membalik arah putaran.', ''],
   cap: ['Kapasitor motor (kapasitor run/start) untuk menggeser fasa belitan bantu motor 1 fasa.', 'Pasang seri dengan belitan bantu Z1-Z2.', ''],
-  vfd: ['Inverter/VFD: mengatur kecepatan motor induksi dengan mengubah frekuensi. Daya 0,4-7,5 kW, input 1~ 220 V atau 3~ 380 V.', 'R-S(-T) input, U-V-W ke motor. Perintah jalan lewat terminal FWD/REV-COM atau keypad. Frekuensi dari setpoint, multi-speed X1/X2, atau analog AI 0-10 V. Fault: OL, OC, LU, OU.', 'Motor 220 V Δ untuk inverter input 1~ 220 V; motor 380 V Y untuk input 3~ 380 V.'],
+  vfd: ['Inverter/VFD: mengatur kecepatan motor induksi dengan mengubah frekuensi. Daya 0,4-7,5 kW, input 1~ 220 V atau 3~ 380 V.', 'R-S(-T) input, U-V-W ke motor. Perintah jalan lewat terminal FWD/REV-COM atau keypad. Frekuensi dari setpoint keypad, multi-speed X1–X4 (X1–X4 ke COM memilih kecepatan 1–4, nomor tertinggi diprioritaskan), atau analog AI1/AI2 0–10 V (masing-masing dengan frekuensi skala sendiri, bisa juga AI1 + AI2 dijumlah). +10V dan GND untuk potensiometer. Fault: OL, OC, LU, OU.', 'Motor 220 V Δ untuk inverter input 1~ 220 V; motor 380 V Y untuk input 3~ 380 V.'],
   pot: ['Potensiometer sebagai input analog 0-10 V inverter. Terminal 1 ke +10 V, 3 ke GND, wiper 2 ke AI.', 'Geser posisi di panel kanan saat simulasi; kecepatan motor ikut berubah.', ''],
   asens: ['Sensor analog 0-10 V: ultrasonik (jarak), suhu, tekanan, level tangki, aliran. Butuh suplai 24 V DC.', 'Ubah nilai terukur di panel kanan; tegangan output berubah 0-10 V sesuai rentang sensor.', 'Sambungkan output ke AI inverter dan 0 V ke GND.'],
   float: ['Saklar pelampung (level switch). Kontak berubah saat cairan mencapai level tertentu.', 'Klik untuk mensimulasikan level tercapai.', ''],
@@ -1698,7 +1725,7 @@ const HELP_EN = {
   m6: ["6-terminal 3-phase motor for star or delta.", "Star: join U2-V2-W2. Delta: U1-W2, V1-U2, W1-V2."],
   m1: ["1-phase capacitor motor with main (U1-U2) and auxiliary (Z1-Z2) windings.", "Swap Z1/Z2 to reverse."],
   cap: ["Motor run/start capacitor.", "In series with the auxiliary winding."],
-  vfd: ["Inverter / VFD 0.4-7.5 kW, 1~ 220 V or 3~ 380 V input.", "Run via FWD/REV-COM or keypad; frequency from setpoint, multi-speed X1/X2 or AI 0-10 V."],
+  vfd: ["Inverter / VFD 0.4-7.5 kW, 1~ 220 V or 3~ 380 V input.", "Run via FWD/REV-COM or keypad; frequency from keypad setpoint, multi-speed X1–X4 (each selects speed 1–4, highest number wins) or analog AI1/AI2 0–10 V (each with its own scale, or AI1 + AI2 summed)."],
   pot: ["Potentiometer as 0-10 V inverter input.", "1 to +10 V, 3 to GND, wiper 2 to AI."],
   asens: ["0-10 V analog sensor (ultrasonic, temperature, pressure, level, flow), 24 V DC supply.", "Change the measured value in the right panel."],
   float: ["Float (level) switch.", "Click to simulate level reached."],
@@ -1753,7 +1780,7 @@ const HELP_TOP = {
     light: ['Instalasi penerangan', `<p>Tekan tombol <b>Penerangan</b> (ikon lampu) di header untuk masuk ruang kerja instalasi penerangan. Proyeknya tersimpan terpisah dari proyek kendali motor.</p><ol class="hl"><li><b>Skema</b> (pengawatan): gambar rangkaian lengkap dengan kWh meter, MCB, saklar, lampu, stopkontak, dan fotosel, lalu tekan Jalankan untuk menguji.</li><li><b>Gambar instalasi</b>: denah pemipaan dibuat otomatis dari skema dengan simbol IEC 60617 / PUIL: PLN → kWh → PHB → T-dos → lampu, saklar, stopkontak. Tiap titik beban mendapat T-dos (kotak sambung), dan saklar dicabangkan dari T-dos lampu yang dikendalikannya. Jumlah garis miring pada pipa = jumlah penghantar di dalamnya: garis miring biasa = fasa / kabel saklar, dengan bulatan = netral, dengan palang = PE. Panel kanan menampilkan isi tiap pipa dan ukuran kabel NYA.</li><li><b>Bilik</b>: tata letak pemasangan di bilik 1,5 m (lebar) × 1,5 m (dalam) × 2,2 m (tinggi). Di atas bukaan depan ada <b>papan depan</b> (lis atas, tinggi 0,45 m) tempat PHB, kWh meter, lampu teras, dan fotosel dipasang; papan ini digambar tampak dari luar. Dinding kiri, belakang, kanan, dan plafon ditampilkan sebagai bukaan berskala mm. Seret perangkat, tekan <b>Pipa otomatis</b> untuk membuat jalur konduit dari gambar instalasi (lengkap dengan arsiran jumlah kabel) atau gambar sendiri dengan alat <b>Pipa</b>, lihat <b>3D</b>, dan periksa tinggi pemasangan (saklar ±1,40 m, stopkontak ≥0,30 m, kWh/PHB ±1,80 m).</li></ol><p>Untuk teknik pengukuran: lampu pijar bisa diatur dayanya, dan arus/tegangan dihitung dengan analisis rangkaian AC sehingga lampu seri, paralel, dan beban 3 fasa tak seimbang terbaca benar. MCB trip bila beban berlebih.</p>`],
     colors: ['Warna kabel', 'IEC 60445: L1 cokelat, L2 hitam, L3 abu-abu, N biru, PE hijau-kuning. Kontrol DC: +24 V merah, 0 V biru tua. Lainnya: output inverter ungu, +10 V analog oranye, DC penyearah magenta. <b>Merah terang berkedip</b> = hubung singkat. Kabel tebal = bertegangan.'],
     keys: ['Pintasan keyboard', `<table class="ht"><tr><td>V / W / H</td><td>alat Pilih / Kabel / Geser</td></tr><tr><td>R</td><td>putar 90°</td></tr><tr><td>Del</td><td>hapus</td></tr><tr><td>Ctrl+C / V / X / D</td><td>salin / tempel / potong / duplikat</td></tr><tr><td>Ctrl+A</td><td>pilih semua</td></tr><tr><td>Ctrl+Z / Y</td><td>urungkan / ulangi</td></tr><tr><td>Spasi + seret</td><td>geser kanvas</td></tr><tr><td>Roda mouse</td><td>zoom</td></tr><tr><td>F1</td><td>Bantuan</td></tr><tr><td>Esc</td><td>batal</td></tr></table>`],
-    news: ['Apa yang baru', `<p><b>Versi ${'{V}'}</b> (Desember 2026)</p><ul class="hl"><li><b>1.2.1:</b> lembar SLD diganti <b>Gambar instalasi pemipaan</b> (arsiran jumlah dan jenis kabel per pipa, simbol T-dos tiap percabangan), pipa otomatis di bilik, ukuran bilik 1,5 × 1,5 × 2,2 m dengan papan depan untuk PHB, lampu teras, dan fotosel, serta toolbar dipindah ke menu atas agar area kerja lebih luas.</li><li><b>Ruang kerja Instalasi penerangan</b> dengan tiga lembar: gambar instalasi otomatis, skema pengawatan, dan tata letak bilik (tampilan bukaan dan 3D, pipa konduit, cek tinggi pemasangan).</li><li>Komponen penerangan: saklar tunggal, seri, tukar (hotel), silang, fotosel, stopkontak dengan beban, T-dos, kWh meter analog dan digital 1/3 fasa.</li><li>Lampu pijar dengan daya 1–20.000 W, dihitung dengan analisis rangkaian AC sebenarnya (seri, paralel, beban 3 fasa tak seimbang).</li><li>CT .../5 A, amperemeter panel analog, dan power meter digital 3 fasa. MCB trip saat beban lebih, ELCB trip saat arus bocor.</li><li>Cam switch 1-0-2 maju-mundur dan dua keluaran.</li><li>Bantuan lengkap: deskripsi setiap komponen, terminal, dan cara simulasi.</li><li>Input baru: tombol tertahan (detent) NO/NC, tombol tukar, tombol berlampu, saklar kunci, saklar kaki, saklar reed, sensor optik.</li><li>Alat ukur baru: amperemeter, frekuensimeter, detektor urutan fasa. Voltmeter kini membaca output inverter dan DC penyearah.</li><li>Timer multifungsi H3CR-A (11-pin) dan H3CR-A8 (8-pin).</li><li>Warna simulasi lebih terang dan jelas.</li></ul><p>ContactorSim diperbarui berkala berdasarkan masukan pengguna.</p>`],
+    news: ['Apa yang baru', `<p><b>Versi ${'{V}'}</b> (Desember 2026)</p><ul class="hl"><li><b>1.3.1:</b> inverter kini punya multi-speed 4 kecepatan (X1–X4) dan dua input analog AI1 & AI2 (sumber AI1, AI2, atau AI1+AI2); contoh baru “Inverter 2 input analog”.</li><li><b>1.3.0:</b> simbol tombol tekan, kontak timer, dan saklar instalasi diperbarui sesuai IEC 60617: aktuator tekan bentuk E, penahan posisi “v”, simbol parasut untuk tunda ON/OFF, kontak tukar dan saklar silang sebagai dua kontak tukar terkopel, serta lampu lingkaran-silang. Grid 10 px dengan titik lebih jelas. Kabel bisa diseret: tarik ruas kabel untuk menggeser, tarik titik belok untuk membentuk jalur bebas; saat komponen dipindah, kabel ikut melentur. Saat simulasi berjalan, titik merah mengalir di kabel fasa dan titik biru di kabel netral yang dialiri arus.</li><li><b>1.2.1:</b> lembar SLD diganti <b>Gambar instalasi pemipaan</b> (arsiran jumlah dan jenis kabel per pipa, simbol T-dos tiap percabangan), pipa otomatis di bilik, ukuran bilik 1,5 × 1,5 × 2,2 m dengan papan depan untuk PHB, lampu teras, dan fotosel, serta toolbar dipindah ke menu atas agar area kerja lebih luas.</li><li><b>Ruang kerja Instalasi penerangan</b> dengan tiga lembar: gambar instalasi otomatis, skema pengawatan, dan tata letak bilik (tampilan bukaan dan 3D, pipa konduit, cek tinggi pemasangan).</li><li>Komponen penerangan: saklar tunggal, seri, tukar (hotel), silang, fotosel, stopkontak dengan beban, T-dos, kWh meter analog dan digital 1/3 fasa.</li><li>Lampu pijar dengan daya 1–20.000 W, dihitung dengan analisis rangkaian AC sebenarnya (seri, paralel, beban 3 fasa tak seimbang).</li><li>CT .../5 A, amperemeter panel analog, dan power meter digital 3 fasa. MCB trip saat beban lebih, ELCB trip saat arus bocor.</li><li>Cam switch 1-0-2 maju-mundur dan dua keluaran.</li><li>Bantuan lengkap: deskripsi setiap komponen, terminal, dan cara simulasi.</li><li>Input baru: tombol tertahan (detent) NO/NC, tombol tukar, tombol berlampu, saklar kunci, saklar kaki, saklar reed, sensor optik.</li><li>Alat ukur baru: amperemeter, frekuensimeter, detektor urutan fasa. Voltmeter kini membaca output inverter dan DC penyearah.</li><li>Timer multifungsi H3CR-A (11-pin) dan H3CR-A8 (8-pin).</li><li>Warna simulasi lebih terang dan jelas.</li></ul><p>ContactorSim diperbarui berkala berdasarkan masukan pengguna.</p>`],
   },
   en: {
     start: ['Quick start', `<ol class="hl">
@@ -1769,7 +1796,7 @@ const HELP_TOP = {
     light: ['Lighting installation', `<p>Press <b>Lighting</b> (bulb icon) in the header to open the lighting workspace; its project is stored separately.</p><ol class="hl"><li><b>Wiring</b>: draw the full circuit with kWh meter, breakers, switches, lamps, sockets and photocell, then Run.</li><li><b>Installation drawing</b>: a conduit plan generated from the wiring diagram with IEC 60617 symbols: supply → kWh → panel → junction boxes → lamps, switches and sockets. Slash marks on each conduit show the number of conductors: plain = phase / switch wire, with a circle = neutral, with a bar = PE.</li><li><b>Booth</b>: mounting layout in a 1.5 m × 1.5 m × 2.2 m booth shown as unfolded walls and ceiling in mm. Drag devices, press Auto conduit (or draw conduit manually), switch to 3D, and check mounting heights.</li></ol><p>Bulb power is adjustable and currents/voltages come from a real AC circuit solution, so series, parallel and unbalanced 3-phase loads read correctly. Breakers trip on overload.</p>`],
     colors: ['Wire colours', 'IEC 60445: L1 brown, L2 black, L3 grey, N blue, PE green-yellow. DC: +24 V red, 0 V dark blue. Inverter output purple, +10 V analog orange, rectified DC magenta. <b>Bright red</b> = short circuit. Thick wire = live.'],
     keys: ['Keyboard shortcuts', `<table class="ht"><tr><td>V / W / H</td><td>Select / Wire / Pan</td></tr><tr><td>R</td><td>rotate 90°</td></tr><tr><td>Del</td><td>delete</td></tr><tr><td>Ctrl+C / V / X / D</td><td>copy / paste / cut / duplicate</td></tr><tr><td>Ctrl+A</td><td>select all</td></tr><tr><td>Ctrl+Z / Y</td><td>undo / redo</td></tr><tr><td>Space + drag</td><td>pan</td></tr><tr><td>Mouse wheel</td><td>zoom</td></tr><tr><td>F1</td><td>Help</td></tr><tr><td>Esc</td><td>cancel</td></tr></table>`],
-    news: ['What is new', `<p><b>Version ${'{V}'}</b> (December 2026)</p><ul class="hl"><li><b>1.2.1:</b> the SLD sheet is replaced by a <b>conduit installation drawing</b> (conductor count and type marks per conduit, junction box at every branch), automatic conduit routing in the booth, a 1.5 × 1.5 × 2.2 m booth with a front fascia board for the panel, porch lamp and photocell, and the tool bar moved into the top menu for a larger workspace.</li><li><b>Lighting installation workspace</b>: installation drawing, wiring diagram and booth layout (unfolded and 3D views, conduit, mounting height checks).</li><li>Lighting parts: one-way, double, two-way, intermediate switches, photocell, socket with load, junction box, analog and digital kWh meters.</li><li>Incandescent bulbs 1–20,000 W solved with true AC circuit analysis.</li><li>CT .../5 A, analog panel ammeter, digital 3-phase power meter; MCBs trip on overload, RCCBs on leakage.</li><li>1-0-2 cam switches.</li><li>Full help: description, terminals and simulation use for every component.</li><li>New inputs: latching NO/NC, changeover and illuminated push buttons, key switch, foot switch, reed switch, photoelectric sensor.</li><li>New meters: ammeter, frequency meter, phase sequence indicator; the voltmeter now reads inverter output and rectified DC.</li><li>Multifunction timers H3CR-A (11-pin) and H3CR-A8 (8-pin).</li><li>Brighter simulation colours.</li></ul>`],
+    news: ['What is new', `<p><b>Version ${'{V}'}</b> (December 2026)</p><ul class="hl"><li><b>1.3.1:</b> the inverter now has 4-step multi-speed (X1–X4) and two analog inputs AI1 & AI2 (source AI1, AI2 or AI1+AI2); new example “Inverter with 2 analog inputs”.</li><li><b>1.3.0:</b> push-button, timer-contact and installation-switch symbols redrawn to IEC 60617 (E-shaped push actuator, “v” latching, parachute delay symbol, change-over and intermediate switches as coupled change-over contacts, crossed-circle lamp). 10 px grid with clearer dots. Wires are elastic: drag a segment to move it or a bend point to reshape; wires stretch when components move. While running, red dots flow along live phase wires and blue dots along neutral wires.</li><li><b>1.2.1:</b> the SLD sheet is replaced by a <b>conduit installation drawing</b> (conductor count and type marks per conduit, junction box at every branch), automatic conduit routing in the booth, a 1.5 × 1.5 × 2.2 m booth with a front fascia board for the panel, porch lamp and photocell, and the tool bar moved into the top menu for a larger workspace.</li><li><b>Lighting installation workspace</b>: installation drawing, wiring diagram and booth layout (unfolded and 3D views, conduit, mounting height checks).</li><li>Lighting parts: one-way, double, two-way, intermediate switches, photocell, socket with load, junction box, analog and digital kWh meters.</li><li>Incandescent bulbs 1–20,000 W solved with true AC circuit analysis.</li><li>CT .../5 A, analog panel ammeter, digital 3-phase power meter; MCBs trip on overload, RCCBs on leakage.</li><li>1-0-2 cam switches.</li><li>Full help: description, terminals and simulation use for every component.</li><li>New inputs: latching NO/NC, changeover and illuminated push buttons, key switch, foot switch, reed switch, photoelectric sensor.</li><li>New meters: ammeter, frequency meter, phase sequence indicator; the voltmeter now reads inverter output and rectified DC.</li><li>Multifunction timers H3CR-A (11-pin) and H3CR-A8 (8-pin).</li><li>Brighter simulation colours.</li></ul>`],
   },
 };
 
@@ -1784,7 +1811,8 @@ const undoS = [], redoS = [];
 const ptrs = new Map(); let pinch = null;
 
 /* ---------- util ---------- */
-const snapG = v => Math.round(v / 20) * 20, snap10 = v => Math.round(v / 10) * 10;
+const snapG = v => Math.round(v / 10) * 10, snap10 = v => Math.round(v / 10) * 10, snapW = v => Math.round(v / 5) * 5;
+let wdrag = null;
 const snapJ = () => JSON.stringify(CIRC);
 function toast(m) { const t = $('toast'); t.textContent = m; t.style.opacity = 1; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.opacity = 0, 2600); }
 function save() { try { localStorage.setItem(CIRC && CIRC.kind === 'light' ? LSKEY + ':light' : LSKEY, snapJ()); } catch (e) { } }
@@ -1803,6 +1831,7 @@ function applyView() { try { updStat(); } catch (e) { } for (const [S, V] of [[s
 function normalize(o) {
   if (!o || !Array.isArray(o.comps) || !Array.isArray(o.wires)) throw new Error('Format berkas tidak dikenali');
   const comps = o.comps.filter(c => c && DEF[c.type]).map(c => ({ id: String(c.id), type: c.type, x: snapG(+c.x || 0), y: snapG(+c.y || 0), rot: [0, 90, 180, 270].includes(+c.rot) ? +c.rot : 0, props: { ...(DEF[c.type].d || {}), ...(c.props || {}) } }));
+  for (const c of comps) if (c.type === 'vfd' && c.props.fsrc === 'Analog AI 0–10 V') c.props.fsrc = 'Analog AI1 0–10 V';
   const ids = new Set(comps.map(c => c.id));
   const wires = o.wires.filter(w => w && typeof w.a === 'string' && typeof w.b === 'string' && ids.has(w.a.slice(0, w.a.lastIndexOf(':'))) && ids.has(w.b.slice(0, w.b.lastIndexOf(':')))).map((w, i) => ({ id: String(w.id || 'w' + i), a: w.a, b: w.b, pts: Array.isArray(w.pts) ? w.pts.map(p => [+p[0] || 0, +p[1] || 0]) : [] }));
   return { name: String(o.name || 'Proyek').slice(0, 80), kind: o.kind === 'light' ? 'light' : 'motor', comps, wires, layout: normLayout(o.layout), booth: normBooth(o.booth) };
@@ -1869,18 +1898,45 @@ function visOf(c, r) {
   if (c.type === 'asens') { const a = (r.asens || {})[c.id] || {}; v.pow = a.pow; v.V = a.v; }
   if (c.type === 'ol') v.stop = !!d.stop;
   if (c.type === 'olnc' || c.type === 'olno') { const o = CIRC.comps.find(o => o.type === 'ol' && o.props.tag === t); if (c.type === 'olnc' && o && SIM.dev[o.id] && SIM.dev[o.id].stop) v.op = true; }
-  if (c.type === 'vfd') { v.f = d.f; v.dir = d.dir; v.pow = d.pow; v.fault = d.fault; v.ai = d.ai; }
+  if (c.type === 'vfd') { v.f = d.f; v.dir = d.dir; v.pow = d.pow; v.fault = d.fault; v.ai = d.ai; v.ai2 = d.ai2; v.ms = d.ms; }
   return v;
+}
+// aliran arus untuk animasi: kabel yang berada di lintasan tertutup sumber → beban (cabang buntu dipangkas)
+function flowMap(r) {
+  const res = new Map(); if (!r || !r.uf || !SIM) return res;
+  const uf = r.uf, act = new Set(), src = new Set(), adj = new Map(), E = [];
+  const addE = (a, b, w) => { if (a === b) return; const i = E.length; E.push({ a, b, w, on: true }); for (const k of [a, b]) { let l = adj.get(k); if (!l) adj.set(k, l = []); l.push(i); } };
+  for (const w of CIRC.wires) addE(w.a, w.b, w);
+  for (const c of CIRC.comps) { const D = DEF[c.type]; if (!D) continue; const ts = D.terms(c.props).map(t => c.id + ':' + t.id).filter(k => !/:PE$/.test(k)), g = {};
+    for (const k of ts) { const q = uf.f(k); (g[q] = g[q] || []).push(k); } for (const q in g) for (let i = 1; i < g[q].length; i++) addE(g[q][0], g[q][i], null);
+    const d = SIM.dev[c.id] || {}, ac = (r.ac || {})[c.id], m = (r.mot || {})[c.id];
+    if (c.type === 'src1' || c.type === 'src3' || c.type === 'ph') { ts.forEach(k => { act.add(k); src.add(k); }); continue; }
+    const K2 = t => c.id + ':' + t, on = l => l.forEach(t => act.add(K2(t)));
+    if (c.type === 'psu' && d.pow) { on(['L', 'N', 'P', 'M']); src.add(K2('P')); src.add(K2('M')); }
+    else if (c.type === 'vfd') { if (d.pow) on(['R', 'S', 'T']); if (d.pow && d.f > 0.05) on(['U', 'V', 'W']); }
+    else if (m) { if (['run', 'Y', 'D', 'brake', 'sp', 'over'].includes(m.mode)) ts.forEach(k => act.add(k)); }
+    else if ((c.type === 'bulb' || c.type === 'sock') ? ac && (ac.P || 0) > 0.5 : D.load && (r.loadV[c.id] || 0) > (+c.props.Uc || 230) * 0.3) on(D.load || ts.map(k => k.split(':')[1])); }
+  const deg = new Map(); for (const [k, l] of adj) deg.set(k, l.length);
+  const q = [...adj.keys()].filter(k => deg.get(k) === 1 && !act.has(k));
+  while (q.length) { const k = q.pop(); if (deg.get(k) !== 1) continue; for (const i of adj.get(k)) { const e = E[i]; if (!e.on) continue; e.on = false; deg.set(k, 0); const o = e.a === k ? e.b : e.a; deg.set(o, deg.get(o) - 1); if (deg.get(o) === 1 && !act.has(o)) q.push(o); break; } }
+  { const seen = new Map(); let cid = 0; for (const k of adj.keys()) { if (seen.has(k)) continue; const st = [k], mem = []; seen.set(k, cid); let na = 0; while (st.length) { const x = st.pop(); mem.push(x); if (act.has(x)) na++; for (const i of adj.get(x)) { const e = E[i]; if (!e.on) continue; const o = e.a === x ? e.b : e.a; if (!seen.has(o)) { seen.set(o, cid); st.push(o); } } } if (na < 2) for (const x of mem) for (const i of adj.get(x)) E[i].on = false; cid++; } }
+  const dist = new Map(), bq = [...src].filter(k => adj.has(k)); bq.forEach(k => dist.set(k, 0));
+  for (let h = 0; h < bq.length; h++) { const k = bq[h]; for (const i of adj.get(k) || []) { const e = E[i]; if (!e.on) continue; const o = e.a === k ? e.b : e.a; if (!dist.has(o)) { dist.set(o, dist.get(k) + 1); bq.push(o); } } }
+  for (const e of E) { if (!e.on || !e.w) continue; const p = r.potOf(e.a); if (p === 'X' || p === 'PE') continue; const neg = p === 'N' || p === '0V' || p === 'R-', da = dist.has(e.a) ? dist.get(e.a) : 1e9, db = dist.has(e.b) ? dist.get(e.b) : 1e9;
+    res.set(e.w.id, { cls: neg ? 'n' : 'p', rev: neg ? da < db : da > db }); }
+  return res;
 }
 function render() {
   if (!CIRC) return;
-  const r = SIM && SIM.last, out = [], cnt = {};
+  const r = SIM && SIM.last, out = [], cnt = {}, F = r && mode === 'run' ? flowMap(r) : null, fd = `animation-delay:-${((performance.now() % 600) / 1000).toFixed(3)}s`, fl = [];
   for (const w of CIRC.wires) {
     cnt[w.a] = (cnt[w.a] || 0) + 1; cnt[w.b] = (cnt[w.b] || 0) + 1;
     const p = wirePts(w); if (!p) continue;
-    const col = r ? potColor(r.potOf(w.a)) : null, s = ptsStr(p);
-    out.push(`<g data-w="${w.id}" class="wire${(sel && sel.k === 'w' && sel.id === w.id) || (msel.size > 1 && wInSel(w)) ? ' sel' : ''}${col ? ' live' : ''}${col === '#ff1f1f' ? ' short' : ''}"><polyline class="wh" points="${s}"${col ? ` style="stroke:${col}"` : ''}/><polyline class="wl" points="${s}"${col ? ` style="stroke:${col}"` : ''}/></g>`);
+    const col = r ? potColor(r.potOf(w.a)) : null, s = ptsStr(p), isSel = (sel && sel.k === 'w' && sel.id === w.id) || (msel.size > 1 && wInSel(w));
+    out.push(`<g data-w="${w.id}" class="wire${isSel ? ' sel' : ''}${col ? ' live' : ''}${col === '#ff1f1f' ? ' short' : ''}"><polyline class="wh" points="${s}"${col ? ` style="stroke:${col}"` : ''}/><polyline class="wl" points="${s}"${col ? ` style="stroke:${col}"` : ''}/>${isSel && mode === 'edit' ? p.slice(1, -1).map(q => `<rect class="wv" x="${q[0] - 3.5}" y="${q[1] - 3.5}" width="7" height="7"/>`).join('') + p.slice(0, -1).map((q, i) => `<circle class="wm" cx="${(q[0] + p[i + 1][0]) / 2}" cy="${(q[1] + p[i + 1][1]) / 2}" r="3"/>`).join('') : ''}</g>`);
+    const f = F && F.get(w.id); if (f) { const sp = ptsStr(f.rev ? [...p].reverse() : p); fl.push(`<polyline class="flw h" points="${sp}" style="${fd}"/><polyline class="flw ${f.cls}" points="${sp}" style="${fd}"/>`); }
   }
+  out.push(...fl);
   for (const k in cnt) if (cnt[k] >= 2) { const p = termWorld(k); if (p) out.push(`<circle class="jd" cx="${p[0]}" cy="${p[1]}" r="3.2"/>`); }
   for (const c of CIRC.comps) {
     const D = DEF[c.type], b = boxOf(c), ia = D.btn || D.prot || D.brk || D.ol || ['vfd', 'tcoil', 'h3cr', 'h3cr8', 'ccoil', 'pot', 'asens'].includes(c.type) || MOT.has(c.type);
@@ -2039,10 +2095,10 @@ svg.addEventListener('pointerdown', e => {
     if (e.shiftKey || e.ctrlKey || e.metaKey) { if (sel && sel.k === 'c' && !msel.size) msel.add(sel.id); if (msel.has(c.id)) msel.delete(c.id); else msel.add(c.id); syncSel(); if (!msel.size) sel = null; renderProps(); render(); return; }
     if (!(msel.size > 1 && msel.has(c.id))) selectOnly(c.id);
     const ids = selIds(), cs = CIRC.comps.filter(o => ids.includes(o.id)), set = new Set(ids);
-    drag = { wx, wy, cs: cs.map(o => ({ o, x: o.x, y: o.y })), ws: CIRC.wires.filter(w => set.has(cid(w.a)) && set.has(cid(w.b))).map(w => ({ w, pts: (w.pts || []).map(p => [...p]) })), before: snapJ(), moved: false };
+    drag = { wx, wy, cs: cs.map(o => ({ o, x: o.x, y: o.y })), ws: CIRC.wires.filter(w => set.has(cid(w.a)) && set.has(cid(w.b))).map(w => ({ w, pts: (w.pts || []).map(p => [...p]) })), rb: CIRC.wires.filter(w => (w.pts || []).length && set.has(cid(w.a)) !== set.has(cid(w.b))).map(w => ({ w, pts: w.pts.map(p => [...p]), A: set.has(cid(w.a)), t0: termWorld(set.has(cid(w.a)) ? w.a : w.b) })), before: snapJ(), moved: false };
     renderProps(); render(); return;
   }
-  if (wEl && !e.shiftKey) { msel.clear(); sel = { k: 'w', id: wEl.dataset.w }; renderProps(); render(); return; }
+  if (wEl && !e.shiftKey) { msel.clear(); sel = { k: 'w', id: wEl.dataset.w }; const w = CIRC.wires.find(x => x.id === sel.id), P = w && wirePts(w); if (P) wdrag = { w, P0: P.map(q => [...q]), hit: wireHit(P, wx, wy), wx, wy, before: snapJ(), moved: false }; renderProps(); render(); return; }
   if (e.pointerType === 'touch') { if (sel || msel.size) { selectOnly(null); renderProps(); render(); } return startPan(); }
   band = { x0: wx, y0: wy, x1: wx, y1: wy, add: e.shiftKey, base: new Set(e.shiftKey ? selIds() : []) };
 });
@@ -2058,16 +2114,33 @@ svg.addEventListener('pointermove', e => {
     if (X1 - X0 > 3 || Y1 - Y0 > 3) for (const c of CIRC.comps) { const B = compBBox(c); if (B[0] < X1 && B[2] > X0 && B[1] < Y1 && B[3] > Y0) msel.add(c.id); }
     sel = null; syncSel(); render(); return;
   }
+  if (wdrag) { moveWire(wx, wy); return; }
   if (drag) {
     const dx = snapG(wx - drag.wx), dy = snapG(wy - drag.wy);
-    if (dx !== (drag.dx || 0) || dy !== (drag.dy || 0)) { drag.dx = dx; drag.dy = dy; for (const s of drag.cs) { s.o.x = s.x + dx; s.o.y = s.y + dy; } for (const s of drag.ws) s.w.pts = s.pts.map(([x, y]) => [x + dx, y + dy]); drag.moved = true; render(); }
+    if (dx !== (drag.dx || 0) || dy !== (drag.dy || 0)) { drag.dx = dx; drag.dy = dy; for (const s of drag.cs) { s.o.x = s.x + dx; s.o.y = s.y + dy; } for (const s of drag.ws) s.w.pts = s.pts.map(([x, y]) => [x + dx, y + dy]);
+      for (const s of drag.rb) { const p = s.pts.map(q => [...q]), i = s.A ? 0 : p.length - 1, t = s.t0; if (t) { if (p[i][1] === t[1]) p[i][1] = t[1] + dy; else if (p[i][0] === t[0]) p[i][0] = t[0] + dx; } s.w.pts = p; }
+      drag.moved = true; render(); }
     return;
   }
   if (draft) { draft.cur = [snap10(wx), snap10(wy)]; render(); }
 });
+// kabel elastis: seret ruas (tegak lurus terhadap ruas) atau titik belok (bebas); ujung terminal tetap
+function wireHit(P, x, y) { const tol = 9 / view.k; for (let i = 1; i < P.length - 1; i++) if (Math.hypot(P[i][0] - x, P[i][1] - y) < tol) return { v: i }; let best = 0, bd = 1e9; for (let i = 0; i < P.length - 1; i++) { const [ax, ay] = P[i], [bx, by] = P[i + 1], L2 = (bx - ax) ** 2 + (by - ay) ** 2 || 1, t = Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / L2)), d = Math.hypot(ax + t * (bx - ax) - x, ay + t * (by - ay) - y); if (d < bd) { bd = d; best = i; } } return { s: best }; }
+function simpW(P) { let p = P.filter((q, i) => !i || q[0] !== P[i - 1][0] || q[1] !== P[i - 1][1]); for (let i = 1; i < p.length - 1;) { const [a, b, c] = [p[i - 1], p[i], p[i + 1]]; if ((a[0] === b[0] && b[0] === c[0]) || (a[1] === b[1] && b[1] === c[1])) p.splice(i, 1); else i++; } return p; }
+function moveWire(wx, wy) {
+  const W = wdrag, dx = snapW(wx - W.wx), dy = snapW(wy - W.wy); if (dx === W.dx && dy === W.dy) return; W.dx = dx; W.dy = dy;
+  const P = W.P0.map(q => [...q]), h = W.hit;
+  if (h.v != null) P[h.v] = [snapW(P[h.v][0] + dx), snapW(P[h.v][1] + dy)];
+  else { let i = h.s; const a = P[i], b = P[i + 1], hz = a[1] === b[1], vt = a[0] === b[0], mx = hz ? 0 : dx, my = vt ? 0 : dy;
+    if (i === P.length - 2) P.splice(P.length - 1, 0, [...P[P.length - 1]]);
+    if (i === 0) { P.splice(1, 0, [...P[0]]); i = 1; }
+    P[i] = [P[i][0] + mx, P[i][1] + my]; P[i + 1] = [P[i + 1][0] + mx, P[i + 1][1] + my]; }
+  W.w.pts = simpW(P).slice(1, -1); W.moved = true; svg.style.cursor = 'move'; render();
+}
 function endPtr(e) {
   ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null;
   if (drag) { if (drag.moved) commit(drag.before); drag = null; renderProps(); }
+  if (wdrag) { if (wdrag.moved) commit(wdrag.before); wdrag = null; render(); }
   if (band) { const small = Math.abs(band.x1 - band.x0) < 4 && Math.abs(band.y1 - band.y0) < 4; band = null; if (small && !msel.size) { sel = null; } syncSel(); renderProps(); render(); }
   if (pan) { pan = null; svg.style.cursor = tool === 'pan' ? 'grab' : ''; }
   if (press) { for (const id of press) { const d = SIM && SIM.dev[id]; if (d) d.pr = false; } press = null; }
@@ -2148,7 +2221,7 @@ function renderStatus() {
   for (const c of CIRC.comps) {
     const d = SIM.dev[c.id] || {}, t = esc(c.props.tag || '');
     if (MOT.has(c.type)) { const m = r.mot[c.id] || {}; h += `<div class="m"><b>${t} · motor ${esc(c.props.kw)} kW</b><div class="k"><span>${T('Putaran')}</span><span>${Math.round(Math.abs(d.n || 0))} rpm ${d.n > 1 ? T('maju') : d.n < -1 ? T('mundur') : ''}</span></div><div class="k"><span>${T('Arus')}</span><span>${(d.I || 0).toFixed(1)} A (In ${esc(c.props.In)} A)</span></div><div class="k"><span>${T('Status')}</span><span>${T({ run: 'jalan', brake: 'rem DC ±' + Math.round(m.dc || 0) + ' V', noaux: 'belitan bantu mati', over: 'tegangan lebih', D: 'jalan Δ', Y: 'start Y', sp: 'hilang fasa', err: 'suplai salah', open: 'belitan terbuka', off: 'berhenti' }[m.mode] || '-')}</span></div></div>`; }
-    if (c.type === 'vfd') h += `<div class="m"><b>${t} · inverter ${esc(c.props.model)} kW</b><div class="k"><span>${T('Frekuensi')}</span><span>${(d.f || 0).toFixed(1)} → ${(d.tg || 0).toFixed(1)} Hz</span></div><div class="k"><span>${T('Sumber')}</span><span>${d.ms ? 'X' + (d.ms === 3 ? '1+X2' : d.ms) : String(c.props.fsrc || '').startsWith('Analog') ? 'AI ' + (d.ai != null ? d.ai.toFixed(2) + ' V' : T('tidak tersambung')) : 'keypad'}</span></div><div class="k"><span>${T('Arus output')}</span><span>${(d.Io || 0).toFixed(2)} / ${d.Ir || '-'} A</span></div><div class="k"><span>${T('Status')}</span><span>${d.fault ? 'FAULT ' + esc(d.fault) : !d.pow ? T('tanpa suplai') : d.f > 0.05 ? (d.dir > 0 ? 'FWD' : 'REV') : 'READY'}</span></div></div>`;
+    if (c.type === 'vfd') h += `<div class="m"><b>${t} · inverter ${esc(c.props.model)} kW</b><div class="k"><span>${T('Frekuensi')}</span><span>${(d.f || 0).toFixed(1)} → ${(d.tg || 0).toFixed(1)} Hz</span></div><div class="k"><span>${T('Sumber')}</span><span>${d.ms ? 'X' + d.ms + ' (multi-speed ' + d.ms + ')' : vfdSrc(c.props) ? [1, 2].filter(i => vfdSrc(c.props) & i).map(i => { const a = i === 1 ? d.ai : d.ai2; return 'AI' + i + ' ' + (a != null ? a.toFixed(2) + ' V' : T('tidak tersambung')); }).join(' + ') : 'keypad'}</span></div><div class="k"><span>${T('Arus output')}</span><span>${(d.Io || 0).toFixed(2)} / ${d.Ir || '-'} A</span></div><div class="k"><span>${T('Status')}</span><span>${d.fault ? 'FAULT ' + esc(d.fault) : !d.pow ? T('tanpa suplai') : d.f > 0.05 ? (d.dir > 0 ? 'FWD' : 'REV') : 'READY'}</span></div></div>`;
     if (c.type === 'ccoil') { const n = (SIM.cnt || {})[c.props.tag] || 0; h += `<div class="m"><b>${t} · counter</b><div class="k"><span>${T('Hitungan')}</span><span>${n} / ${esc(c.props.nset)}</span></div><div class="bar"><i style="width:${Math.min(100, n / Math.max(1, +c.props.nset) * 100)}%;background:var(--ok)"></i></div></div>`; }
     if (c.type === 'asens') { const a = (r.asens || {})[c.id] || {}; h += `<div class="m"><b>${t} · ${esc(T(c.props.kind))}</b><div class="k"><span>${T('Nilai')}</span><span>${esc(c.props.val)} ${esc((AKIND[c.props.kind] || {}).u || '')}</span></div><div class="k"><span>${T('Output')}</span><span>${a.pow ? a.v.toFixed(2) + ' V' : T('tanpa suplai 24 V')}</span></div></div>`; }
     if (DEF[c.type].ol) h += `<div class="m"><b>${t} · ${c.type === 'ol' ? 'TOR' : 'MPCB'}</b><div class="k"><span>${T('Arus / Ir')}</span><span>${(d.I || 0).toFixed(1)} / ${esc(c.props.Ir)} A</span></div><div class="k"><span>${T('Panas bimetal')}</span><span>${Math.round((d.h || 0) * 100)}%${d.trip ? ' · TRIP' : ''}</span></div><div class="bar"><i style="width:${Math.min(100, (d.h || 0) * 100)}%"></i></div></div>`;
@@ -2363,7 +2436,7 @@ function drawDev(d, v) {
     case 'fuse': return body(w, h, 'wh') + strips(w, h, 12) + scr([0], -33.5, ['1']) + scr([0], 33.5, ['2']) + `<rect x="-7.5" y="-26" width="15" height="40" rx="2" class="lid"/><circle cx="0" cy="-14" r="2.5" class="${v.blown ? 'ledR' : 'ledOff'}"/>` + sm(0, -2, col(d, 'rat', ''), 'middle', 'dn wt') + sm(0, 4, '10×38', 'middle', 'dn wt') + plate(t, 15, 17);
     case 'ol': return [-15, -3, 9].map(x => `<rect x="${x - 1.8}" y="-45" width="3.6" height="12" class="cu"/>`).join('') + body(w, h, 'dk') + `<rect x="-22.5" y="22" width="45" height="13" class="strip"/>` + scr([-15, -3, 9], 28.5, ['2', '4', '6']) + scr([18], 28.5, null, 2.2) + `<circle cx="-9" cy="-17" r="7.5" class="blue"/>` + [...Array(5)].map((_, i) => `<line x1="-9" y1="-24.5" x2="-9" y2="-23" transform="rotate(${-60 + i * 30} -9 -17)" class="tickW"/>`).join('') + sm(-9, -15.3, col(d, 'Ir', '') + 'A', 'middle', 'dn wt') + `<g data-olb="test" class="olb"><rect x="3" y="-28" width="13" height="6" rx="1" class="tst"/>` + sm(9.5, -23.8, 'TEST', 'middle', 'dn wt') + `</g><g data-olb="reset" class="olb"><circle cx="7.5" cy="-14" r="4.2" class="rst"/>` + sm(7.5, -12.6, 'R', 'middle', 'dn wt') + `</g><g data-olb="stop" class="olb"><circle cx="17.5" cy="-14" r="3.8" class="${v.stop ? 'tstOn' : 'tst'}"/>` + sm(17.5, -12.8, 'S', 'middle', 'dn wt') + `</g>` + sm(-20, 1.5, String(col(d, 'rmode', 'M')).startsWith('Otomatis') ? 'A' : 'H', 'start', 'dn wt b') + `<rect x="2" y="-6" width="18" height="5" class="${v.trip ? 'flO' : 'flOff'}"/>` + sm(-20, -30, '95 96 97 98', 'start', 'dn wt') + plate(v.trip ? 'TRIP' : t, 6, 32);
     case 'psu': return body(w, h, 'psuB') + strips(w, h, 13) + scr([-18, -6, 6], -38.5, ['L', 'N', '⏚'], 2.7) + scr([-18, -6, 6, 18], 38.5, ['+', '+', '−', '−'], 2.7) + [...Array(6)].map((_, i) => `<line x1="-20" x2="20" y1="${-20 + i * 3}" y2="${-20 + i * 3}" class="vent"/>`).join('') + `<circle cx="16" cy="0" r="2.2" class="${v.pow ? 'ledG' : 'ledOff'}"/>` + sm(16, 6, 'DC OK') + `<circle cx="-15" cy="1" r="3" class="dial"/>` + sm(-15, 8, 'V.ADJ') + sm(0, 15, '24 V ⎓ 2.5 A', 'middle', 'dn b') + plate(v.burnt ? 'RUSAK' : t, 19, 30);
-    case 'vfd': return body(w, h, 'vf') + [...Array(7)].map((_, i) => `<line x1="-40" x2="40" y1="${-78 + i * 2.5}" y2="${-78 + i * 2.5}" class="vent"/>`).join('') + `<rect x="-36" y="-60" width="72" height="26" rx="2" class="lcdB"/><text x="0" y="-45" class="lcdF" text-anchor="middle">${(v.f || 0).toFixed(1)} Hz</text><text x="0" y="-37.5" class="lcdS" text-anchor="middle">${v.fault ? 'ERR ' + esc(v.fault) : !v.pow ? (SIM ? 'NO POWER' : 'STOP') : v.f > 0.05 ? (v.dir > 0 ? 'RUN FWD' : 'RUN REV') : 'READY'}</text>` + `<circle cx="-30" cy="-28" r="1.6" class="${v.f > 0.05 && v.dir > 0 ? 'ledG' : 'ledOff'}"/>` + sm(-26, -27, 'FWD', 'start', 'dn wt') + `<circle cx="8" cy="-28" r="1.6" class="${v.f > 0.05 && v.dir < 0 ? 'ledG' : 'ledOff'}"/>` + sm(12, -27, 'REV', 'start', 'dn wt') + `<circle cx="-22" cy="-14" r="6" class="kg"/>` + sm(-22, -12.5, 'RUN', 'middle', 'dn wt') + `<circle cx="22" cy="-14" r="6" class="kr"/>` + sm(22, -12.5, 'STOP', 'middle', 'dn wt') + `<circle cx="0" cy="-20" r="4" class="kk"/><circle cx="0" cy="-8" r="4" class="kk"/>` + sm(0, -18.6, '▲', 'middle', 'dn wt') + sm(0, -6.6, '▼', 'middle', 'dn wt') + sm(0, 8, 'INVERTER ' + col(d, 'kw', '') + ' kW', 'middle', 'dn wt') + `<rect x="-50" y="58" width="100" height="27" class="vfT"/>` + scr([-40, -26, -12, 12, 26, 40], 74, ['R/L1', 'S/L2', 'T/L3', 'U', 'V', 'W']) + sm(0, 54, 'FWD REV COM +10V AI GND', 'middle', 'dn wt') + (String(col(d, 'fsrc', '')).startsWith('Analog') ? sm(28, -45, 'AI', 'middle', 'dn wt b') + sm(28, -39, v.ai != null ? v.ai.toFixed(1) + 'V' : '--', 'middle', 'dn wt') : '') + plate(t, 30, 36);
+    case 'vfd': return body(w, h, 'vf') + [...Array(7)].map((_, i) => `<line x1="-40" x2="40" y1="${-78 + i * 2.5}" y2="${-78 + i * 2.5}" class="vent"/>`).join('') + `<rect x="-36" y="-60" width="72" height="26" rx="2" class="lcdB"/><text x="0" y="-45" class="lcdF" text-anchor="middle">${(v.f || 0).toFixed(1)} Hz</text><text x="0" y="-37.5" class="lcdS" text-anchor="middle">${v.fault ? 'ERR ' + esc(v.fault) : !v.pow ? (SIM ? 'NO POWER' : 'STOP') : v.f > 0.05 ? (v.dir > 0 ? 'RUN FWD' : 'RUN REV') : 'READY'}</text>` + `<circle cx="-30" cy="-28" r="1.6" class="${v.f > 0.05 && v.dir > 0 ? 'ledG' : 'ledOff'}"/>` + sm(-26, -27, 'FWD', 'start', 'dn wt') + `<circle cx="8" cy="-28" r="1.6" class="${v.f > 0.05 && v.dir < 0 ? 'ledG' : 'ledOff'}"/>` + sm(12, -27, 'REV', 'start', 'dn wt') + `<circle cx="-22" cy="-14" r="6" class="kg"/>` + sm(-22, -12.5, 'RUN', 'middle', 'dn wt') + `<circle cx="22" cy="-14" r="6" class="kr"/>` + sm(22, -12.5, 'STOP', 'middle', 'dn wt') + `<circle cx="0" cy="-20" r="4" class="kk"/><circle cx="0" cy="-8" r="4" class="kk"/>` + sm(0, -18.6, '▲', 'middle', 'dn wt') + sm(0, -6.6, '▼', 'middle', 'dn wt') + sm(0, 8, 'INVERTER ' + col(d, 'kw', '') + ' kW', 'middle', 'dn wt') + `<rect x="-50" y="58" width="100" height="27" class="vfT"/>` + scr([-40, -26, -12, 12, 26, 40], 74, ['R/L1', 'S/L2', 'T/L3', 'U', 'V', 'W']) + sm(0, 50, 'FWD REV X1 X2 X3 X4 COM', 'middle', 'dn wt') + sm(0, 55.5, '+10V AI1 AI2 GND', 'middle', 'dn wt') + (String(col(d, 'fsrc', '')).match(/^(Analog|AI1 \+)/) ? sm(28, -45, 'AI', 'middle', 'dn wt b') + sm(28, -39, v.ai != null ? v.ai.toFixed(1) + 'V' : '--', 'middle', 'dn wt') : '') + plate(t, 30, 36);
     case 'x': return `<rect x="-4" y="-25" width="8" height="50" rx="1" class="tb"/><circle cx="0" cy="-18" r="2.6" class="scr"/><circle cx="0" cy="18" r="2.6" class="scr"/><text transform="rotate(-90)" x="0" y="1.8" class="dn wt" text-anchor="middle">${esc(t)}</text>`;
     case 'pb': { const c = BTNC[col(d, 'col', 'hijau')] || '#1f9d4c', dt = d.comps.some(o => o.type === 'pbdno' || o.type === 'pbdnc'), pr = v.pr || (dt && v.tog); return (v.en ? `<circle r="17" style="fill:${c};opacity:.45"/>` : '') + bezel(`<circle r="${pr ? 9.5 : 11}" style="fill:${c}" class="btn${pr ? ' prs' : ''}"/>`) + (ty === 'foot' ? sm(0, 3, 'FOOT', 'middle', 'dn wt b') : '') + (dt ? sm(0, -12.5, '⊓', 'middle', 'dn b') : '') + `<ellipse cx="-3" cy="-4" rx="4.5" ry="2.5" class="gloss"/>` + dplate(d, 18); }
     case 'es': return `<circle r="20" class="ring"/>` + sm(0, -15.5, 'EMERGENCY', 'middle', 'dn b') + `<circle r="${v.tog ? 11.5 : 13.5}" class="mush${v.tog ? ' prs' : ''}"/><ellipse cx="-4" cy="-5" rx="5" ry="3" class="gloss"/>` + dplate(d, 23);
@@ -2541,7 +2614,7 @@ function updMon() {
 }
 
 /* ---------- menu berkas & bahasa ---------- */
-const APPV = '1.2.1';
+const APPV = '1.3.1';
 $('bAbout').onclick = () => dialog(LANG === 'en'
   ? `<h3>ContactorSim ${APPV}</h3><p>Motor control circuit simulator (1-phase & 3-phase) with IEC 60617 symbols, panel layout and inverter. Developed by <b>Sticktrik</b> for electrical installation labs.</p><p><b>Privacy:</b> ContactorSim does not collect, send or sell personal data. Projects are stored only on your device. No account, no ads, no analytics.</p><div class="row"><a class="b" href="privacy.html" target="_blank" rel="noopener">Privacy policy</a><button class="b" data-x>Close</button></div>`
   : `<h3>ContactorSim ${APPV}</h3><p>Simulator rangkaian kendali motor 1 fasa & 3 fasa dengan simbol IEC 60617, tata letak panel, dan inverter. Dikembangkan oleh <b>Sticktrik</b> untuk laboratorium instalasi listrik.</p><p><b>Privasi:</b> ContactorSim tidak mengumpulkan, mengirim, atau menjual data pribadi. Proyek hanya disimpan di perangkat Anda. Tanpa akun, tanpa iklan, tanpa analitik.</p><div class="row"><a class="b" href="privacy.html" target="_blank" rel="noopener">Kebijakan privasi</a><button class="b" data-x>Tutup</button></div>`);
