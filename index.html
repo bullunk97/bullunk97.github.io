@@ -157,6 +157,12 @@ select.hb{max-width:200px;background:#111c33;border-color:#334155;padding-right:
 .lay .olb{cursor:pointer}.lay .tstOn{fill:#ff9f0a}.lay .usT{fill:#2b2f33}.lay .usC{fill:#9aa1a7}.lay .waveB{fill:none;stroke:#2b7bd1;stroke-width:1.4}.lay .tank{fill:#f4f6f8;stroke:#6a7077;stroke-width:1}.lay .waterF{fill:#7ab8f0}.lay .arrowB{fill:none;stroke:#2b7bd1;stroke-width:1.6}.dOn{fill:#ffb020}.blkF{fill:#1d2733}.draft{pointer-events:none;stroke:#b5652a;stroke-width:1.6;stroke-dasharray:5 4;fill:none}
 /* tata letak panel (satuan mm) */
 .lay .cap{font:700 13px var(--sans);fill:#4a453f}
+.lay .pwv{fill:none;stroke-width:2.3;stroke-linejoin:round;stroke-linecap:round}.lay .pwh{fill:none;stroke:#fff;stroke-width:3.6;stroke-linejoin:round;opacity:.85}.lay .pwd{fill:none;stroke-width:1.6;opacity:.28;stroke-linejoin:round}
+.lay .pw{cursor:pointer}.lay .pw.sel .pwh{stroke:#ffb020;stroke-width:6;opacity:1}.lay .pw.sel .pwd{opacity:.8}.lay .pw.bad .pwh{stroke:#ff3b30;stroke-width:6;opacity:1;stroke-dasharray:4 3}
+.lay .fer rect{fill:#fffbe8;stroke:#9a8f6a;stroke-width:.35}.lay .fer text{font:700 3.3px var(--sans);fill:#2d3136}
+.lay .ptc{fill:#d8dde2;stroke:#5b6168;stroke-width:.7;cursor:crosshair}.lay .pt.used .ptc{fill:#b8c0c7}.lay .pt:hover .ptc,.lay .pt.hot .ptc{fill:#ffcf33;stroke:#b07a00;stroke-width:1.1}.lay .pt.over .ptc{fill:#ff6b5e}
+.lay .ptl{font:700 3.6px var(--sans);fill:#1d2733;paint-order:stroke;stroke:#fff;stroke-width:1.1px;pointer-events:none}
+.lay .pwDraft{stroke:#ff9f0a;stroke-width:1.6;stroke-dasharray:4 3;pointer-events:none}.lay .fer,.lay .pwd,.lay .pinC{pointer-events:none}.lay .flexB{fill:#2b2f33;opacity:.08;stroke:#6b7177;stroke-dasharray:6 4}.lay .pinC{fill:#c9a227}.lay .auxB{fill:#3a3f45;stroke:#1c1f22;stroke-width:.8}
 .lay .encl{fill:#cfd3d6;stroke:#7d848a;stroke-width:2}.lay .bp{fill:#f3f0e8;stroke:#a9a397}
 .lay .duct{fill:#9aa1a7;stroke:#7b8288;stroke-width:.8}.lay .dslot{stroke:#81888e;stroke-width:3}
 .lay .rail{fill:#c3c8cc;stroke:#8e959b;stroke-width:.8}.lay .rslot{stroke:#a1a8ae;stroke-width:6;stroke-dasharray:14 6}
@@ -251,6 +257,7 @@ select.hb{max-width:200px;background:#111c33;border-color:#334155;padding-right:
 #log div span{color:var(--mut);display:inline-block;width:52px}
 .muted{color:var(--mut);font-size:13px}
 .ul{margin:0 0 10px;padding-left:18px;font-size:13px}.warnT{background:light-dark(#fdecea,#3a1d17);color:var(--red);border-radius:7px;padding:8px 10px;font-size:13px;margin:8px 0;font-weight:600}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:6px}.seg3 .b{justify-content:center;font-size:12.5px;padding:7px 4px}.seg3 .b.on{background:var(--ac,#b5652a);color:#fff;border-color:transparent}.chk2{display:flex;gap:7px;align-items:center;font-size:13px;margin:6px 0}.pwleg{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:12px;margin:8px 0 4px}.pwleg i{display:inline-block;width:18px;height:5px;border-radius:2px;margin-right:6px;vertical-align:middle}
 .okBox{background:light-dark(#e6f4ea,#173222);color:var(--ok);border-radius:7px;padding:8px 10px;font-size:13px;margin:8px 0;font-weight:600}
 details{margin-top:10px;font-size:13px}#side summary{cursor:pointer;font-weight:700;padding:6px 0}
 .bom{width:100%;border-collapse:collapse;font-size:12.5px}.bom th,.bom td{text-align:left;padding:4px;border-bottom:1px solid var(--ln);vertical-align:top}.bom .n{text-align:right;font-variant-numeric:tabular-nums}
@@ -1568,6 +1575,7 @@ const EN = {
   'Papan depan (tampak luar)': 'Front fascia board (outside view)', 'Alat': 'Tools',
   "Inverter multi-speed 4 kecepatan (X1–X4)": "Inverter 4-step multi-speed (X1–X4)", "Inverter 2 input analog (AI1 + AI2)": "Inverter with 2 analog inputs (AI1 + AI2)", "Inverter 2 input analog (AI1 kasar + AI2 halus)": "Inverter with 2 analog inputs (AI1 coarse + AI2 fine)", "Analog AI1 0–10 V": "Analog AI1 0–10 V", "Analog AI2 0–10 V": "Analog AI2 0–10 V", "AI1 + AI2 (jumlah)": "AI1 + AI2 (sum)", "Frekuensi pada AI1 10 V (Hz)": "Frequency at AI1 10 V (Hz)", "Frekuensi pada AI2 10 V (Hz)": "Frequency at AI2 10 V (Hz)", "Multi-speed 3: X3 (Hz)": "Multi-speed 3: X3 (Hz)", "Multi-speed 4: X4 (Hz)": "Multi-speed 4: X4 (Hz)", "X1 = 15 Hz, X2 = 25 Hz, X3 = 35 Hz, X4 = 50 Hz (nomor tertinggi diprioritaskan), tanpa X = keypad 10 Hz": "X1 = 15 Hz, X2 = 25 Hz, X3 = 35 Hz, X4 = 50 Hz (highest number has priority), no X = keypad 10 Hz", "R1 → AI1 (0–40 Hz, kasar), R2 → AI2 (0–10 Hz, halus); f = AI1 + AI2. Ubah sumber frekuensi T1 ke AI1 saja / AI2 saja untuk membandingkan.": "R1 → AI1 (0–40 Hz, coarse), R2 → AI2 (0–10 Hz, fine); f = AI1 + AI2. Set T1 frequency source to AI1 only / AI2 only to compare.",
   'Pustaka': 'Library', 'Layar penuh': 'Full screen', 'Panel': 'Panel',
+  "Wiring nyata": "Real wiring", "Sembunyikan": "Hide", "Dari skema": "From diagram", "Latihan saya": "My practice", "kabel fleksibel ke pintu": "flexible cable to door", "blok kontak bantu": "auxiliary contact block", "Kabel disusun otomatis dari skema: tiap jaring dirangkai dari terminal ke terminal terdekat, masuk duct, lalu keluar ke terminal tujuan.": "Wires generated from the diagram: each net is daisy-chained terminal to nearest terminal, through the duct, out to the destination terminal.", "Klik sekrup terminal lalu klik sekrup tujuan untuk memasang kabel. Klik kabel lalu tekan Delete untuk melepas. Tekan Periksa untuk mencocokkan dengan skema.": "Click a terminal screw, then the destination screw to add a wire. Click a wire and press Delete to remove it. Press Check to compare with the diagram.", "Tampilkan kabel antarterminal pada gambar perangkat nyata.": "Show wires between terminals on the realistic devices.", "Label tujuan pada ujung kabel (ferrule)": "Destination label at wire ends (ferrule)", "Periksa wiring": "Check wiring", "Lepas semua kabel": "Remove all wires", "kabel terpasang": "wires installed", "jaring benar": "nets correct", "Belum tersambung": "Not yet connected", "Salah sambung (tidak ada di skema)": "Wrong connection (not in diagram)", "Lebih dari 2 kabel di satu terminal": "More than 2 wires on one terminal", "Fasa L1 (hitam)": "Phase L1 (black)", "Fasa L2 (coklat)": "Phase L2 (brown)", "Fasa L3 (abu-abu)": "Phase L3 (grey)", "Netral (biru muda)": "Neutral (light blue)", "PE (hijau-kuning)": "PE (green-yellow)", "Kontrol AC (merah)": "AC control (red)", "Kontrol DC (biru tua)": "DC control (dark blue)", "Penandaan terminal: IEC 60947-1 / EN 50005, motor IEC 60034-8. Warna kabel: IEC 60445 & PUIL 2011 (daya), IEC 60204-1 (kontrol). Maks. 2 kabel per terminal.": "Terminal marking: IEC 60947-1 / EN 50005, motor IEC 60034-8. Wire colours: PUIL 2011 / IEC 60445 (power), IEC 60204-1 (control). Max. 2 wires per terminal.",
 };
 const PH = [
   [/waktu tunda tercapai/, 'delay time reached'], [/TRIP — beban lebih \(I = ([\d.]+) A, rating ([\d.]+) A\)/, 'TRIP — overload (I = $1 A, rating $2 A)'], [/PUTUS — beban lebih \(I = ([\d.]+) A, rating ([\d.]+) A\)/, 'BLOWN — overload (I = $1 A, rating $2 A)'], [/TRIP — arus bocor (\d+) mA > 30 mA/, 'TRIP — leakage $1 mA > 30 mA'], [/lampu PUTUS — tegangan (\d+) V melebihi nominal (\d+) V/, 'bulb BURNT — $1 V exceeds rated $2 V'], [/BAHAYA — sekunder CT terbuka saat primer berarus! Hubung singkatkan S1-S2 atau pasang alat ukur\./, 'DANGER — CT secondary open with primary current! Short S1-S2 or connect a meter.'], [/GELAP \(malam\)/, 'DARK (night)'], [/TERANG \(siang\)/, 'LIGHT (day)'], [/saklar (\d) (ON|OFF)/, 'switch $1 $2'], [/posisi (\d)$/, 'position $1'], [/direset \(input reset 2–7\)/, 'reset (reset input 2–7)'], [/flicker mulai \(ON dulu\), periode/, 'flicker started (ON first), period'], [/flicker mulai \(OFF dulu\), periode/, 'flicker started (OFF first), period'],
@@ -1783,7 +1791,7 @@ const HELP_TOP = {
     light: ['Instalasi penerangan', `<p>Tekan tombol <b>Penerangan</b> (ikon lampu) di header untuk masuk ruang kerja instalasi penerangan. Proyeknya tersimpan terpisah dari proyek kendali motor.</p><ol class="hl"><li><b>Skema</b> (pengawatan): gambar rangkaian lengkap dengan kWh meter, MCB, saklar, lampu, stopkontak, dan fotosel, lalu tekan Jalankan untuk menguji.</li><li><b>Gambar instalasi</b>: denah pemipaan dibuat otomatis dari skema dengan simbol IEC 60617 / PUIL: PLN → kWh → PHB → T-dos → lampu, saklar, stopkontak. Tiap titik beban mendapat T-dos (kotak sambung), dan saklar dicabangkan dari T-dos lampu yang dikendalikannya. Jumlah garis miring pada pipa = jumlah penghantar di dalamnya: garis miring biasa = fasa / kabel saklar, dengan bulatan = netral, dengan palang = PE. Panel kanan menampilkan isi tiap pipa dan ukuran kabel NYA.</li><li><b>Bilik</b>: tata letak pemasangan di bilik 1,5 m (lebar) × 1,5 m (dalam) × 2,2 m (tinggi). Di atas bukaan depan ada <b>papan depan</b> (lis atas, tinggi 0,45 m) tempat PHB, kWh meter, lampu teras, dan fotosel dipasang; papan ini digambar tampak dari luar. Dinding kiri, belakang, kanan, dan plafon ditampilkan sebagai bukaan berskala mm. Seret perangkat, tekan <b>Pipa otomatis</b> untuk membuat jalur konduit dari gambar instalasi (lengkap dengan arsiran jumlah kabel) atau gambar sendiri dengan alat <b>Pipa</b>, lihat <b>3D</b>, dan periksa tinggi pemasangan (saklar ±1,40 m, stopkontak ≥0,30 m, kWh/PHB ±1,80 m).</li></ol><p>Untuk teknik pengukuran: lampu pijar bisa diatur dayanya, dan arus/tegangan dihitung dengan analisis rangkaian AC sehingga lampu seri, paralel, dan beban 3 fasa tak seimbang terbaca benar. MCB trip bila beban berlebih.</p>`],
     colors: ['Warna kabel', 'IEC 60445: L1 cokelat, L2 hitam, L3 abu-abu, N biru, PE hijau-kuning. Kontrol DC: +24 V merah, 0 V biru tua. Lainnya: output inverter ungu, +10 V analog oranye, DC penyearah magenta. <b>Merah terang berkedip</b> = hubung singkat. Kabel tebal = bertegangan.'],
     keys: ['Pintasan keyboard', `<table class="ht"><tr><td>V / W / H</td><td>alat Pilih / Kabel / Geser</td></tr><tr><td>R</td><td>putar 90°</td></tr><tr><td>Del</td><td>hapus</td></tr><tr><td>Ctrl+C / V / X / D</td><td>salin / tempel / potong / duplikat</td></tr><tr><td>Ctrl+A</td><td>pilih semua</td></tr><tr><td>Ctrl+Z / Y</td><td>urungkan / ulangi</td></tr><tr><td>Spasi + seret</td><td>geser kanvas</td></tr><tr><td>Roda mouse</td><td>zoom</td></tr><tr><td>F1</td><td>Bantuan</td></tr><tr><td>Esc</td><td>batal</td></tr></table>`],
-    news: ['Apa yang baru', `<p><b>Versi ${'{V}'}</b> (Desember 2026)</p><ul class="hl"><li><b>1.3.2:</b> tombol <b>Pustaka</b> dan <b>Panel</b> di baris alat untuk menyembunyikan/menampilkan daftar komponen (kiri) dan panel properti + log (kanan), serta tombol <b>Layar penuh</b> untuk area kerja seluas layar. Pintasan: [ dan ].</li><li><b>1.3.1:</b> inverter kini punya multi-speed 4 kecepatan (X1–X4) dan dua input analog AI1 & AI2 (sumber AI1, AI2, atau AI1+AI2); contoh baru “Inverter 2 input analog”.</li><li><b>1.3.0:</b> simbol tombol tekan, kontak timer, dan saklar instalasi diperbarui sesuai IEC 60617: aktuator tekan bentuk E, penahan posisi “v”, simbol parasut untuk tunda ON/OFF, kontak tukar dan saklar silang sebagai dua kontak tukar terkopel, serta lampu lingkaran-silang. Grid 10 px dengan titik lebih jelas. Kabel bisa diseret: tarik ruas kabel untuk menggeser, tarik titik belok untuk membentuk jalur bebas; saat komponen dipindah, kabel ikut melentur. Saat simulasi berjalan, titik merah mengalir di kabel fasa dan titik biru di kabel netral yang dialiri arus.</li><li><b>1.2.1:</b> lembar SLD diganti <b>Gambar instalasi pemipaan</b> (arsiran jumlah dan jenis kabel per pipa, simbol T-dos tiap percabangan), pipa otomatis di bilik, ukuran bilik 1,5 × 1,5 × 2,2 m dengan papan depan untuk PHB, lampu teras, dan fotosel, serta toolbar dipindah ke menu atas agar area kerja lebih luas.</li><li><b>Ruang kerja Instalasi penerangan</b> dengan tiga lembar: gambar instalasi otomatis, skema pengawatan, dan tata letak bilik (tampilan bukaan dan 3D, pipa konduit, cek tinggi pemasangan).</li><li>Komponen penerangan: saklar tunggal, seri, tukar (hotel), silang, fotosel, stopkontak dengan beban, T-dos, kWh meter analog dan digital 1/3 fasa.</li><li>Lampu pijar dengan daya 1–20.000 W, dihitung dengan analisis rangkaian AC sebenarnya (seri, paralel, beban 3 fasa tak seimbang).</li><li>CT .../5 A, amperemeter panel analog, dan power meter digital 3 fasa. MCB trip saat beban lebih, ELCB trip saat arus bocor.</li><li>Cam switch 1-0-2 maju-mundur dan dua keluaran.</li><li>Bantuan lengkap: deskripsi setiap komponen, terminal, dan cara simulasi.</li><li>Input baru: tombol tertahan (detent) NO/NC, tombol tukar, tombol berlampu, saklar kunci, saklar kaki, saklar reed, sensor optik.</li><li>Alat ukur baru: amperemeter, frekuensimeter, detektor urutan fasa. Voltmeter kini membaca output inverter dan DC penyearah.</li><li>Timer multifungsi H3CR-A (11-pin) dan H3CR-A8 (8-pin).</li><li>Warna simulasi lebih terang dan jelas.</li></ul><p>ContactorSim diperbarui berkala berdasarkan masukan pengguna.</p>`],
+    news: ['Apa yang baru', `<p><b>Versi ${'{V}'}</b> (Desember 2026)</p><ul class="hl"><li><b>1.4.0:</b> <b>Wiring nyata</b> di Tata letak panel: tiap perangkat punya sekrup terminal sesuai penandaan IEC 60947-1/EN 50005 (1-2·3-4·5-6, A1-A2, 13-14, 21-22, 95-96, 97-98) dan motor IEC 60034-8. Mode <b>Dari skema</b> menampilkan kabel otomatis lewat duct dengan warna PUIL 2011/IEC 60204-1 dan label ferrule tujuan; mode <b>Latihan saya</b> untuk merangkai sendiri lalu <b>Periksa wiring</b> terhadap skema.</li><li><b>1.3.2:</b> tombol <b>Pustaka</b> dan <b>Panel</b> di baris alat untuk menyembunyikan/menampilkan daftar komponen (kiri) dan panel properti + log (kanan), serta tombol <b>Layar penuh</b> untuk area kerja seluas layar. Pintasan: [ dan ].</li><li><b>1.3.1:</b> inverter kini punya multi-speed 4 kecepatan (X1–X4) dan dua input analog AI1 & AI2 (sumber AI1, AI2, atau AI1+AI2); contoh baru “Inverter 2 input analog”.</li><li><b>1.3.0:</b> simbol tombol tekan, kontak timer, dan saklar instalasi diperbarui sesuai IEC 60617: aktuator tekan bentuk E, penahan posisi “v”, simbol parasut untuk tunda ON/OFF, kontak tukar dan saklar silang sebagai dua kontak tukar terkopel, serta lampu lingkaran-silang. Grid 10 px dengan titik lebih jelas. Kabel bisa diseret: tarik ruas kabel untuk menggeser, tarik titik belok untuk membentuk jalur bebas; saat komponen dipindah, kabel ikut melentur. Saat simulasi berjalan, titik merah mengalir di kabel fasa dan titik biru di kabel netral yang dialiri arus.</li><li><b>1.2.1:</b> lembar SLD diganti <b>Gambar instalasi pemipaan</b> (arsiran jumlah dan jenis kabel per pipa, simbol T-dos tiap percabangan), pipa otomatis di bilik, ukuran bilik 1,5 × 1,5 × 2,2 m dengan papan depan untuk PHB, lampu teras, dan fotosel, serta toolbar dipindah ke menu atas agar area kerja lebih luas.</li><li><b>Ruang kerja Instalasi penerangan</b> dengan tiga lembar: gambar instalasi otomatis, skema pengawatan, dan tata letak bilik (tampilan bukaan dan 3D, pipa konduit, cek tinggi pemasangan).</li><li>Komponen penerangan: saklar tunggal, seri, tukar (hotel), silang, fotosel, stopkontak dengan beban, T-dos, kWh meter analog dan digital 1/3 fasa.</li><li>Lampu pijar dengan daya 1–20.000 W, dihitung dengan analisis rangkaian AC sebenarnya (seri, paralel, beban 3 fasa tak seimbang).</li><li>CT .../5 A, amperemeter panel analog, dan power meter digital 3 fasa. MCB trip saat beban lebih, ELCB trip saat arus bocor.</li><li>Cam switch 1-0-2 maju-mundur dan dua keluaran.</li><li>Bantuan lengkap: deskripsi setiap komponen, terminal, dan cara simulasi.</li><li>Input baru: tombol tertahan (detent) NO/NC, tombol tukar, tombol berlampu, saklar kunci, saklar kaki, saklar reed, sensor optik.</li><li>Alat ukur baru: amperemeter, frekuensimeter, detektor urutan fasa. Voltmeter kini membaca output inverter dan DC penyearah.</li><li>Timer multifungsi H3CR-A (11-pin) dan H3CR-A8 (8-pin).</li><li>Warna simulasi lebih terang dan jelas.</li></ul><p>ContactorSim diperbarui berkala berdasarkan masukan pengguna.</p>`],
   },
   en: {
     start: ['Quick start', `<ol class="hl">
@@ -1799,7 +1807,7 @@ const HELP_TOP = {
     light: ['Lighting installation', `<p>Press <b>Lighting</b> (bulb icon) in the header to open the lighting workspace; its project is stored separately.</p><ol class="hl"><li><b>Wiring</b>: draw the full circuit with kWh meter, breakers, switches, lamps, sockets and photocell, then Run.</li><li><b>Installation drawing</b>: a conduit plan generated from the wiring diagram with IEC 60617 symbols: supply → kWh → panel → junction boxes → lamps, switches and sockets. Slash marks on each conduit show the number of conductors: plain = phase / switch wire, with a circle = neutral, with a bar = PE.</li><li><b>Booth</b>: mounting layout in a 1.5 m × 1.5 m × 2.2 m booth shown as unfolded walls and ceiling in mm. Drag devices, press Auto conduit (or draw conduit manually), switch to 3D, and check mounting heights.</li></ol><p>Bulb power is adjustable and currents/voltages come from a real AC circuit solution, so series, parallel and unbalanced 3-phase loads read correctly. Breakers trip on overload.</p>`],
     colors: ['Wire colours', 'IEC 60445: L1 brown, L2 black, L3 grey, N blue, PE green-yellow. DC: +24 V red, 0 V dark blue. Inverter output purple, +10 V analog orange, rectified DC magenta. <b>Bright red</b> = short circuit. Thick wire = live.'],
     keys: ['Keyboard shortcuts', `<table class="ht"><tr><td>V / W / H</td><td>Select / Wire / Pan</td></tr><tr><td>R</td><td>rotate 90°</td></tr><tr><td>Del</td><td>delete</td></tr><tr><td>Ctrl+C / V / X / D</td><td>copy / paste / cut / duplicate</td></tr><tr><td>Ctrl+A</td><td>select all</td></tr><tr><td>Ctrl+Z / Y</td><td>undo / redo</td></tr><tr><td>Space + drag</td><td>pan</td></tr><tr><td>Mouse wheel</td><td>zoom</td></tr><tr><td>F1</td><td>Help</td></tr><tr><td>Esc</td><td>cancel</td></tr></table>`],
-    news: ['What is new', `<p><b>Version ${'{V}'}</b> (December 2026)</p><ul class="hl"><li><b>1.3.2:</b> <b>Library</b> and <b>Panel</b> buttons in the tool bar hide/show the component list (left) and the properties + log panel (right); <b>Full screen</b> gives the whole screen to the drawing area. Shortcuts: [ and ].</li><li><b>1.3.1:</b> the inverter now has 4-step multi-speed (X1–X4) and two analog inputs AI1 & AI2 (source AI1, AI2 or AI1+AI2); new example “Inverter with 2 analog inputs”.</li><li><b>1.3.0:</b> push-button, timer-contact and installation-switch symbols redrawn to IEC 60617 (E-shaped push actuator, “v” latching, parachute delay symbol, change-over and intermediate switches as coupled change-over contacts, crossed-circle lamp). 10 px grid with clearer dots. Wires are elastic: drag a segment to move it or a bend point to reshape; wires stretch when components move. While running, red dots flow along live phase wires and blue dots along neutral wires.</li><li><b>1.2.1:</b> the SLD sheet is replaced by a <b>conduit installation drawing</b> (conductor count and type marks per conduit, junction box at every branch), automatic conduit routing in the booth, a 1.5 × 1.5 × 2.2 m booth with a front fascia board for the panel, porch lamp and photocell, and the tool bar moved into the top menu for a larger workspace.</li><li><b>Lighting installation workspace</b>: installation drawing, wiring diagram and booth layout (unfolded and 3D views, conduit, mounting height checks).</li><li>Lighting parts: one-way, double, two-way, intermediate switches, photocell, socket with load, junction box, analog and digital kWh meters.</li><li>Incandescent bulbs 1–20,000 W solved with true AC circuit analysis.</li><li>CT .../5 A, analog panel ammeter, digital 3-phase power meter; MCBs trip on overload, RCCBs on leakage.</li><li>1-0-2 cam switches.</li><li>Full help: description, terminals and simulation use for every component.</li><li>New inputs: latching NO/NC, changeover and illuminated push buttons, key switch, foot switch, reed switch, photoelectric sensor.</li><li>New meters: ammeter, frequency meter, phase sequence indicator; the voltmeter now reads inverter output and rectified DC.</li><li>Multifunction timers H3CR-A (11-pin) and H3CR-A8 (8-pin).</li><li>Brighter simulation colours.</li></ul>`],
+    news: ['What is new', `<p><b>Version ${'{V}'}</b> (December 2026)</p><ul class="hl"><li><b>1.4.0:</b> <b>Real wiring</b> in the panel layout: every device has terminal screws marked per IEC 60947-1/EN 50005 and motors per IEC 60034-8. <b>From diagram</b> shows auto wiring through ducts with PUIL 2011/IEC 60204-1 colours and ferrule labels; <b>My practice</b> lets students wire it themselves and <b>Check wiring</b> against the diagram.</li><li><b>1.3.2:</b> <b>Library</b> and <b>Panel</b> buttons in the tool bar hide/show the component list (left) and the properties + log panel (right); <b>Full screen</b> gives the whole screen to the drawing area. Shortcuts: [ and ].</li><li><b>1.3.1:</b> the inverter now has 4-step multi-speed (X1–X4) and two analog inputs AI1 & AI2 (source AI1, AI2 or AI1+AI2); new example “Inverter with 2 analog inputs”.</li><li><b>1.3.0:</b> push-button, timer-contact and installation-switch symbols redrawn to IEC 60617 (E-shaped push actuator, “v” latching, parachute delay symbol, change-over and intermediate switches as coupled change-over contacts, crossed-circle lamp). 10 px grid with clearer dots. Wires are elastic: drag a segment to move it or a bend point to reshape; wires stretch when components move. While running, red dots flow along live phase wires and blue dots along neutral wires.</li><li><b>1.2.1:</b> the SLD sheet is replaced by a <b>conduit installation drawing</b> (conductor count and type marks per conduit, junction box at every branch), automatic conduit routing in the booth, a 1.5 × 1.5 × 2.2 m booth with a front fascia board for the panel, porch lamp and photocell, and the tool bar moved into the top menu for a larger workspace.</li><li><b>Lighting installation workspace</b>: installation drawing, wiring diagram and booth layout (unfolded and 3D views, conduit, mounting height checks).</li><li>Lighting parts: one-way, double, two-way, intermediate switches, photocell, socket with load, junction box, analog and digital kWh meters.</li><li>Incandescent bulbs 1–20,000 W solved with true AC circuit analysis.</li><li>CT .../5 A, analog panel ammeter, digital 3-phase power meter; MCBs trip on overload, RCCBs on leakage.</li><li>1-0-2 cam switches.</li><li>Full help: description, terminals and simulation use for every component.</li><li>New inputs: latching NO/NC, changeover and illuminated push buttons, key switch, foot switch, reed switch, photoelectric sensor.</li><li>New meters: ammeter, frequency meter, phase sequence indicator; the voltmeter now reads inverter output and rectified DC.</li><li>Multifunction timers H3CR-A (11-pin) and H3CR-A8 (8-pin).</li><li>Brighter simulation colours.</li></ul>`],
   },
 };
 
@@ -2299,8 +2307,8 @@ document.addEventListener('keydown', e => {
   else if (k === ' ' && !spaceDown) { e.preventDefault(); spaceDown = true; svg.style.cursor = 'grab'; }
   else if (k === 'f1') { e.preventDefault(); openHelp(sel && sel.k === 'c' && byId(sel.id) ? byId(sel.id).type : null); }
   else if (k === 'escape' && document.body.classList.contains('drawer')) closeDrawers();
-  else if (k === 'escape') { draft = null; lplace = null; band = null; msel.clear(); sel = null; setTool('sel'); closeDlg(); renderSide(); renderActive(); }
-  else if (tab === 'pan') { if ((k === 'delete' || k === 'backspace') && lsel && mode === 'edit' && CIRC.layout.items[lsel]) { const b = snapJ(); delete CIRC.layout.items[lsel]; lsel = null; commit(b); renderLLib(); renderLProps(); renderLayout(); } }
+  else if (k === 'escape') { draft = null; lplace = null; if (typeof lwire !== 'undefined') { lwire = null; pwSel = null; } band = null; msel.clear(); sel = null; setTool('sel'); closeDlg(); renderSide(); renderActive(); }
+  else if (tab === 'pan') { if ((k === 'delete' || k === 'backspace') && pwDelete()) return; if ((k === 'delete' || k === 'backspace') && lsel && mode === 'edit' && CIRC.layout.items[lsel]) { const b = snapJ(); delete CIRC.layout.items[lsel]; lsel = null; commit(b); renderLLib(); renderLProps(); renderLayout(); } }
   else if (k === 'delete' || k === 'backspace') doAct("del");
   else if (k === "r" && !ctl) doAct("rot");
   else if (k === 'w' && !ctl && mode === 'edit') setTool('wire');
@@ -2325,7 +2333,8 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 function normLayout(o) {
   const p = (o && o.panel) || {}, it = {};
   if (o && o.items && typeof o.items === 'object') for (const k in o.items) { const q = o.items[k]; if (q && typeof q.attach === 'string') it[k] = { attach: q.attach }; else if (q && isFinite(q.x) && isFinite(q.y)) it[k] = { x: +q.x, y: +q.y }; }
-  return { panel: { w: clamp(+p.w || 600, 300, 1600), h: clamp(+p.h || 800, 300, 2000), rails: clamp(+p.rails || 3, 1, 10) }, items: it };
+  const pw = o && Array.isArray(o.pw) ? o.pw.filter(q => Array.isArray(q) && typeof q[0] === 'string' && typeof q[1] === 'string').map(q => [q[0], q[1]]) : [];
+  return { panel: { w: clamp(+p.w || 600, 300, 1600), h: clamp(+p.h || 800, 300, 2000), rails: clamp(+p.rails || 3, 1, 10) }, items: it, wv: ['off', 'auto', 'own'].includes(o && o.wv) ? o.wv : 'off', pw, fer: !(o && o.fer === false) };
 }
 function devices() {
   const g = new Map();
@@ -2489,8 +2498,9 @@ function scene(forExport) {
   const ds = devices(), iss = issues();
   for (const d of ds) {
     const p = posOf(d.tag); if (!p) continue; const [w, h] = FSZ[d.fam];
-    out.push(`<g data-d="${esc(d.tag)}" class="dev${!forExport && lsel === d.tag ? ' sel' : ''}${iss.bad.has(d.tag) ? ' bad' : ''}" transform="translate(${p.x} ${p.y})"><rect class="dh" x="${-w / 2 - 3}" y="${-h / 2 - 3}" width="${w + 6}" height="${h + 6}" rx="3"/>${drawDev(d, lvis(d))}</g>`);
+    out.push(`<g data-d="${esc(d.tag)}" class="dev${!forExport && lsel === d.tag ? ' sel' : ''}${iss.bad.has(d.tag) ? ' bad' : ''}" transform="translate(${p.x} ${p.y})"><rect class="dh" x="${-w / 2 - 3}" y="${-h / 2 - 3}" width="${w + 6}" height="${h + 6}" rx="3"/>${drawDev(d, lvis(d))}${pwMode() !== 'off' && d.fam === 'k' && d.comps.some(c => !['k3', 'kcoil'].includes(c.type)) ? `<rect x="-20" y="-16" width="40" height="39" rx="2" class="auxB"/><text x="0" y="5" class="dn wt" text-anchor="middle">${T('blok kontak bantu')}</text>` : ''}</g>`);
   }
+  out.push(pwScene());
   return out.join('');
 }
 function renderLayout() { if (!CIRC) return; if (!CIRC.layout) CIRC.layout = normLayout(); lworld.innerHTML = scene(false); updStat(); }
@@ -2526,7 +2536,8 @@ function renderLProps() {
   <label class="fld">${T('Jumlah rel DIN')}<input type="number" min="1" max="10" data-lk="rails" value="${g.n}"${mode === 'run' ? ' disabled' : ''}></label>
   ${mode === 'edit' ? `<div class="row"><button class="b" data-la="auto">${T('Tata otomatis')}</button><button class="b" data-la="clear">${T('Kosongkan panel')}</button></div>` : ''}
   ${iss.msg.length ? `<div class="warnT">${iss.msg.slice(0, 6).map(esc).join('<br>')}</div>` : n ? `<div class="okBox">${T('Tidak ada perangkat yang bertumpuk atau menabrak duct.')}</div>` : ''}
-  <details open><summary>${T('Daftar material (BOM)')}</summary><table class="bom"><tr><th>${T('Perangkat')}</th><th class="n">${T('Jml')}</th><th>Tag</th></tr>${bom()}</table></details>
+  ${pwSide()}
+  <details><summary>${T('Daftar material (BOM)')}</summary><table class="bom"><tr><th>${T('Perangkat')}</th><th class="n">${T('Jml')}</th><th>Tag</th></tr>${bom()}</table></details>
   <details><summary>${T('Daftar sambungan kabel')}</summary><ol class="wl2">${wiringList() || '<li class="muted">Belum ada kabel di skema.</li>'}</ol></details>`;
 }
 $('props').addEventListener('click', e => {
@@ -2575,6 +2586,7 @@ lv.addEventListener('pointerdown', e => {
   const [wx, wy] = toWorld(e), dEl = e.target.closest('[data-d]');
   if (mode === 'run') { const ob = e.target.closest('[data-olb]'); if (ob && dEl) { const d = devices().find(x => x.tag === dEl.dataset.d), o = d && d.comps.find(c => c.type === 'ol'); if (o) { lsel = d.tag; olAction(o, ob.dataset.olb); return; } } if (dEl) { layoutClick(dEl.dataset.d); return; } pan = { x: e.clientX, y: e.clientY, vx: lview.x, vy: lview.y }; return; }
   if (lplace) { const d = devices().find(x => x.tag === lplace); if (d) { const b = snapJ(); CIRC.layout.items[d.tag] = snapItem(d.fam, wx, wy, d.tag); commit(b); lsel = d.tag; } lplace = null; renderLLib(); renderLProps(); renderLayout(); hint(); return; }
+  if (pwPointer(e, wx, wy)) return;
   if (dEl) { const t = dEl.dataset.d, d = devices().find(x => x.tag === t), p = posOf(t); lsel = t; ldrag = { d, ox: wx - p.x, oy: wy - p.y, before: snapJ(), moved: false }; renderLProps(); renderLayout(); return; }
   if (lsel) { lsel = null; renderLProps(); renderLayout(); }
   pan = { x: e.clientX, y: e.clientY, vx: lview.x, vy: lview.y };
@@ -2584,6 +2596,7 @@ lv.addEventListener('pointermove', e => {
   const [wx, wy] = toWorld(e); $('stXY').textContent = `x ${Math.round(wx)} · y ${Math.round(wy)} mm`;
   if (pinch && ptrs.size === 2) { const [a, b] = [...ptrs.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); zoomAt((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, pinch.k * d / pinch.d / lview.k); return; }
   if (pan) { lview.x = pan.vx - (e.clientX - pan.x) / lview.k; lview.y = pan.vy - (e.clientY - pan.y) / lview.k; applyView(); return; }
+  if (lwire) { lwire.p = [wx, wy]; const dl = document.getElementById('pwDraft'); if (dl) { dl.setAttribute('x2', wx); dl.setAttribute('y2', wy); } else renderLayout(); return; }
   if (ldrag) { const t = ldrag.d.tag, p = snapItem(ldrag.d.fam, wx - ldrag.ox, wy - ldrag.oy, t), cur = CIRC.layout.items[t]; if (JSON.stringify(p) !== JSON.stringify(cur)) { CIRC.layout.items[t] = p; ldrag.moved = true; renderLayout(); } }
 });
 function lEnd(e) { if (ldrag) { if (ldrag.moved) { commit(ldrag.before); renderLLib(); } ldrag = null; renderLProps(); } endPtr(e); }
@@ -2618,7 +2631,7 @@ function updMon() {
 }
 
 /* ---------- menu berkas & bahasa ---------- */
-const APPV = '1.3.2';
+const APPV = '1.4.0';
 $('bAbout').onclick = () => dialog(LANG === 'en'
   ? `<h3>ContactorSim ${APPV}</h3><p>Motor control circuit simulator (1-phase & 3-phase) with IEC 60617 symbols, panel layout and inverter. Developed by <b>Sticktrik</b> for electrical installation labs.</p><p><b>Privacy:</b> ContactorSim does not collect, send or sell personal data. Projects are stored only on your device. No account, no ads, no analytics.</p><div class="row"><a class="b" href="privacy.html" target="_blank" rel="noopener">Privacy policy</a><button class="b" data-x>Close</button></div>`
   : `<h3>ContactorSim ${APPV}</h3><p>Simulator rangkaian kendali motor 1 fasa & 3 fasa dengan simbol IEC 60617, tata letak panel, dan inverter. Dikembangkan oleh <b>Sticktrik</b> untuk laboratorium instalasi listrik.</p><p><b>Privasi:</b> ContactorSim tidak mengumpulkan, mengirim, atau menjual data pribadi. Proyek hanya disimpan di perangkat Anda. Tanpa akun, tanpa iklan, tanpa analitik.</p><div class="row"><a class="b" href="privacy.html" target="_blank" rel="noopener">Kebijakan privasi</a><button class="b" data-x>Tutup</button></div>`);
@@ -3046,6 +3059,159 @@ function exportLightSvg() {
   const data = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${bb.x - pad} ${bb.y - pad} ${bb.width + 2 * pad} ${bb.height + 2 * pad}" width="${Math.round((bb.width + 2 * pad) * (tab === 'bth' ? 0.4 : 1))}"><style>${css}</style><rect x="${bb.x - pad}" y="${bb.y - pad}" width="${bb.width + 2 * pad}" height="${bb.height + 2 * pad}" fill="#fff"/>${g.innerHTML}</svg>`;
   offer(slug(CIRC.name) + (tab === 'sld' ? '-instalasi' : '-bilik') + '.svg', data, 'image/svg+xml');
 }
+
+/* ================= WIRING NYATA DI TATA LETAK PANEL =================
+   Penandaan terminal : IEC 60947-1 Lamp. L & IEC 60947-4-1 / EN 50005 (1-2·3-4·5-6 kontak utama, A1-A2 koil,
+                        13-14 NO, 21-22 NC, 95-96 / 97-98 relay beban lebih), IEC 60034-8 (motor U1 V1 W1 / W2 U2 V2)
+   Warna penghantar   : PUIL 2011 / IEC 60445 (urutan PUIL: L1 hitam, L2 coklat, L3 abu-abu; N biru; PE hijau-kuning),
+                        IEC 60204-1 §13.2.4 (kontrol AC merah, kontrol DC biru tua)
+   Satu terminal maksimum 2 penghantar (IEC 60204-1 §13.1.1). */
+const PWC = { L1: '#1c1c1e', L2: '#7b4a1e', L3: '#8e949c', N: '#3d8fe0', PE: 'url(#gyPat)', AC: '#d42828', DC: '#1f3fae' };
+const PWN = { L1: 'Fasa L1 (hitam)', L2: 'Fasa L2 (coklat)', L3: 'Fasa L3 (abu-abu)', N: 'Netral (biru muda)', PE: 'PE (hijau-kuning)', AC: 'Kontrol AC (merah)', DC: 'Kontrol DC (biru tua)' };
+let lwire = null, pwSel = null, pwCheck = null;
+const pwMode = () => (CIRC.layout && CIRC.layout.wv) || 'off';
+// posisi terminal fisik tiap perangkat (relatif pusat perangkat)
+function pterms(d) {
+  const [w, h] = FSZ[d.fam], out = [], all = [];
+  for (const c of d.comps) for (const t of DEF[c.type].terms(c.props)) all.push({ c, t, k: c.id + ':' + t.id, l: String(t.l || t.id) });
+  const put = (o, x, y, s) => out.push({ k: o.k, x, y, l: o.l, s, c: o.c, tid: o.t.id });
+  const rows = (list, yT, yB, x0, x1, ord) => { const T = list.filter(o => o.t.y < 0 || (o.t.y === 0 && o.t.x < 0)), B = list.filter(o => !T.includes(o)), sp = (L, y, s) => { L.sort(ord || ((a, b) => a.t.x - b.t.x)); L.forEach((o, i) => put(o, L.length === 1 ? (x0 + x1) / 2 : x0 + (x1 - x0) * i / (L.length - 1), y, s)); }; sp(T, yT, 't'); sp(B, yB, 'b'); };
+  const by = ty => all.filter(o => ty.includes(o.c.type));
+  switch (d.fam) {
+    case 'k': {
+      for (const o of by(['k3'])) { const i = ['1', '3', '5', '2', '4', '6'].indexOf(o.t.id); put(o, [-15, -3, 9][i % 3], i < 3 ? -35.5 : 35.5, i < 3 ? 't' : 'b'); }
+      for (const o of by(['kcoil'])) put(o, 18, o.t.id === 'a' ? -35.5 : 35.5, o.t.id === 'a' ? 't' : 'b');
+      const ax = all.filter(o => !['k3', 'kcoil'].includes(o.c.type)); if (ax.length) rows(ax, -9, 17, -16, 16, (a, b) => natCmp(a.l, b.l)); break; }
+    case 'ol': {
+      for (const o of by(['ol'])) { const i = ['1', '3', '5', '2', '4', '6'].indexOf(o.t.id); put(o, [-15, -3, 9][i % 3], i < 3 ? -40 : 28.5, i < 3 ? 't' : 'b'); }
+      const ax = by(['olnc', 'olno']).sort((a, b) => natCmp(a.l, b.l)); ax.forEach((o, i) => put(o, -15 + i * 10, 13, 'b')); break; }
+    case 'vfd': {
+      const P = ['R', 'S', 'T', 'U', 'V', 'W']; for (const o of all) { const i = P.indexOf(o.t.id); if (i >= 0) put(o, [-40, -26, -12, 12, 26, 40][i], 78, 'b'); }
+      const C = all.filter(o => !P.includes(o.t.id)).sort((a, b) => a.t.y - b.t.y); C.forEach((o, i) => put(o, -45 + 90 * i / Math.max(1, C.length - 1), 64, 'b')); break; }
+    case 'mot': case 'mot1': {
+      const six = all.length > 3; all.forEach(o => { const id = o.t.id, i = ['U1', 'V1', 'W1', 'W2', 'U2', 'V2', 'U', 'V', 'W', 'Z1', 'Z2'].indexOf(id); const top = !six || i < 3 || id.startsWith('U1') || id === 'Z1'; const col = six ? (d.fam === 'mot1' ? ['U1', 'U2', 'Z1', 'Z2'].indexOf(id) % 2 : i % 3) : ['U', 'V', 'W', 'U1', 'U2', 'Z1', 'Z2'].indexOf(id) % 3; put(o, -59 + col * 12 + (six && !top ? 5 : 0), six ? (d.fam === 'mot1' ? (['U1', 'Z1'].includes(id) ? -45 : -37) : (i < 3 ? -45 : -37)) : -41, 't'); }); break; }
+    case 'src': { const ord = ['L', 'L1', 'L2', 'L3', 'N', 'PE']; all.sort((a, b) => ord.indexOf(a.t.id) - ord.indexOf(b.t.id)).forEach((o, i) => put(o, -50 + 100 * i / Math.max(1, all.length - 1), 22, 'b')); break; }
+    case 'psu': for (const o of all) put(o, { L: -18, N: -6, P: -18, M: 6 }[o.t.id] ?? 0, o.t.y < 0 ? -38.5 : 38.5, o.t.y < 0 ? 't' : 'b'); break;
+    case 'h3': { const n = all.length > 8 ? 11 : 8, T = n === 8 ? [1, 2, 3, 4] : [1, 2, 3, 4, 5, 6], B = n === 8 ? [8, 7, 6, 5] : [11, 10, 9, 8, 7]; for (const o of all) { const p = +o.t.id, it = T.indexOf(p), ib = B.indexOf(p); if (it >= 0) put(o, -20 + 40 * it / (T.length - 1), -39, 't'); else if (ib >= 0) put(o, -20 + 40 * ib / (B.length - 1), 39, 'b'); } break; }
+    case 'mcb1': case 'mcb2': case 'mcb3': case 'rccb': case 'fuse': { const xs = { mcb1: [0], fuse: [0], mcb2: [-9, 9], rccb: [-9, 9], mcb3: [-18, 0, 18] }[d.fam], yy = d.fam === 'fuse' ? 33.5 : 36.5; const T = all.filter(o => o.t.y < 0).sort((a, b) => a.t.x - b.t.x), B = all.filter(o => o.t.y > 0).sort((a, b) => a.t.x - b.t.x); T.forEach((o, i) => put(o, xs[i] ?? xs[0], -yy, 't')); B.forEach((o, i) => put(o, xs[i] ?? xs[0], yy, 'b')); break; }
+    case 'mpcb': rows(all, -41.5, 41.5, -15, 9); break;
+    case 'x': rows(all, -18, 18, 0, 0); break;
+    case 'ka': rows(all, 16, 33, -10, 10); break;
+    case 'kt': rows(all, -36.5, 36.5, -7, 7); break;
+    default: if (ZONE(d.fam) === 'door') rows(all, -h / 2 - 5, h / 2 + 5, -w / 2 + 6, w / 2 - 6); else rows(all, -h / 2 + 5, h / 2 - 5, -w / 2 + 6, w / 2 - 6);
+  }
+  return out;
+}
+// semua terminal fisik (koordinat dunia) dari perangkat yang sudah dipasang
+function pworld() {
+  const m = new Map(); for (const d of devices()) { const p = posOf(d.tag); if (!p) continue; for (const t of pterms(d)) m.set(t.k, { ...t, X: p.x + t.x, Y: p.y + t.y, d, z: ZONE(d.fam) }); } return m;
+}
+function olPins() { const r = []; for (const d of devices()) { if (d.fam !== 'ol') continue; const p = posOf(d.tag); if (!p || !p.att) continue; const k = devices().find(x => x.tag === p.att), kc = k && k.comps.find(c => c.type === 'k3'), oc = d.comps.find(c => c.type === 'ol'); if (kc && oc) for (const [a, b] of [['2', '1'], ['4', '3'], ['6', '5']]) r.push([kc.id + ':' + a, oc.id + ':' + b]); } return r; }
+// jaring referensi dari skema: simbol fasa (ph) = terminal sumber berlabel sama, titik sambung & terminal blok diteruskan
+function refNets(PW) {
+  const uf = new UF(), src = CIRC.comps.filter(c => c.type === 'src1' || c.type === 'src3');
+  for (const w of CIRC.wires) uf.u(w.a, w.b);
+  for (const c of CIRC.comps) { if (c.type === 'ph') { const l = c.props.ph || 'L1'; for (const s of src) { const t = DEF[s.type].terms(s.props).find(t => t.id === l || (l === 'L1' && t.id === 'L')); if (t) uf.u(c.id + ':p', s.id + ':' + t.id); } } if (c.type === 'term') uf.u(c.id + ':a', c.id + ':b'); }
+  const nets = new Map(); for (const k of PW.keys()) { const r = uf.f(k); (nets.get(r) || nets.set(r, []).get(r)).push(k); }
+  return { uf, nets: [...nets.values()] };
+}
+// kelas warna jaring (berdasar terminal yang ada di jaring)
+function netCls(keys) {
+  let pe = 0, n = 0, dc = 0, ph = null, pw = 0;
+  for (const k of keys) { const i = k.lastIndexOf(':'), c = byId(k.slice(0, i)), t = k.slice(i + 1); if (!c) continue; const ty = c.type;
+    if (t === 'PE' || (ty === 'ph' && c.props.ph === 'PE')) pe = 1;
+    if (((ty === 'src1' || ty === 'src3' || ty === 'sock' || ty === 'psu') && t === 'N') || (ty === 'ph' && c.props.ph === 'N') || ((ty === 'mcb2' || ty === 'rccb') && (t === '3' || t === '4'))) n = 1;
+    if ((ty === 'psu' && (t === 'P' || t === 'M')) || (ty === 'vfd' && !'RSTUVW'.includes(t)) || ty === 'asens') dc = 1;
+    let pole = null; if (ty === 'src3' || ty === 'src1') pole = { L: 0, L1: 0, L2: 1, L3: 2 }[t]; else if (ty === 'ph') pole = { L1: 0, L2: 1, L3: 2 }[c.props.ph]; else if (['k3', 'mcb3', 'mpcb', 'ol', 'camfr'].includes(ty)) pole = { 1: 0, 2: 0, 3: 1, 4: 1, 5: 2, 6: 2 }[t]; else if (ty === 'm3' || ty === 'm6') pole = { U: 0, U1: 0, U2: 0, V: 1, V1: 1, V2: 1, W: 2, W1: 2, W2: 2 }[t]; else if (ty === 'vfd') pole = { R: 0, U: 0, S: 1, V: 1, T: 2, W: 2 }[t]; else if (ty === 'm1' || ((ty === 'mcb2' || ty === 'rccb') && (t === '1' || t === '2'))) pole = 0;
+    if (pole != null && ph == null) ph = pole; if (pole != null && ty !== 'ph' && !(ty === 'src1' || ty === 'src3')) pw = 1; if (ty === 'src3' || ty === 'src1') pw = 1; }
+  return pe ? 'PE' : n ? 'N' : dc ? 'DC' : pw && ph != null ? 'L' + (ph + 1) : 'AC';
+}
+// kabel yang ditampilkan: dari skema (rantai terdekat per jaring) atau buatan pengguna (latihan)
+function pwireList(PW) {
+  const R = refNets(PW), pins = olPins(), pinned = new Set(pins.map(p => p[1])), out = [];
+  const clsOf = new Map(); for (const net of R.nets) { const c = netCls(net); for (const k of net) clsOf.set(k, c); }
+  if (pwMode() === 'own') { for (const [a, b] of CIRC.layout.pw || []) if (PW.has(a) && PW.has(b)) out.push({ a, b, cls: clsOf.get(a) || 'AC', own: 1 }); return { list: out, R, pins, clsOf }; }
+  for (const net of R.nets) { const P = net.filter(k => !pinned.has(k)); if (P.length < 2) continue; const cls = clsOf.get(net[0]);
+    const zr = k => ({ field: 3, in: 1, door: 2 })[PW.get(k).z] || 1, rest = P.slice().sort((a, b) => zr(a) - zr(b) || PW.get(a).Y - PW.get(b).Y || PW.get(a).X - PW.get(b).X); let cur = rest.shift();
+    while (rest.length) { const A = PW.get(cur); let bi = 0, bd = 1e9; rest.forEach((k, i) => { const B = PW.get(k), dd = Math.abs(A.X - B.X) + Math.abs(A.Y - B.Y) + (A.z !== B.z ? 2000 : 0); if (dd < bd) { bd = dd; bi = i; } }); const nx = rest.splice(bi, 1)[0]; out.push({ a: cur, b: nx, cls }); cur = nx; } }
+  return { list: out, R, pins, clsOf };
+}
+// rute: ujung terminal → masuk duct → jalur duct (samar) → keluar ke terminal tujuan
+function pwRoute(A, B, i) {
+  const g = geo(), dc = g.ducts.map(y => y + 18), off = ((i % 9) - 4) * 2.2, near = (y, s) => { const c = s === 't' ? dc.filter(v => v < y) : dc.filter(v => v > y); return c.length ? (s === 't' ? c[c.length - 1] : c[0]) : dc.reduce((a, v) => Math.abs(v - y) < Math.abs(a - y) ? v : a, dc[0]); };
+  const XL = 15 + off * 0.8, XR = g.W - 15 + off * 0.8;
+  const ent = T => { const s = T.s;
+    if (T.z === 'in') { const yd = near(T.Y, s) + off; return { stub: [[T.X, T.Y], [T.X, yd]], e: { h: yd, x: T.X } }; }
+    if (T.z === 'door') { const y1 = T.Y + (s === 't' ? -6 : 6), yd = near(clamp(T.Y, dc[0], dc[dc.length - 1]), 'b') + off; return { stub: [[T.X, T.Y], [T.X, y1], [g.DX + 8 + off, y1], [g.DX + 8 + off, yd], [XR, yd]], e: { v: XR, y: yd }, flex: 3 }; }
+    const yd = dc[dc.length - 1] + off, gx = clamp(T.X, 50, g.W - 50) + off; return { stub: [[T.X, T.Y], [T.X, g.H + 70 + off], [gx, g.H + 70 + off], [gx, yd]], e: { h: yd, x: gx } };
+  };
+  if (A.z === 'door' && B.z === 'door') { const my = (A.Y + B.Y) / 2 + off; return { vis: [[[A.X, A.Y], [A.X, my], [B.X, my], [B.X, B.Y]]], duct: [] }; }
+  const a = ent(A), b = ent(B), ea = a.e, eb = b.e; let dp;
+  if (ea.h != null && eb.h != null) dp = ea.h === eb.h ? [[ea.x, ea.h], [eb.x, eb.h]] : (() => { const xs = (ea.x + eb.x) / 2 < g.W / 2 ? XL : XR; return [[ea.x, ea.h], [xs, ea.h], [xs, eb.h], [eb.x, eb.h]]; })();
+  else if (ea.v != null && eb.v != null) dp = [[ea.v, ea.y], [eb.v, eb.y]];
+  else { const v = ea.v != null ? ea : eb, h = ea.v != null ? eb : ea; dp = [[v.v, v.y], [v.v, h.h], [h.x, h.h]]; if (ea.v == null) dp.reverse(); }
+  return { vis: [a.stub, b.stub.slice().reverse()], duct: [dp], flex: [a.flex ? a.stub.slice(-2) : null, b.flex ? b.stub.slice(-2) : null].filter(Boolean) };
+}
+const tlab = (PW, k) => { const t = PW.get(k); return t ? t.d.tag + ':' + t.l : k; };
+function pwScene() {
+  const mode0 = pwMode(); if (mode0 === 'off') return '';
+  const PW = pworld(), { list, pins } = pwireList(PW), out = [], g = geo(), cnt = {}, bad = pwCheck && pwCheck.badW ? pwCheck.badW : new Set();
+  out.push(`<defs><pattern id="gyPat" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#2fa84f"/><rect width="4" height="8" fill="#f2d21b"/></pattern></defs>`);
+  out.push(`<rect x="${g.W}" y="${g.H / 2 - 60}" width="${g.DX - g.W}" height="120" rx="10" class="flexB"/><text x="${(g.W + g.DX) / 2}" y="${g.H / 2 + 74}" class="dn" text-anchor="middle">${T('kabel fleksibel ke pintu')}</text>`);
+  list.forEach((w, i) => { const A = PW.get(w.a), B = PW.get(w.b); cnt[w.a] = (cnt[w.a] || 0) + 1; cnt[w.b] = (cnt[w.b] || 0) + 1; const r = pwRoute(A, B, i), col = PWC[w.cls] || PWC.AC, isS = pwSel === i, isB = bad.has(w.a + '|' + w.b) || bad.has(w.b + '|' + w.a);
+    const pl = p => p.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ');
+    out.push(`<g data-pw="${i}" class="pw${isS ? ' sel' : ''}${isB ? ' bad' : ''}">` + r.duct.map(p => `<polyline points="${pl(p)}" class="pwd" style="stroke:${w.cls === 'PE' ? '#2fa84f' : col}"/>`).join('') + (r.flex || []).map(p => `<polyline points="${pl(p)}" class="pwd" style="stroke:${w.cls === 'PE' ? '#2fa84f' : col}"/>`).join('') + r.vis.map(p => `<polyline points="${pl(p)}" class="pwh"/><polyline points="${pl(p)}" class="pwv" style="stroke:${col}"/>`).join('') + `</g>`);
+    if (CIRC.layout.fer !== false) for (const [T1, T2] of [[A, B], [B, A]]) { const up = T1.s === 't', y = T1.Y + (up ? -9 : 11); out.push(`<g class="fer" transform="translate(${T1.X.toFixed(1)} ${y.toFixed(1)}) rotate(-90)"><rect x="${up ? 0 : -17}" y="-2.4" width="17" height="4.8" rx="1"/><text x="${up ? 8.5 : -8.5}" y="1.5" text-anchor="middle">${esc(tlab(PW, T2.k))}</text></g>`); }
+  });
+  for (const [a, b] of pins) if (PW.has(a) && PW.has(b)) { const A = PW.get(a); out.push(`<rect x="${A.X - 1.6}" y="${A.Y}" width="3.2" height="6" class="pinC"/>`); }
+  // terminal (sekrup) yang bisa diklik
+  const pinB = new Set(pins.map(p => p[1]));
+  for (const [k, t] of PW) { if (pinB.has(k)) continue; const n = cnt[k] || 0, hot = lwire && lwire.a === k; out.push(`<g data-pt="${esc(k)}" class="pt${hot ? ' hot' : ''}${n > 2 ? ' over' : ''}${n ? ' used' : ''}"><circle cx="${t.X}" cy="${t.Y}" r="3.6" class="ptc"/><text x="${t.X}" y="${t.Y + (t.s === 't' ? -5 : 8.6)}" class="ptl" text-anchor="middle">${esc(t.l)}</text></g>`); }
+  if (lwire && lwire.p) { const A = PW.get(lwire.a); if (A) out.push(`<line id="pwDraft" x1="${A.X}" y1="${A.Y}" x2="${lwire.p[0]}" y2="${lwire.p[1]}" class="pwDraft"/>`); }
+  return out.join('');
+}
+// periksa wiring latihan terhadap skema (perbandingan jaring)
+function pwVerify() {
+  const PW = pworld(), { R, pins } = pwireList(PW), uf = new UF(), own = (CIRC.layout.pw || []).filter(([a, b]) => PW.has(a) && PW.has(b));
+  for (const [a, b] of own) uf.u(a, b); for (const [a, b] of pins) uf.u(a, b); for (const c of CIRC.comps) if (c.type === 'term') uf.u(c.id + ':a', c.id + ':b');
+  const refOf = new Map(); R.nets.forEach((n, i) => n.forEach(k => refOf.set(k, i)));
+  const miss = [], wrong = [], badW = new Set(); let okN = 0, tot = 0;
+  for (const net of R.nets) { if (net.length < 2) continue; tot++; const grp = new Map(); for (const k of net) { const r = uf.f(k); (grp.get(r) || grp.set(r, []).get(r)).push(k); } if (grp.size === 1) { okN++; continue; } const gs = [...grp.values()]; for (let i = 1; i < gs.length; i++) miss.push([gs[0][0], gs[i][0]]); }
+  for (const [a, b] of own) if (refOf.get(a) !== refOf.get(b)) { wrong.push([a, b]); badW.add(a + '|' + b); }
+  const cnt = {}; for (const [a, b] of own) { cnt[a] = (cnt[a] || 0) + 1; cnt[b] = (cnt[b] || 0) + 1; } const over = Object.keys(cnt).filter(k => cnt[k] > 2);
+  pwCheck = { okN, tot, miss, wrong, over, badW, lab: k => tlab(PW, k) }; return pwCheck;
+}
+function pwSide() {
+  const m = pwMode(), PW = pworld(), L = pwireList(PW).list, used = new Set(L.map(w => w.cls)), ck = pwCheck;
+  return `<details open><summary>${T('Wiring nyata')}</summary>
+  <div class="seg3">${[['off', 'Sembunyikan'], ['auto', 'Dari skema'], ['own', 'Latihan saya']].map(([k, n]) => `<button class="b${m === k ? ' on' : ''}" data-pwm="${k}">${T(n)}</button>`).join('')}</div>
+  <p class="muted" style="margin:6px 0">${m === 'auto' ? T('Kabel disusun otomatis dari skema: tiap jaring dirangkai dari terminal ke terminal terdekat, masuk duct, lalu keluar ke terminal tujuan.') : m === 'own' ? T('Klik sekrup terminal lalu klik sekrup tujuan untuk memasang kabel. Klik kabel lalu tekan Delete untuk melepas. Tekan Periksa untuk mencocokkan dengan skema.') : T('Tampilkan kabel antarterminal pada gambar perangkat nyata.')}</p>
+  ${m !== 'off' ? `<label class="chk2"><input type="checkbox" data-pwf ${CIRC.layout.fer !== false ? 'checked' : ''}> ${T('Label tujuan pada ujung kabel (ferrule)')}</label>` : ''}
+  ${m === 'own' ? `<div class="row"><button class="b pri" data-pwa="check">${T('Periksa wiring')}</button><button class="b" data-pwa="clear">${T('Lepas semua kabel')}</button></div><p class="muted">${(CIRC.layout.pw || []).length} ${T('kabel terpasang')}</p>` : ''}
+  ${m === 'own' && ck ? `<div class="${ck.okN === ck.tot && !ck.wrong.length ? 'okBox' : 'warnT'}"><b>${ck.okN} / ${ck.tot} ${T('jaring benar')}</b>${ck.miss.length ? `<br>${T('Belum tersambung')}:<br>` + ck.miss.slice(0, 10).map(([a, b]) => '• ' + esc(ck.lab(a)) + ' ↔ ' + esc(ck.lab(b))).join('<br>') + (ck.miss.length > 10 ? '<br>…' : '') : ''}${ck.wrong.length ? `<br>${T('Salah sambung (tidak ada di skema)')}:<br>` + ck.wrong.slice(0, 10).map(([a, b]) => '• ' + esc(ck.lab(a)) + ' ↔ ' + esc(ck.lab(b))).join('<br>') : ''}${ck.over.length ? `<br>${T('Lebih dari 2 kabel di satu terminal')}: ` + ck.over.map(k => esc(ck.lab(k))).join(', ') : ''}</div>` : ''}
+  ${m !== 'off' ? `<div class="pwleg">${Object.keys(PWN).filter(k => used.has(k) || m === 'own').map(k => `<span><i style="background:${k === 'PE' ? 'repeating-linear-gradient(45deg,#2fa84f 0 4px,#f2d21b 4px 8px)' : PWC[k]}"></i>${T(PWN[k])}</span>`).join('')}</div><p class="muted" style="font-size:11.5px">${T('Penandaan terminal: IEC 60947-1 / EN 50005, motor IEC 60034-8. Warna kabel: IEC 60445 & PUIL 2011 (daya), IEC 60204-1 (kontrol). Maks. 2 kabel per terminal.')}</p>` : ''}
+  </details>`;
+}
+function pwPointer(e, wx, wy) {
+  if (pwMode() === 'off') return false;
+  const pt = e.target.closest('[data-pt]'), pw = e.target.closest('[data-pw]');
+  if (pwMode() === 'own' && mode === 'edit' && pt) { const k = pt.dataset.pt;
+    if (!lwire) { lwire = { a: k, p: [wx, wy] }; pwSel = null; }
+    else { if (k !== lwire.a) { const b = snapJ(), L = CIRC.layout.pw = CIRC.layout.pw || []; if (!L.some(([x, y]) => (x === lwire.a && y === k) || (x === k && y === lwire.a))) L.push([lwire.a, k]); commit(b); if (pwCheck) pwVerify(); } lwire = null; }
+    renderLayout(); renderLProps(); return true; }
+  if (pw) { pwSel = +pw.dataset.pw; lsel = null; renderLayout(); renderLProps(); return true; }
+  if (lwire) { lwire = null; renderLayout(); return true; }
+  if (pwSel != null) { pwSel = null; renderLayout(); }
+  return false;
+}
+function pwDelete() { if (pwMode() !== 'own' || pwSel == null || mode !== 'edit') return false; const PW = pworld(), L = pwireList(PW).list, w = L[pwSel]; if (!w) return false; const b = snapJ(); CIRC.layout.pw = CIRC.layout.pw.filter(([x, y]) => !((x === w.a && y === w.b) || (x === w.b && y === w.a))); pwSel = null; commit(b); if (pwCheck) pwVerify(); renderLayout(); renderLProps(); return true; }
+$('props').addEventListener('click', e => {
+  if (tab !== 'pan') return; const m = e.target.closest('[data-pwm]'), a = e.target.closest('[data-pwa]');
+  if (m) { CIRC.layout.wv = m.dataset.pwm; lwire = null; pwSel = null; pwCheck = null; save(); renderLayout(); renderLProps(); return; }
+  if (a && a.dataset.pwa === 'check') { pwVerify(); renderLayout(); renderLProps(); return; }
+  if (a && a.dataset.pwa === 'clear' && mode === 'edit') { const b = snapJ(); CIRC.layout.pw = []; pwCheck = null; commit(b); renderLayout(); renderLProps(); }
+});
+$('props').addEventListener('change', e => { if (tab === 'pan' && e.target.matches('[data-pwf]')) { CIRC.layout.fer = e.target.checked; save(); renderLayout(); } });
 
 (function init() {
   let ws = 'motor'; try { ws = localStorage.getItem('csim:ws') === 'light' ? 'light' : 'motor'; } catch (e) { }
